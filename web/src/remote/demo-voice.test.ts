@@ -19,10 +19,10 @@ it("is turned on from the phone with `&voice=off`, and fails as the address says
   voice.turnOn();
   await vi.advanceTimersByTimeAsync(2 * DEMO_VOICE_MS);
   expect(voice.setup()).toMatchObject({ step: "getting", total: DEMO_DOWNLOAD });
-  await vi.advanceTimersByTimeAsync(5 * DEMO_VOICE_MS);
+  await vi.advanceTimersByTimeAsync(7 * DEMO_VOICE_MS);
   expect(voice.offer()).toEqual({ isOn: true });
   const full = demoVoice("no-space");
   full.turnOn();
-  await vi.advanceTimersByTimeAsync(7 * DEMO_VOICE_MS);
+  await vi.advanceTimersByTimeAsync(9 * DEMO_VOICE_MS);
   expect(full.setup()).toEqual({ step: "failed", reason: "no-space" });
 });

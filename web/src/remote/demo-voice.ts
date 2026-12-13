@@ -27,7 +27,8 @@ export function demoVoice(answer: string | undefined, paceMs = DEMO_VOICE_MS) {
         () => say("unpacking"),
         () => (answer === "off" || answer === undefined ? say("ready") : say("failed", { reason: answer })),
       ];
-      steps.forEach((step, i) => setTimeout(step, (i + 1) * paceMs));
+      // Unpacking takes the longest after the download, as it does on a computer.
+      steps.forEach((step, i) => setTimeout(step, (i === steps.length - 1 ? i + 3 : i + 1) * paceMs));
     } else if (message.type === "voice.send") {
       const { requestId } = message;
       setTimeout(() => deliver({ v: 1, type: "voice.text", requestId, ...(answer === "busy" ? { reason: "busy" } : { text: DEMO_WORDS }) }), 2 * paceMs);
