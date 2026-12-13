@@ -78,7 +78,7 @@ Getestet ist Afar in Google Chrome. Das Hilfsprogramm registriert sich auch für
 
 ### Wie verhindere ich riskante Aktionen von Claude in meinem Browser?
 
-Passwörter, Einmalcodes und Kartennummern gibst du selbst ein. Aktiviere **Vorsichtiger Modus** für das Profil. Dann fragt Afar nach, bevor Claude eine neue Website öffnet oder auf eine Schaltfläche zum Bezahlen, Senden oder Löschen klickt. Im Popup der Erweiterung kannst du Claude in diesem Browser sofort stoppen.
+Claude ist angewiesen, dir die Eingabe von Passwörtern, Einmalcodes und Kartennummern zu überlassen. Aktiviere **Vorsichtiger Modus** für das Profil. Dann fragt Afar nach, bevor Claude eine neue Website öffnet oder auf eine Schaltfläche zum Bezahlen, Senden oder Löschen klickt, und lehnt Eingaben in solche Felder ab. Im Popup der Erweiterung kannst du Claude in diesem Browser sofort stoppen.
 
 ## Konten
 

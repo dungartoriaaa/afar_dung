@@ -78,7 +78,7 @@ O Afar foi testado no Google Chrome. O programa auxiliar também se registra no 
 
 ### Como impedir que o Claude faça algo arriscado no navegador?
 
-Senhas, códigos de uso único e números de cartão ficam sempre por sua conta. Ative o **Modo cuidadoso** no perfil para que o Afar peça confirmação antes de o Claude abrir um site novo ou clicar para pagar, enviar ou excluir algo. A janela da extensão também tem um botão para interromper o Claude naquele navegador na hora.
+O Claude é instruído a deixar senhas, códigos de uso único e números de cartão por sua conta. Ative o **Modo cuidadoso** no perfil para que o Afar peça confirmação antes de o Claude abrir um site novo ou clicar para pagar, enviar ou excluir algo e se recuse a digitar nesses campos. A janela da extensão também tem um botão para interromper o Claude naquele navegador na hora.
 
 ## Contas
 

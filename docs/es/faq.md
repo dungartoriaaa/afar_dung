@@ -78,7 +78,7 @@ Afar se ha probado en Google Chrome. Su programa auxiliar también se registra e
 
 ### ¿Cómo evito que Claude haga algo arriesgado en mi navegador?
 
-Las contraseñas, los códigos de un solo uso y los números de tarjeta los introduces tú. Activa **Modo prudente** en el perfil para que Afar te pregunte antes de que Claude abra un sitio nuevo o pulse un botón para pagar, enviar o eliminar algo. En la ventana emergente de la extensión hay un botón para detener a Claude de inmediato en ese navegador.
+Claude tiene la instrucción de dejarte a ti las contraseñas, los códigos de un solo uso y los números de tarjeta. Activa **Modo prudente** en el perfil para que Afar te pregunte antes de que Claude abra un sitio nuevo o pulse un botón para pagar, enviar o eliminar algo, y se niegue a escribir en esos campos. En la ventana emergente de la extensión hay un botón para detener a Claude de inmediato en ese navegador.
 
 ## Cuentas
 

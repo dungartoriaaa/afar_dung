@@ -117,7 +117,7 @@ Ask Claude to check a page, click through a flow or fill in a form, and it works
 - **No new logins.** Your sites stay signed in as they are in that profile, and the extension has no account or sign-in of its own.
 - **Claude picks the profile and tells you which.** Name one ("use my Work profile") and it becomes the default on that computer.
 - **Your tabs stay yours.** Claude uses its own tab group and never moves your tabs. Type in a tab it is using and it waits until you hand it back.
-- **You stay in control.** Passwords, codes and card numbers are left to you. Careful mode, off by default, asks before a new site and before a click that sends, deletes or pays.
+- **You stay in control.** Claude is told to leave passwords, codes and card numbers to you. Careful mode, off by default, asks before a new site and before a click that sends, deletes or pays.
 - **Local only.** The extension talks only to Afar on the same computer. No server, no cloud bridge.
 
 Set-up and every rule: [Chrome](docs/chrome.md).

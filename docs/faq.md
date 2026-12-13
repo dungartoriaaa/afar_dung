@@ -78,7 +78,7 @@ Afar is tested in Google Chrome. Its helper also registers for Microsoft Edge an
 
 ### Can I stop Claude from doing something risky in my browser?
 
-Passwords, one-time codes and card numbers are always left to you. Turn on Careful mode for a profile and Afar asks before Claude opens a new site and before a click that pays, sends or deletes. The extension's popup has a button that stops Claude in that browser at once.
+Claude is told to leave passwords, one-time codes and card numbers to you. Turn on Careful mode for a profile and Afar asks before Claude opens a new site and before a click that pays, sends or deletes, and refuses to type into those fields. The extension's popup has a button that stops Claude in that browser at once.
 
 ## Accounts
 

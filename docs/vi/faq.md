@@ -78,7 +78,7 @@ Afar đã được kiểm thử trên Google Chrome. Chương trình hỗ trợ 
 
 ### Làm sao ngăn Claude thực hiện thao tác rủi ro trong trình duyệt?
 
-Claude để bạn tự nhập mật khẩu, mã dùng một lần và số thẻ. Bật **Chế độ cẩn thận** cho profile để Afar hỏi trước khi Claude mở trang web mới hoặc nhấn nút thanh toán, gửi hay xóa. Trong cửa sổ bật lên của tiện ích có nút dừng Claude ngay trên trình duyệt đó.
+Claude được dặn để bạn tự nhập mật khẩu, mã dùng một lần và số thẻ. Bật **Chế độ cẩn thận** cho profile để Afar hỏi trước khi Claude mở trang web mới hoặc nhấn nút thanh toán, gửi hay xóa, và từ chối gõ vào những ô đó. Trong cửa sổ bật lên của tiện ích có nút dừng Claude ngay trên trình duyệt đó.
 
 ## Tài khoản
 

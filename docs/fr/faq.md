@@ -78,7 +78,7 @@ Afar a été testé dans Google Chrome. Son programme auxiliaire s’enregistre 
 
 ### Comment empêcher Claude d’effectuer une action risquée dans mon navigateur ?
 
-La saisie des mots de passe, des codes à usage unique et des numéros de carte vous revient toujours. Activez le **Mode prudent** pour le profil. Afar vous demandera alors confirmation avant que Claude ouvre un nouveau site ou clique pour payer, envoyer ou supprimer quelque chose. La fenêtre de l’extension comporte aussi un bouton qui arrête immédiatement Claude dans ce navigateur.
+Claude a pour consigne de vous laisser saisir les mots de passe, les codes à usage unique et les numéros de carte. Activez le **Mode prudent** pour le profil. Afar vous demandera alors confirmation avant que Claude ouvre un nouveau site ou clique pour payer, envoyer ou supprimer quelque chose, et refusera d’écrire dans ces champs. La fenêtre de l’extension comporte aussi un bouton qui arrête immédiatement Claude dans ce navigateur.
 
 ## Comptes
 
