@@ -23,7 +23,7 @@ export default {
       items: [
         { title: "Theo dõi", body: "Các phiên trên từng máy tính đã ghép, câu trả lời đang hiện dần, từng bước gọi tool, diff, checklist, agent chạy nền và file đã đổi." },
         { title: "Quyết định", body: "Cho phép hoặc từ chối một lệnh, trả lời câu hỏi của Claude, duyệt kế hoạch. Trả lời ở đâu trước, điện thoại hay máy tính, thì câu đó có hiệu lực." },
-        { title: "Gửi prompt", body: "Tin nhắn, ảnh, file đến 25 MB và lệnh gạch chéo. Nút dừng kết thúc lượt, giống phím Esc trong terminal." },
+        { title: "Gửi prompt", body: "Tin nhắn, ảnh, file đến 25 MB và lệnh gạch chéo. Nút dừng kết thúc lượt, giống phím Esc trong terminal. Bạn cũng có thể nói thay vì gõ: chính máy tính của bạn chuyển lời nói thành chữ, không qua dịch vụ giọng nói nào." },
         { title: "Mở phiên", body: "Phiên mới trong bất kỳ dự án nào, ở terminal hoặc Claude Desktop. Phiên Claude Desktop đang ngủ sẽ thức dậy khi bạn nhắn." },
         { title: "Tùy chỉnh", body: "Đổi model và mức suy luận, chuyển sang chế độ lập kế hoạch, xem context đã dùng và từng hạn mức của gói kèm ngày đặt lại." },
         { title: "Nhận thông báo", body: "Điện thoại báo khi Claude cần bạn hoặc đã làm xong, và im lặng khi bạn đang ngồi máy tính." },
