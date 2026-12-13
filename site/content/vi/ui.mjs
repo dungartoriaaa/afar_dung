@@ -13,6 +13,8 @@ export default {
     language: "Ngôn ngữ",
     phone: "Từ điện thoại",
     server: "Trên máy chủ",
+    accounts: "Tài khoản",
+    "api-key": "API key",
     "remote-control": "So với Remote Control",
     chrome: "So với Claude in Chrome",
   },
@@ -32,6 +34,8 @@ export default {
     items: {
       phone: "Điều khiển Claude Code từ điện thoại",
       server: "Dùng Claude Code trên máy chủ từ điện thoại",
+      accounts: "Dùng nhiều tài khoản Claude Code trên một máy",
+      "api-key": "Điều khiển Claude Code từ điện thoại khi dùng API key",
       "remote-control": "So sánh Afar với Remote Control của Claude Code",
       chrome: "So sánh Afar với Claude in Chrome",
     },

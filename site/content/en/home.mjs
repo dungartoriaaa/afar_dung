@@ -36,6 +36,15 @@ export default {
       more: "Set-up, limits and how it differs from Anthropic's extension: [Afar and Claude in Chrome](page:chrome).",
     },
     {
+      type: "feature",
+      title: "Work and personal accounts, side by side",
+      body: [
+        "Keep several Claude Code accounts on one computer, each with its own folder and its own sign-in. Pick one when you start a session, or continue a conversation on the other account.",
+        "How it works: [several Claude Code accounts](page:accounts).",
+      ],
+      pictures: ["accountStart", "accountPick"],
+    },
+    {
       type: "path",
       title: "The server in the middle cannot read your sessions",
       body: "The phone and the computer both connect out to a relay, so there are no open ports and no VPN. Messages are encrypted on one end and decrypted only on the other.",

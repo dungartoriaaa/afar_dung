@@ -13,6 +13,8 @@ export default {
     language: "Idioma",
     phone: "Pelo celular",
     server: "Em um servidor",
+    accounts: "Contas",
+    "api-key": "Chave de API",
     "remote-control": "vs. Remote Control",
     chrome: "vs. Claude in Chrome",
   },
@@ -32,6 +34,8 @@ export default {
     items: {
       phone: "Controle o Claude Code pelo celular",
       server: "Claude Code em um servidor, pelo celular",
+      accounts: "Use várias contas do Claude Code no mesmo computador",
+      "api-key": "Controle o Claude Code pelo celular com uma chave de API",
       "remote-control": "Compare o Afar com o Claude Code Remote Control",
       chrome: "Compare o Afar com o Claude in Chrome",
     },

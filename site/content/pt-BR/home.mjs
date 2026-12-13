@@ -36,6 +36,15 @@ export default {
       more: "Configuração, limites e diferenças em relação à extensão da Anthropic: [Afar e Claude in Chrome](page:chrome).",
     },
     {
+      type: "feature",
+      title: "Conta de trabalho e conta pessoal, lado a lado",
+      body: [
+        "Mantenha várias contas do Claude Code no mesmo computador, cada uma com sua própria pasta e seu próprio login. Escolha uma ao iniciar uma sessão ou continue uma conversa na outra conta.",
+        "Como funciona: [várias contas do Claude Code](page:accounts).",
+      ],
+      pictures: ["accountStart", "accountPick"],
+    },
+    {
       type: "path",
       title: "O servidor intermediário não consegue ler suas sessões",
       body: "O celular e o computador fazem conexões de saída para um relay, então não há portas abertas nem VPN. As mensagens são criptografadas em uma ponta e só são descriptografadas na outra.",

@@ -10,7 +10,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { Assets } from "../src/assets.mjs";
-import { absolute, LANGS, local, ORIGIN, PAGES, REPO } from "../src/config.mjs";
+import { absolute, INDEXNOW_KEY, LANGS, local, ORIGIN, PAGES, REPO } from "../src/config.mjs";
 import { docsAnswer, docsCommand } from "../src/docs.mjs";
 import { escapeHtml } from "../src/html.mjs";
 import { layout } from "../src/layout.mjs";
@@ -104,7 +104,8 @@ export async function build(dist) {
       picture(picture) {
         const entry = pictures[picture];
         if (!entry) throw new Error(`content/${lang}/pictures.mjs has no "${picture}"`);
-        return { alt: entry.alt, light: file(entry.light), dark: entry.dark && file(entry.dark), large: entry.large && file(entry.large) };
+        const { alt, isPhone, ...versions } = entry;
+        return { alt, ...Object.fromEntries(Object.entries(versions).map(([key, path]) => [key, file(path)])) };
       },
       /** A FAQ section's questions: `docs` names one answered in the docs, `q` and `a` are the page's own. */
       questions: s => s.items.map(item => (item.docs ? { q: item.docs, a: docsAnswer(ROOT, lang, item.docs) } : { q: item.q, a: [item.a].flat() })),
@@ -136,6 +137,7 @@ export async function build(dist) {
   write("/404.html", layout(ctx, { path: "/404.html", title: `${notFound.title} | Afar`, description: notFound.body, isHidden: true, alternates: [], sections: [] },
     `<section class="lost"><div class="wrap"><h1>${escapeHtml(notFound.title)}</h1><p class="lead">${escapeHtml(notFound.body)}</p><p class="actions"><a class="button" href="${local("/")}">${escapeHtml(notFound.home)}</a></p></div></section>`));
   write("/sitemap.xml", sitemap(built));
+  write(`/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
   write("/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${absolute("/sitemap.xml")}\n`);
   return built;
 }

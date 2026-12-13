@@ -9,6 +9,16 @@ export default {
   thread: { ...screen("thread"), isPhone: true, alt: "选择 Yes 之后的同一个会话：迁移已经执行，四项任务完成了两项，Claude 的回复正在陆续显示。" },
   chromeSteps: { ...screen("chrome"), isPhone: true, alt: "手机上的会话：Claude 选择了 Chrome 个人资料 Work，打开 example.com/pricing，截了一张图，然后点击 Yearly。" },
   server: { ...screen("server"), isPhone: true, alt: "手机上的 Afar 列出电脑 build-server 上的会话，其中两个在等待回答。" },
+  accountStart: { ...screen("accountStart"), isPhone: true, alt: "在手机上新建会话：可选 Claude Desktop、Work 账号的终端、Personal 账号的终端或 VS Code。" },
+  accountPick: { ...screen("accountPick"), isPhone: true, alt: "在其他账号上继续：会话正在 Work 上运行，可以选择 Personal。" },
+  accountCopy: { ...screen("accountCopy"), isPhone: true, alt: "复制还是移动：复制后两个账号都保留这段对话；移动要等电脑上的会话结束后才能进行。" },
+  accountsDashboard: {
+    light: "screens/dashboard-accounts-light.webp",
+    dark: "screens/dashboard-accounts-dark.webp",
+    narrow: "screens/dashboard-accounts-narrow-light.webp",
+    narrowDark: "screens/dashboard-accounts-narrow-dark.webp",
+    alt: "Afar 控制面板的 Accounts 页面：Claude Desktop、Personal 和 Work 各自显示邮箱、文件夹和正在运行的会话，下面是添加账号和移动会话。",
+  },
   chromeAtWork: {
     light: "media/chrome-at-work-1600.webp",
     large: "docs/media/chrome/at-work.webp",

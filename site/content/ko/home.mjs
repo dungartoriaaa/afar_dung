@@ -36,6 +36,15 @@ export default {
       more: "설정 방법과 제한 사항, Anthropic 확장 프로그램과의 차이는 [Afar와 Claude in Chrome](page:chrome)에서 확인하세요.",
     },
     {
+      type: "feature",
+      title: "업무용 계정과 개인용 계정을 나란히",
+      body: [
+        "한 컴퓨터에 여러 Claude Code 계정을 두고 쓰세요. 계정마다 폴더와 로그인이 따로 있습니다. 세션을 시작할 때 계정을 고르거나 다른 계정에서 대화를 이어 갈 수 있습니다.",
+        "사용 방법은 [여러 Claude Code 계정](page:accounts)에서 확인하세요.",
+      ],
+      pictures: ["accountStart", "accountPick"],
+    },
+    {
       type: "path",
       title: "중간에 있는 서버는 세션을 읽을 수 없습니다",
       body: "휴대폰과 컴퓨터가 각자 릴레이로 나가는 연결을 만들기 때문에 포트를 열거나 VPN을 쓸 필요가 없습니다. 메시지는 한쪽 끝에서 암호화되고 반대쪽 끝에서만 복호화됩니다.",

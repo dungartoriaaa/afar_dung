@@ -13,6 +13,8 @@ export default {
     language: "Langue",
     phone: "Depuis le téléphone",
     server: "Sur un serveur",
+    accounts: "Comptes",
+    "api-key": "Clé API",
     "remote-control": "vs Remote Control",
     chrome: "vs Claude in Chrome",
   },
@@ -32,6 +34,8 @@ export default {
     items: {
       phone: "Contrôler Claude Code depuis son téléphone",
       server: "Utiliser Claude Code sur un serveur depuis son téléphone",
+      accounts: "Utiliser plusieurs comptes Claude Code sur un même ordinateur",
+      "api-key": "Contrôler Claude Code depuis son téléphone avec une clé API",
       "remote-control": "Comparer Afar et Claude Code Remote Control",
       chrome: "Comparer Afar et Claude in Chrome",
     },

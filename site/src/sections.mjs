@@ -19,14 +19,17 @@ function code(ctx, source, { canCopy = true } = {}) {
   );
 }
 
-/** A picture that follows the browser's light or dark theme when it has both. */
+/** A picture that follows the browser's light or dark theme when it has both, with its own crop for phones when it has one. */
 function picture(ctx, name, { eager = false, sizes } = {}) {
-  const { light, dark, large, alt } = ctx.picture(name);
+  const { light, dark, large, narrow, narrowDark, alt } = ctx.picture(name);
+  const source = (image, media) => image && `<source media="${media}" srcset="${image.url}" width="${image.width}" height="${image.height}">`;
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
   const srcset = large ? ` srcset="${light.url} ${light.width}w, ${large.url} ${large.width}w" sizes="${sizes}"` : "";
   return join(
     "<picture>",
-    dark && `<source media="(prefers-color-scheme: dark)" srcset="${dark.url}">`,
+    source(narrowDark, "(max-width: 480px) and (prefers-color-scheme: dark)"),
+    source(narrow, "(max-width: 480px)"),
+    source(dark, "(prefers-color-scheme: dark)"),
     `<img src="${light.url}"${srcset} width="${light.width}" height="${light.height}" alt="${escapeHtml(alt)}" ${load} decoding="async">`,
     "</picture>",
   );

@@ -36,6 +36,15 @@ export default {
       more: "Einrichtung, Grenzen und der Unterschied zur Erweiterung von Anthropic: [Afar und Claude in Chrome](page:chrome).",
     },
     {
+      type: "feature",
+      title: "Berufliches und privates Konto nebeneinander",
+      body: [
+        "Nutze mehrere Claude-Code-Konten auf einem Computer, jedes mit eigenem Ordner und eigener Anmeldung. Wähle eines aus, wenn du eine Sitzung startest, oder setze eine Unterhaltung auf dem anderen Konto fort.",
+        "So funktioniert es: [mehrere Claude-Code-Konten](page:accounts).",
+      ],
+      pictures: ["accountStart", "accountPick"],
+    },
+    {
       type: "path",
       title: "Der Server in der Mitte kann deine Sitzungen nicht lesen",
       body: "Handy und Computer verbinden sich beide von sich aus mit einem Relay. Deshalb brauchst du weder offene Ports noch ein VPN. Nachrichten werden an einem Ende verschlüsselt und erst am anderen entschlüsselt.",

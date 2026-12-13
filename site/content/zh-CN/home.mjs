@@ -36,6 +36,15 @@ export default {
       more: "设置方法、限制，以及与 Anthropic 的扩展有什么区别：[Afar 与 Claude in Chrome](page:chrome)。",
     },
     {
+      type: "feature",
+      title: "工作账号和个人账号，分开使用",
+      body: [
+        "在一台电脑上保留多个 Claude Code 账号，每个账号有自己的文件夹和登录状态。新建会话时选择账号，也可以在另一个账号上继续对话。",
+        "使用方法：[多个 Claude Code 账号](page:accounts)。",
+      ],
+      pictures: ["accountStart", "accountPick"],
+    },
+    {
       type: "path",
       title: "中间的服务器读不到你的会话",
       body: "手机和电脑都主动向外连接到一个中继，所以不用开放端口，也不用 VPN。消息在一端加密，只在另一端解密。",

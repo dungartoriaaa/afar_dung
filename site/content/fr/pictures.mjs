@@ -9,6 +9,16 @@ export default {
   thread: { ...screen("thread"), isPhone: true, alt: "La même session après « Yes » : la migration est exécutée, deux tâches sur quatre sont terminées et la réponse de Claude s’affiche en continu." },
   chromeSteps: { ...screen("chrome"), isPhone: true, alt: "Une session sur un téléphone : Claude a choisi le profil Chrome Work, ouvert example.com/pricing, pris une capture d’écran et cliqué sur « Yearly »." },
   server: { ...screen("server"), isPhone: true, alt: "Afar sur un téléphone, avec les sessions d’un ordinateur nommé build-server. Deux d’entre elles attendent une réponse." },
+  accountStart: { ...screen("accountStart"), isPhone: true, alt: "Lancement d’une session sur un téléphone : Claude Desktop, Terminal avec le compte Work, Terminal avec le compte Personal ou VS Code." },
+  accountPick: { ...screen("accountPick"), isPhone: true, alt: "Continuer sur un autre compte : la session utilise Work, et vous pouvez choisir Personal." },
+  accountCopy: { ...screen("accountCopy"), isPhone: true, alt: "Copier ou déplacer : les deux comptes gardent la conversation, ou elle est déplacée une fois la session terminée sur l’ordinateur." },
+  accountsDashboard: {
+    light: "screens/dashboard-accounts-light.webp",
+    dark: "screens/dashboard-accounts-dark.webp",
+    narrow: "screens/dashboard-accounts-narrow-light.webp",
+    narrowDark: "screens/dashboard-accounts-narrow-dark.webp",
+    alt: "La page « Accounts » du tableau de bord d’Afar : Claude Desktop, Personal et Work, chacun avec son adresse e-mail, son dossier et ses sessions en direct, puis « Add account » et « Move sessions ».",
+  },
   chromeAtWork: {
     light: "media/chrome-at-work-1600.webp",
     large: "docs/media/chrome/at-work.webp",

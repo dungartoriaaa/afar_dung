@@ -484,10 +484,10 @@ code {
   width: 100%;
 }
 
-/* The picture has light screens only, so it steps back a little on a dark page. */
+/* A picture with light screens only steps back a little on a dark page. */
 @media (prefers-color-scheme: dark) {
-  .wide img,
-  .card-shot img {
+  .wide img:not(source ~ img),
+  .card-shot img:not(source ~ img) {
     filter: brightness(0.88);
   }
 }
@@ -592,6 +592,10 @@ code {
 
 .hero-wide .hero-copy {
   max-width: 820px;
+}
+
+.hero-wide .wide {
+  box-shadow: 0 0 0 1px var(--hair-2), var(--shadow);
 }
 
 /* Sections */
@@ -1039,7 +1043,7 @@ h2 + .intro,
 
 /* Smaller screens */
 
-@media (max-width: 1000px) {
+@media (max-width: 1160px) {
   .site-header .links {
     display: none;
   }
@@ -1202,7 +1206,7 @@ h2 + .intro,
   }
 
   /* The popup and the phone are what the picture is about; the page behind them can go. */
-  .wide img {
+  .wide img:not(source ~ img) {
     aspect-ratio: 1.12;
     object-fit: cover;
     object-position: right;
@@ -1220,6 +1224,12 @@ h2 + .intro,
 }
 
 @media (max-width: 400px) {
+  /* A long path may break rather than push the page wider. */
+  :not(pre) > code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
   /* Small enough to keep "Claude in Chrome" on one line at 320px. */
   h1 {
     font-size: clamp(1.75rem, 10vw - 0.25rem, 2.25rem);

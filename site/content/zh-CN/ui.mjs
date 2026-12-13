@@ -13,6 +13,8 @@ export default {
     language: "语言",
     phone: "用手机操控",
     server: "在服务器上使用",
+    accounts: "账号",
+    "api-key": "API 密钥",
     "remote-control": "对比 Remote Control",
     chrome: "对比 Claude in Chrome",
   },
@@ -32,6 +34,8 @@ export default {
     items: {
       phone: "用手机操控 Claude Code",
       server: "用手机操控服务器上的 Claude Code",
+      accounts: "在一台电脑上使用多个 Claude Code 账号",
+      "api-key": "使用 API 密钥时，用手机操控 Claude Code",
       "remote-control": "Afar 与 Claude Code Remote Control 对比",
       chrome: "Afar 与 Claude in Chrome 对比",
     },

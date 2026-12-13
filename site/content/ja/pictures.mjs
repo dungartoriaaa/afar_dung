@@ -9,6 +9,16 @@ export default {
   thread: { ...screen("thread"), isPhone: true, alt: "Yes を選んだあとの同じセッション。マイグレーションは実行済みで、4 項目中 2 項目が完了し、Claude の返信が少しずつ表示されている。" },
   chromeSteps: { ...screen("chrome"), isPhone: true, alt: "スマホのセッション。Claude が Chrome の Work プロファイルを選び、example.com/pricing を開いてスクリーンショットを撮り、Yearly をクリックした。" },
   server: { ...screen("server"), isPhone: true, alt: "スマホの Afar に、build-server というコンピューターのセッションが並ぶ。うち 2 件が回答待ち。" },
+  accountStart: { ...screen("accountStart"), isPhone: true, alt: "スマホでセッションを始める画面。Claude Desktop、Work アカウントのターミナル、Personal アカウントのターミナル、VS Code が並ぶ。" },
+  accountPick: { ...screen("accountPick"), isPhone: true, alt: "「別のアカウントで続ける」の画面。セッションは Work で動いていて、Personal を選べる。" },
+  accountCopy: { ...screen("accountCopy"), isPhone: true, alt: "コピーか移動かを選ぶ画面。コピーすると両方のアカウントに会話が残る。移動できるのは、コンピューターでセッションが終了してから。" },
+  accountsDashboard: {
+    light: "screens/dashboard-accounts-light.webp",
+    dark: "screens/dashboard-accounts-dark.webp",
+    narrow: "screens/dashboard-accounts-narrow-light.webp",
+    narrowDark: "screens/dashboard-accounts-narrow-dark.webp",
+    alt: "Afar のダッシュボードの Accounts ページ。Claude Desktop、Personal、Work のそれぞれにメールアドレス、フォルダー、実行中のセッションが表示され、その下にアカウントの追加とセッションの移動が続く。",
+  },
   chromeAtWork: {
     light: "media/chrome-at-work-1600.webp",
     large: "docs/media/chrome/at-work.webp",

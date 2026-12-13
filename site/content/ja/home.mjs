@@ -36,6 +36,15 @@ export default {
       more: "設定方法、制限、Anthropic の拡張機能との違いは [Afar と Claude in Chrome](page:chrome) をご覧ください。",
     },
     {
+      type: "feature",
+      title: "仕事用と個人用のアカウントを 1 台で",
+      body: [
+        "1 台のコンピューターで複数の Claude Code アカウントを使えます。フォルダーもログインもアカウントごとに別々です。セッションを始めるときにアカウントを選んだり、別のアカウントで会話を続けたりできます。",
+        "使い方は[複数の Claude Code アカウント](page:accounts)をご覧ください。",
+      ],
+      pictures: ["accountStart", "accountPick"],
+    },
+    {
       type: "path",
       title: "間にあるサーバーは、中身を読めません",
       body: "スマホとコンピューターは、どちらも自分の側からリレーに接続します。ポート開放も VPN も不要です。メッセージは一方で暗号化され、もう一方でのみ復号されます。",

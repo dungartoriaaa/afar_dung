@@ -13,6 +13,8 @@ export default {
     language: "言語",
     phone: "スマホから使う",
     server: "サーバーで使う",
+    accounts: "アカウント",
+    "api-key": "API キー",
     "remote-control": "Remote Control と比較",
     chrome: "Claude in Chrome と比較",
   },
@@ -32,6 +34,8 @@ export default {
     items: {
       phone: "Claude Code をスマホから操作する",
       server: "サーバーの Claude Code をスマホから使う",
+      accounts: "1 台で複数の Claude Code アカウントを使い分ける",
+      "api-key": "API キーのまま Claude Code をスマホから操作する",
       "remote-control": "Afar と Claude Code Remote Control を比較する",
       chrome: "Afar と Claude in Chrome を比較する",
     },

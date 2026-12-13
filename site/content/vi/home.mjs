@@ -36,6 +36,15 @@ export default {
       more: "Cách cài, giới hạn và điểm khác với tiện ích của Anthropic: [Afar và Claude in Chrome](page:chrome).",
     },
     {
+      type: "feature",
+      title: "Tài khoản công việc và cá nhân, cùng một máy",
+      body: [
+        "Giữ nhiều tài khoản Claude Code trên một máy tính, mỗi tài khoản có thư mục và đăng nhập riêng. Chọn tài khoản khi mở phiên, hoặc tiếp tục một cuộc trò chuyện bằng tài khoản kia.",
+        "Cách dùng: [nhiều tài khoản Claude Code](page:accounts).",
+      ],
+      pictures: ["accountStart", "accountPick"],
+    },
+    {
       type: "path",
       title: "Máy chủ ở giữa không đọc được phiên của bạn",
       body: "Điện thoại và máy tính đều kết nối ra ngoài tới một relay, nên không phải mở cổng hay dùng VPN. Tin nhắn được mã hóa ở một đầu và chỉ giải mã ở đầu kia.",

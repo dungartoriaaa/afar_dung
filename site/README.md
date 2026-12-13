@@ -6,6 +6,7 @@ The pages at <https://nk-batman21.github.io/afar/>, in the nine languages of the
 pnpm --filter @afar/site preview   # builds, then serves http://127.0.0.1:4321/afar/
 pnpm --filter @afar/site test      # builds into a temporary folder and checks every page
 pnpm --filter @afar/site build     # writes site/dist
+pnpm --filter @afar/site notify    # after publishing: tells Bing and other IndexNow search engines which pages changed
 ```
 
 A push to `main` that touches the site publishes it ([site.yml](../.github/workflows/site.yml)).
@@ -19,7 +20,7 @@ A push to `main` that touches the site publishes it ([site.yml](../.github/workf
 | `media/` | The preview picture and a smaller copy of the Chrome picture |
 | `verification.json` | The codes Google Search Console and Bing Webmaster Tools give to prove the site is ours. Empty means no tag |
 
-The screens of the app in demo mode are not on `main` here, because installing the plugin downloads that branch. They are in `site/screens` on the [`media` branch](https://github.com/nk-batman21/afar/tree/media), and the first build copies them to `site/.screens`. Delete that folder to fetch them again. `pnpm --filter @afar/site capture` takes new ones into `site/media/screens`, which a build uses first.
+The screens of the app in demo mode are not on `main` here, because installing the plugin downloads that branch. They are in `site/screens` on the [`media` branch](https://github.com/nk-batman21/afar/tree/media), and the first build copies them to `site/.screens`. Delete that folder to fetch them again. `pnpm --filter @afar/site capture` (the phone app) and `capture:dashboard` (the Accounts page on the computer) take new ones into `site/media/screens`, which a build uses first.
 
 ## Which language a visitor gets
 

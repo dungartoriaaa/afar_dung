@@ -12,6 +12,8 @@ import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { toWebp } from "./webp.mjs";
+
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const WEB = resolve(SITE, "../web");
 const OUT = join(SITE, "media/screens");
@@ -21,13 +23,22 @@ const { serve } = await import(new URL("../../web/e2e/serve.mjs", import.meta.ur
 
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.4, isMobile: true, hasTouch: true };
 const DESKTOP = { viewport: { width: 1440, height: 900 } };
-const QUALITY = 0.82;
 /** One evening, so "Waiting since" and "12 min ago" read the same in every shot. */
 const CLOCK = new Date("2026-12-08T18:30:00Z");
 const LOCALES = { en: "en-US", vi: "vi-VN", "zh-CN": "zh-CN", ja: "ja-JP", ko: "ko-KR", es: "es-ES", "pt-BR": "pt-BR", de: "de-DE", fr: "fr-FR" };
 
 const settle = (page, ms = 900) => page.waitForTimeout(ms);
 const noSkeletons = page => page.waitForFunction(() => !document.querySelector(".skel"));
+
+/** The sheet that continues a session on another account of the computer. */
+async function openHandOff(page) {
+  await page.goto("/s/s-checkout?demo");
+  await page.locator(".dock .choice.hold").waitFor();
+  await page.locator("header .bar-circle").last().click();
+  // Continue on another account sits just above Hide, the last row of the sheet.
+  await page.locator(".sheet-row").nth(-2).click();
+  await page.locator(".sheet-row .set-text small").first().waitFor();
+}
 
 /** Each screen: the device, and how to reach it. */
 const SCREENS = {
@@ -65,27 +76,26 @@ const SCREENS = {
     await settle(page, 600);
     await noSkeletons(page);
   } },
+  // A new session: where it starts, and under which account.
+  accountStart: { device: PHONE, async open(page) {
+    await page.goto("/?demo");
+    await noSkeletons(page);
+    await page.locator(".start-open").focus();
+    await page.keyboard.press("Enter");
+    await page.locator(".nt-account").click();
+  } },
+  // Continue a session on another account: which one, then copy or move.
+  accountPick: { device: PHONE, open: openHandOff },
+  accountCopy: { device: PHONE, async open(page) {
+    await openHandOff(page);
+    await page.locator(".sheet-row:not([disabled])").last().click();
+  } },
   // A session on a wide screen: sidebar, conversation, environment panel.
   desktop: { device: DESKTOP, async open(page) {
     await page.goto("/s/s-checkout?demo");
     await page.locator(".dock .choice.hold").waitFor();
   } },
 };
-
-/** PNG bytes to WebP bytes, encoded by the browser itself so no image library is needed. */
-async function toWebp(converter, png) {
-  const url = await converter.evaluate(async ([b64, quality]) => {
-    const img = new Image();
-    img.src = `data:image/png;base64,${b64}`;
-    await img.decode();
-    const canvas = document.createElement("canvas");
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-    canvas.getContext("2d").drawImage(img, 0, 0);
-    return canvas.toDataURL("image/webp", quality);
-  }, [png.toString("base64"), QUALITY]);
-  return Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
-}
 
 const args = process.argv.slice(2);
 const distAt = args.indexOf("--dist");
