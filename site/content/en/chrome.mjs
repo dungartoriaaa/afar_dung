@@ -31,7 +31,7 @@ export default {
         ["Does it use my signed-in sites?", "Yes, as they are in that profile.", `Yes, it [shares the browser's login state](${DOCS}).`],
         ["Where do its tabs go?", "In a tab group per session. You can also hand over a tab you already have open.", `In [a tab group](${DOCS}) tied to the session.`],
         ["Does it ask first?", "Claude decides by default. Careful mode, per profile, asks before a new site and before a click that sends, deletes or pays.", `You approve a site [when Claude Code asks](${DOCS}#manage-site-permissions), and can allow that site for the whole session.`],
-        ["Who types passwords?", "You do. Passwords, one-time codes and card numbers are left to you.", `You do. Claude [pauses](${DOCS}) at a login page or CAPTCHA and asks you to handle it.`],
+        ["Who types passwords?", "You do. Claude is told to leave passwords, one-time codes and card numbers to you. In Careful mode Afar also refuses those fields itself.", `You do. Claude [pauses](${DOCS}) at a login page or CAPTCHA and asks you to handle it.`],
         ["What else is there?", "Every step and screenshot also shows on your paired phone.", `[GIF recordings](${DOCS}#record-a-demo-gif), and [shortcuts and scheduled tasks](${DOCS}#extension-signed-in-to-a-different-organization) saved in the extension.`],
       ],
     },

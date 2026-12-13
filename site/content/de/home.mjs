@@ -31,7 +31,7 @@ export default {
         { icon: "sign-in", title: "Keine neue Anmeldung", body: "Die Erweiterung hat kein eigenes Konto. Auf deinen Websites bleibst du angemeldet wie bisher." },
         { icon: "laptop", title: "Nur dieser Computer", body: "Die Erweiterung spricht nur mit Afar auf demselben Computer. Diese Verbindung läuft nicht über die Cloud." },
         { icon: "tabs", title: "Eine eigene Tabgruppe", body: "Claude verschiebt deine Tabs nie. Tippst du in einem Tab, den Claude gerade nutzt, wartet Claude, bis du ihn zurückgibst." },
-        { icon: "password", title: "Passwörter gibst du ein", body: "Passwörter, Einmalcodes und Kartennummern bleiben dir überlassen." },
+        { icon: "password", title: "Passwörter gibst du ein", body: "Claude ist angewiesen, Passwörter, Einmalcodes und Kartennummern dir zu überlassen." },
       ],
       more: "Einrichtung, Grenzen und der Unterschied zur Erweiterung von Anthropic: [Afar und Claude in Chrome](page:chrome).",
     },

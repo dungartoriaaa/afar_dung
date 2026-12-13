@@ -31,7 +31,7 @@ export default {
         { icon: "sign-in", title: "Pas besoin de vous reconnecter", body: "L’extension n’a pas de compte propre. Vous restez connecté à vos sites comme avant." },
         { icon: "laptop", title: "Cet ordinateur uniquement", body: "L’extension ne communique qu’avec Afar, sur le même ordinateur. Il n’y a pas de passerelle dans le cloud." },
         { icon: "tabs", title: "Son propre groupe d’onglets", body: "Claude ne déplace jamais vos onglets. Si vous tapez dans un onglet qu’il utilise, il attend que vous le lui rendiez." },
-        { icon: "password", title: "Vos mots de passe restent à vous", body: "C’est vous qui saisissez les mots de passe, les codes à usage unique et les numéros de carte." },
+        { icon: "password", title: "Vos mots de passe restent à vous", body: "Afar demande à Claude de vous laisser saisir les mots de passe, les codes à usage unique et les numéros de carte." },
       ],
       more: "Configuration, limites et différences avec l’extension d’Anthropic : [Afar et Claude in Chrome](page:chrome).",
     },

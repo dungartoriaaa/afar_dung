@@ -39,7 +39,7 @@ export default {
       type: "prose",
       title: "테스트 현황",
       list: [
-        "**직접 지정한 base URL:** 2026년 12월 14일에 Linux의 Claude Code 2.1.346에서 시험했습니다. `ANTHROPIC_BASE_URL`과 `ANTHROPIC_AUTH_TOKEN`은 제공업체 역할을 하는 테스트 서버를 가리켰고, 모델 이름도 Claude가 아니었습니다. Afar를 설치하고 휴대폰을 페어링할 수 있었습니다. 휴대폰에서 보낸 프롬프트에 답변이 왔고, 승인을 기다리는 명령어도 휴대폰에 표시되었습니다.",
+        "**API 키 또는 직접 지정한 base URL:** 2026년 12월 14일에 Linux의 Claude Code 2.1.346에서 `ANTHROPIC_API_KEY`와 `ANTHROPIC_AUTH_TOKEN`으로 각각 시험했습니다. `ANTHROPIC_BASE_URL`은 실제 제공업체가 아닌 테스트 서버를 가리켰습니다. 휴대폰 크기의 브라우저에서 페어링, 세션 보기, 프롬프트 보내기, 명령어 승인과 거부가 모두 동작했습니다.",
         `**Amazon Bedrock, Google Cloud의 Agent Platform, Microsoft Foundry:** 아직 테스트하지 않았습니다. Afar는 모델 제공업체와 통신하지 않으므로 똑같이 작동할 것으로 예상합니다. 작동하지 않으면 [이슈를 등록해 주세요](${ISSUES}).`,
         "**Chrome:** Afar의 Chrome 연결에도 계정이 없습니다. Claude Code 2.1.328 이상과 Afar Browser Link 확장 프로그램이 필요합니다([작동 방식](page:chrome)).",
       ],

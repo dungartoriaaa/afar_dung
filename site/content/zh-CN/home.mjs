@@ -31,7 +31,7 @@ export default {
         { icon: "sign-in", title: "不用重新登录", body: "扩展没有自己的账号，网站的登录状态也保持不变。" },
         { icon: "laptop", title: "只在这台电脑上", body: "扩展只与同一台电脑上的 Afar 通信，不经过云端转接。" },
         { icon: "tabs", title: "独立的标签页组", body: "Claude 不会移动你的标签页。如果你在它正在用的标签页里输入内容，它会暂停，等你交还后再继续。" },
-        { icon: "password", title: "密码由你输入", body: "密码、一次性验证码和卡号都留给你自己填写。" },
+        { icon: "password", title: "密码由你输入", body: "Afar 要求 Claude 把密码、一次性验证码和卡号留给你自己填写。" },
       ],
       more: "设置方法、限制，以及与 Anthropic 的扩展有什么区别：[Afar 与 Claude in Chrome](page:chrome)。",
     },

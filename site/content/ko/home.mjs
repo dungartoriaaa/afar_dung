@@ -31,7 +31,7 @@ export default {
         { icon: "sign-in", title: "새로 로그인할 필요 없음", body: "확장 프로그램에는 별도 계정이 없습니다. 사이트의 로그인 상태도 그대로 유지됩니다." },
         { icon: "laptop", title: "이 컴퓨터 안에서만", body: "확장 프로그램은 같은 컴퓨터의 Afar와만 통신합니다. 이 연결은 클라우드를 거치지 않습니다." },
         { icon: "tabs", title: "전용 탭 그룹", body: "Claude는 내 탭을 옮기지 않습니다. Claude가 사용 중인 탭에 직접 입력하면 다시 맡길 때까지 기다립니다." },
-        { icon: "password", title: "비밀번호는 직접 입력", body: "비밀번호, 일회용 코드, 카드 번호는 사용자가 직접 입력합니다." },
+        { icon: "password", title: "비밀번호는 직접 입력", body: "비밀번호, 일회용 코드, 카드 번호는 사용자에게 맡기도록 Claude에게 지시합니다." },
       ],
       more: "설정 방법과 제한 사항, Anthropic 확장 프로그램과의 차이는 [Afar와 Claude in Chrome](page:chrome)에서 확인하세요.",
     },

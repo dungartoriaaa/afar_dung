@@ -31,7 +31,7 @@ export default {
         ["¿Usa los sitios donde ya inicié sesión?", "Sí, tal como están en ese perfil.", `Sí, [comparte las sesiones iniciadas](${DOCS}) en el navegador.`],
         ["¿Dónde quedan sus pestañas?", "En un grupo de pestañas por sesión. También puedes cederle una que ya tengas abierta.", `En [un grupo de pestañas](${DOCS}) asociado a la sesión.`],
         ["¿Pregunta antes de actuar?", "Por defecto, Claude decide. El Modo prudente, que se activa por perfil, pregunta antes de entrar en un sitio nuevo y antes de un clic que envía, elimina o paga.", `Apruebas un sitio [cuando Claude Code te pregunta](${DOCS}#manage-site-permissions), y puedes permitir ese sitio durante toda la sesión.`],
-        ["¿Quién escribe las contraseñas?", "Tú. También los códigos de un solo uso y los números de tarjeta.", `Tú. Claude [se detiene](${DOCS}) ante una página de inicio de sesión o un CAPTCHA y te pide que te encargues.`],
+        ["¿Quién escribe las contraseñas?", "Tú. Afar le indica a Claude que te deje a ti las contraseñas, los códigos de un solo uso y los números de tarjeta. En el modo prudente, Afar también bloquea esos campos.", `Tú. Claude [se detiene](${DOCS}) ante una página de inicio de sesión o un CAPTCHA y te pide que te encargues.`],
         ["¿Qué más ofrece?", "Cada paso y cada captura de pantalla también aparecen en tu teléfono vinculado.", `[Grabaciones en GIF](${DOCS}#record-a-demo-gif), y [atajos y tareas programadas](${DOCS}#extension-signed-in-to-a-different-organization) que se guardan en la extensión.`],
       ],
     },

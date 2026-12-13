@@ -39,7 +39,7 @@ export default {
       type: "prose",
       title: "哪些情况已经测试过",
       list: [
-        "**自己的 base URL：** 2026 年 12 月 14 日在 Linux 上用 Claude Code 2.1.346 试过。`ANTHROPIC_BASE_URL` 和 `ANTHROPIC_AUTH_TOKEN` 指向一台模拟提供商的测试服务器，模型名称也不是 Claude 的。Afar 可以安装，手机可以配对，从手机发送的提示词得到了回复，等待批准的命令也显示在手机上。",
+        "**API 密钥或自己的 base URL：** 2026 年 12 月 14 日在 Linux 上用 Claude Code 2.1.346 试过，分别使用了 `ANTHROPIC_API_KEY` 和 `ANTHROPIC_AUTH_TOKEN`。`ANTHROPIC_BASE_URL` 指向一台测试服务器，不是真实的提供商。在手机尺寸的浏览器里，配对、查看会话、发送提示词、批准和拒绝命令都能正常使用。",
         `**Amazon Bedrock、Google Cloud 的 Agent Platform 和 Microsoft Foundry：** 还没有测试过。Afar 从不与模型提供商通信，所以应该同样能用。如果不行，请[报告问题](${ISSUES})。`,
         "**Chrome：** Afar 连接 Chrome 也不需要账号，但需要 Claude Code 2.1.328 或更高版本，以及 Afar Browser Link 扩展（[工作方式](page:chrome)）。",
       ],

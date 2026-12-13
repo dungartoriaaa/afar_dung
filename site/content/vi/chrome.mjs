@@ -31,7 +31,7 @@ export default {
         ["Có dùng các trang đã đăng nhập không?", "Có, đúng như trong profile đó.", `Có, nó [dùng chung trạng thái đăng nhập](${DOCS}) của trình duyệt.`],
         ["Tab của Claude nằm ở đâu?", "Trong nhóm tab riêng của từng phiên. Bạn cũng có thể giao một tab đang mở.", `Trong [một nhóm tab](${DOCS}) gắn với phiên.`],
         ["Có hỏi trước không?", "Mặc định Claude tự quyết định. Chế độ cẩn thận, bật theo từng profile, hỏi trước khi vào trang mới và trước cú bấm gửi, xóa hay thanh toán.", `Bạn duyệt trang web [khi Claude Code hỏi](${DOCS}#manage-site-permissions), và có thể cho phép trang đó trong cả phiên.`],
-        ["Ai nhập mật khẩu?", "Bạn. Mật khẩu, mã dùng một lần và số thẻ luôn để bạn tự điền.", `Bạn. Claude [tạm dừng](${DOCS}) ở trang đăng nhập hoặc CAPTCHA và nhờ bạn xử lý.`],
+        ["Ai nhập mật khẩu?", "Bạn. Claude được dặn để mật khẩu, mã dùng một lần và số thẻ cho bạn tự điền. Trong Chế độ cẩn thận, chính Afar cũng chặn các trường này.", `Bạn. Claude [tạm dừng](${DOCS}) ở trang đăng nhập hoặc CAPTCHA và nhờ bạn xử lý.`],
         ["Còn gì khác?", "Mọi thao tác và ảnh chụp cũng hiện trên điện thoại đã ghép.", `[Quay GIF](${DOCS}#record-a-demo-gif), cùng [phím tắt và tác vụ hẹn giờ](${DOCS}#extension-signed-in-to-a-different-organization) lưu trong tiện ích.`],
       ],
     },

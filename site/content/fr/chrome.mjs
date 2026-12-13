@@ -31,7 +31,7 @@ export default {
         ["Claude utilise-t-il les sites où je suis connecté ?", "Oui, tels qu’ils sont dans ce profil.", `Oui, il [partage l’état de connexion du navigateur](${DOCS}).`],
         ["Où s’ouvrent ses onglets ?", "Dans un groupe d’onglets par session. Vous pouvez aussi lui confier un onglet déjà ouvert.", `Dans [un groupe d’onglets](${DOCS}) lié à la session.`],
         ["Demande-t-il avant d’agir ?", "Par défaut, Claude décide. Le Mode prudent, à activer pour chaque profil, demande votre accord avant un nouveau site et avant un clic qui envoie, supprime ou paie.", `Vous approuvez un site [quand Claude Code le demande](${DOCS}#manage-site-permissions), et pouvez l’autoriser pour toute la session.`],
-        ["Qui saisit les mots de passe ?", "Vous. La saisie des mots de passe, des codes à usage unique et des numéros de carte vous revient.", `Vous. Claude [s’interrompt](${DOCS}) devant une page de connexion ou un CAPTCHA et vous demande de vous en occuper.`],
+        ["Qui saisit les mots de passe ?", "Vous. Afar demande à Claude de vous laisser saisir les mots de passe, les codes à usage unique et les numéros de carte. En mode prudent, Afar bloque également ces champs.", `Vous. Claude [s’interrompt](${DOCS}) devant une page de connexion ou un CAPTCHA et vous demande de vous en occuper.`],
         ["Quoi d’autre ?", "Chaque étape et chaque capture d’écran s’affichent aussi sur votre téléphone associé.", `Des [enregistrements GIF](${DOCS}#record-a-demo-gif), ainsi que des [raccourcis et tâches planifiées](${DOCS}#extension-signed-in-to-a-different-organization) enregistrés dans l’extension.`],
       ],
     },

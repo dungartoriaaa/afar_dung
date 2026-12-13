@@ -31,7 +31,7 @@ export default {
         { icon: "sign-in", title: "Không phải đăng nhập lại", body: "Tiện ích không có tài khoản riêng. Trang nào đang đăng nhập thì vẫn giữ nguyên." },
         { icon: "laptop", title: "Chỉ trên máy tính này", body: "Tiện ích chỉ nói chuyện với Afar trên cùng máy, không qua dịch vụ đám mây." },
         { icon: "tabs", title: "Nhóm tab riêng", body: "Claude không di chuyển tab của bạn. Khi bạn gõ vào tab Claude đang dùng, Claude chờ đến khi bạn giao lại." },
-        { icon: "password", title: "Mật khẩu do bạn nhập", body: "Mật khẩu, mã dùng một lần và số thẻ luôn để bạn tự điền." },
+        { icon: "password", title: "Mật khẩu do bạn nhập", body: "Claude được dặn để mật khẩu, mã dùng một lần và số thẻ cho bạn tự điền." },
       ],
       more: "Cách cài, giới hạn và điểm khác với tiện ích của Anthropic: [Afar và Claude in Chrome](page:chrome).",
     },

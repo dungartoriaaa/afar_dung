@@ -39,7 +39,7 @@ export default {
       type: "prose",
       title: "テスト済みの範囲",
       list: [
-        "**独自のベース URL：** 2026 年 12 月 14 日に、Linux の Claude Code 2.1.346 で試しました。`ANTHROPIC_BASE_URL` と `ANTHROPIC_AUTH_TOKEN` の接続先は、プロバイダーの代わりをするテスト用サーバーで、モデル名も Claude のものではありません。Afar のインストールとスマホのペアリングができ、スマホから送ったプロンプトに返信が届き、承認待ちのコマンドもスマホに表示されました。",
+        "**API キーまたは独自のベース URL：** 2026 年 12 月 14 日に、Linux の Claude Code 2.1.346 で、`ANTHROPIC_API_KEY` と `ANTHROPIC_AUTH_TOKEN` のそれぞれを使って試しました。`ANTHROPIC_BASE_URL` の接続先はテスト用サーバーで、実際のプロバイダーではありません。スマホサイズのブラウザーから、ペアリング、セッションの表示、プロンプトの送信、コマンドの許可と拒否ができました。",
         `**Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry：** まだテストしていません。Afar がモデルのプロバイダーと通信することはないので、同じように動くはずです。動かない場合は、[問題を報告](${ISSUES})してください。`,
         "**Chrome：** Afar で Chrome につなぐときも、アカウントは不要です。Claude Code 2.1.328 以降と、拡張機能の Afar Browser Link が必要です（[仕組み](page:chrome)）。",
       ],

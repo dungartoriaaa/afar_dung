@@ -31,7 +31,7 @@ export default {
         ["Nutzt es meine bestehenden Anmeldungen?", "Ja, so wie sie in diesem Profil sind.", `Ja, es [teilt den Anmeldestatus des Browsers](${DOCS}).`],
         ["Wo landen Claudes Tabs?", "In einer Tabgruppe pro Sitzung. Du kannst auch einen Tab übergeben, den du schon offen hast.", `In [einer Tabgruppe](${DOCS}), die zur Sitzung gehört.`],
         ["Fragt es vorher?", "Standardmäßig entscheidet Claude. Der vorsichtige Modus, pro Profil einstellbar, fragt vor einer neuen Website und vor einem Klick, der etwas sendet, löscht oder bezahlt.", `Du erlaubst eine Website, [wenn Claude Code fragt](${DOCS}#manage-site-permissions), auf Wunsch gleich für die ganze Sitzung.`],
-        ["Wer gibt Passwörter ein?", "Du. Passwörter, Einmalcodes und Kartennummern bleiben dir überlassen.", `Du. Claude [hält an](${DOCS}), wenn eine Anmeldeseite oder ein CAPTCHA kommt, und bittet dich, das zu übernehmen.`],
+        ["Wer gibt Passwörter ein?", "Du. Claude ist angewiesen, Passwörter, Einmalcodes und Kartennummern dir zu überlassen. Im vorsichtigen Modus blockiert Afar diese Felder zusätzlich selbst.", `Du. Claude [hält an](${DOCS}), wenn eine Anmeldeseite oder ein CAPTCHA kommt, und bittet dich, das zu übernehmen.`],
         ["Was gibt es sonst noch?", "Jeder Schritt und jeder Screenshot erscheint auch auf deinem gekoppelten Handy.", `[GIF-Aufnahmen](${DOCS}#record-a-demo-gif) sowie [Kurzbefehle und geplante Aufgaben](${DOCS}#extension-signed-in-to-a-different-organization), die in der Erweiterung gespeichert sind.`],
       ],
     },

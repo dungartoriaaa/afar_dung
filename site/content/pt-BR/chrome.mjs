@@ -31,7 +31,7 @@ export default {
         ["Ele usa os sites em que já fiz login?", "Sim, do jeito que estão naquele perfil.", `Sim, ele [compartilha os logins](${DOCS}) do navegador.`],
         ["Onde ficam as guias dele?", "Em um grupo de guias por sessão. Você também pode passar para ele uma guia que já está aberta.", `Em [um grupo de guias](${DOCS}) associado à sessão.`],
         ["Ele pergunta antes?", "Por padrão, o Claude decide. O Modo cuidadoso, ativado por perfil, pergunta antes de abrir um site novo e antes de um clique que envia, exclui ou paga.", `Você aprova um site [quando o Claude Code pergunta](${DOCS}#manage-site-permissions) e pode permitir esse site durante toda a sessão.`],
-        ["Quem digita as senhas?", "Você. O mesmo vale para códigos de uso único e números de cartão.", `Você. O Claude [pausa](${DOCS}) em uma página de login ou CAPTCHA e pede que você resolva.`],
+        ["Quem digita as senhas?", "Você. O Afar orienta o Claude a deixar com você as senhas, os códigos de uso único e os números de cartão. No Modo cuidadoso, o próprio Afar também bloqueia esses campos.", `Você. O Claude [pausa](${DOCS}) em uma página de login ou CAPTCHA e pede que você resolva.`],
         ["O que mais ele oferece?", "Cada etapa e cada captura de tela também aparecem no celular pareado.", `[Gravações em GIF](${DOCS}#record-a-demo-gif), além de [atalhos e tarefas agendadas](${DOCS}#extension-signed-in-to-a-different-organization) salvos na extensão.`],
       ],
     },

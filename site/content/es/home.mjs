@@ -31,7 +31,7 @@ export default {
         { icon: "sign-in", title: "Sin volver a iniciar sesión", body: "La extensión no tiene cuenta propia. Tus sesiones en los sitios siguen abiertas como estaban." },
         { icon: "laptop", title: "Solo en esta computadora", body: "La extensión solo se comunica con Afar en la misma computadora. No hay intermediarios en la nube." },
         { icon: "tabs", title: "Su propio grupo de pestañas", body: "Claude nunca mueve tus pestañas. Si escribes en una que está usando, espera a que se la devuelvas." },
-        { icon: "password", title: "Las contraseñas las pones tú", body: "Tú escribes las contraseñas, los códigos de un solo uso y los números de tarjeta." },
+        { icon: "password", title: "Las contraseñas las pones tú", body: "Afar le indica a Claude que te deje a ti las contraseñas, los códigos de un solo uso y los números de tarjeta." },
       ],
       more: "Configuración, límites y diferencias con la extensión de Anthropic: [Afar y Claude in Chrome](page:chrome).",
     },

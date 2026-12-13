@@ -31,7 +31,7 @@ export default {
         { icon: "sign-in", title: "No new login", body: "The extension has no account of its own. Your sites stay signed in as they are." },
         { icon: "laptop", title: "Only this computer", body: "The extension talks only to Afar on the same computer. There is no cloud bridge." },
         { icon: "tabs", title: "Its own tab group", body: "Claude never moves your tabs. Type in a tab it is using and it waits until you hand it back." },
-        { icon: "password", title: "Passwords are yours", body: "Passwords, one-time codes and card numbers are left to you." },
+        { icon: "password", title: "Passwords are yours", body: "Claude is told to leave passwords, one-time codes and card numbers to you." },
       ],
       more: "Set-up, limits and how it differs from Anthropic's extension: [Afar and Claude in Chrome](page:chrome).",
     },

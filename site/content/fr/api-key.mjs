@@ -39,7 +39,7 @@ export default {
       type: "prose",
       title: "Ce qui a été testé",
       list: [
-        "**Votre propre URL de base :** testée le 14 décembre 2026 avec Claude Code 2.1.346 sous Linux. `ANTHROPIC_BASE_URL` et `ANTHROPIC_AUTH_TOKEN` pointaient vers un serveur de test jouant le rôle du fournisseur, avec un nom de modèle qui n’est pas celui de Claude. Afar s’est installé, le téléphone a été associé, un message envoyé depuis le téléphone a reçu une réponse, et une commande en attente d’approbation s’est affichée sur le téléphone.",
+        "**Une clé API ou votre propre URL de base :** testées le 14 décembre 2026 avec Claude Code 2.1.346 sous Linux, avec `ANTHROPIC_API_KEY` et avec `ANTHROPIC_AUTH_TOKEN`. `ANTHROPIC_BASE_URL` pointait vers un serveur de test, pas vers un vrai fournisseur. Dans un navigateur de la taille d’un téléphone, tout a fonctionné : l’association, la lecture d’une session, l’envoi d’un message, et l’approbation ou le refus d’une commande.",
         `**Amazon Bedrock, Agent Platform de Google Cloud et Microsoft Foundry :** pas encore testés. Afar ne communique jamais avec le fournisseur du modèle, il devrait donc fonctionner de la même façon. Si ce n’est pas le cas, merci d’[ouvrir un ticket](${ISSUES}).`,
         "**Chrome :** la liaison d’Afar avec votre Chrome n’utilise pas de compte non plus. Il faut Claude Code 2.1.328 ou une version ultérieure et l’extension Afar Browser Link ([comment ça marche](page:chrome)).",
       ],

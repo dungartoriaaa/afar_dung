@@ -31,7 +31,7 @@ export default {
         { icon: "sign-in", title: "再ログインは不要", body: "拡張機能に専用のアカウントはありません。各サイトのログイン状態もそのままです。" },
         { icon: "laptop", title: "このコンピューターの中だけ", body: "拡張機能が通信するのは、同じコンピューターの Afar だけです。クラウドは経由しません。" },
         { icon: "tabs", title: "専用のタブグループ", body: "Claude があなたのタブを移動することはありません。Claude が使っているタブに自分で入力すると、もう一度任せるまで Claude は待機します。" },
-        { icon: "password", title: "パスワードは自分で入力", body: "パスワード、ワンタイムコード、カード番号の入力はあなたが行います。" },
+        { icon: "password", title: "パスワードは自分で入力", body: "パスワード、ワンタイムコード、カード番号の入力は、あなたに任せるよう Claude に指示しています。" },
       ],
       more: "設定方法、制限、Anthropic の拡張機能との違いは [Afar と Claude in Chrome](page:chrome) をご覧ください。",
     },
