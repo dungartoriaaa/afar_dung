@@ -64,6 +64,17 @@ Khi Claude hỏi, chọn một đáp án hoặc chọn **Khác** để tự vi�
 - **Sửa** và **Xóa** chỉ xuất hiện khi máy tính còn giữ tin nhắn vì Claude Code không thể trả lại tin đã nhận. Khi chọn **Xóa**, trạng thái hiện **Đang xóa** cho đến khi máy tính xác nhận. Nếu đã quá muộn, bong bóng tin nhắn sẽ báo **Claude Code đã nhận**.
 - Nút dừng kết thúc lượt hiện tại giống phím Esc trong terminal, kể cả lệnh shell lẽ ra sẽ tiếp tục chạy dưới nền sau khi dừng. Các lệnh Claude chủ động khởi chạy dưới nền vẫn chạy. Bạn có thể dừng chúng từ [bảng Agent](#agent).
 
+## Nhập bằng giọng nói
+
+Nói tin nhắn thay vì gõ. Máy tính của bạn tự chuyển bản ghi thành chữ, với mọi ngôn ngữ của app, rồi đưa chữ vào ô tin nhắn để bạn đọc lại, sửa và gửi. App không bao giờ tự gửi.
+
+- **Bật một lần.** Lần đầu bạn chạm vào micro cạnh nút gửi, app nói rõ tính năng này làm gì rồi hỏi bạn. Sau đó máy tính tải về mô hình nhận giọng nói và chương trình chạy nó, khoảng 920 MB. Điện thoại hiện tiến độ; bạn có thể đóng bảng đó và làm việc khác. Máy cần 2,3 GB trống khi giải nén và giữ lại khoảng 1 GB. Trên máy tính, `/afar voice on` làm việc tương tự, `/afar voice status` cho biết đang đến đâu, còn `/afar voice off` xóa các file đó.
+- **Ghi âm.** Chạm vào micro rồi nói, xong thì chạm dấu tích. Dấu X bỏ bản ghi. Bản ghi tự dừng sau 2 phút hoặc khi bạn rời app; phần đã nói vẫn được chuyển thành chữ.
+- **Chờ một chút.** Một câu ngắn mất khoảng 5 đến 10 giây trên laptop đời mới, 2 phút nói mất chưa đến một phút. Máy đời khoảng 2018 có thể mất gấp đôi thời gian bạn nói. Bản nháp của bạn vẫn giữ nguyên trong lúc chờ.
+- Bản ghi được mã hóa đầu cuối khi gửi đến máy tính và bị xóa ở đó ngay khi đã thành chữ. Không có dịch vụ giọng nói nào tham gia, và app không dùng tính năng nhận giọng nói của trình duyệt.
+
+Micro hiện ra khi trình duyệt ghi âm được và Afar trên máy tính có tính năng này, trên Windows, macOS hoặc Linux 64 bit với Claude Code 2.1.328 trở lên. Trên Linux, cần có `bzip2` để giải nén. Mô hình là [Qwen3-ASR 0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B), chạy bằng [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx); cả hai theo giấy phép Apache 2.0.
+
 ## Mô hình, mức nỗ lực và chế độ quyền
 
 <img src="../media/screens/phone-session-sheet.webp" width="300" alt="Phiên Release notes 0.4 dùng Opus 5.5, chế độ Thủ công và mức nỗ lực Cao. Chế độ nhanh hiện Chưa rõ. Ngữ cảnh đã dùng 42%, hạn mức 5 giờ 83% và hạn mức tuần 31%. Thời điểm đặt lại nằm dưới từng thanh.">

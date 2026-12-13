@@ -37,6 +37,7 @@ import deviceMobile from "@phosphor-icons/core/assets/regular/device-mobile.svg?
 import lightning from "@phosphor-icons/core/assets/regular/lightning.svg?raw";
 import listChecks from "@phosphor-icons/core/assets/regular/list-checks.svg?raw";
 import magnifier from "@phosphor-icons/core/assets/regular/magnifying-glass.svg?raw";
+import microphone from "@phosphor-icons/core/assets/regular/microphone.svg?raw";
 import monitor from "@phosphor-icons/core/assets/regular/monitor.svg?raw";
 import notePencil from "@phosphor-icons/core/assets/regular/note-pencil.svg?raw";
 import pencil from "@phosphor-icons/core/assets/regular/pencil-simple.svg?raw";
@@ -136,6 +137,7 @@ export const icons = {
   fingerprint,
   image,
   info,
+  microphone,
   monitor,
   notePencil,
   pencil,

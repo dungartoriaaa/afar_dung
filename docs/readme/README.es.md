@@ -74,7 +74,7 @@ Empieza una tarea larga frente a la computadora y, cuando te vayas, sigue desde 
 | --- | --- |
 | **Seguir** | Consulta las sesiones en vivo de cada computadora, las respuestas a medida que llegan, los pasos de las herramientas, las diferencias, las listas de tareas, los agentes y comandos en segundo plano y los archivos modificados. Desplázate hacia arriba para cargar mensajes anteriores. |
 | **Decidir** | Permite o rechaza llamadas a herramientas con las opciones de Claude Code, incluida la de no volver a preguntar. Responde sus preguntas y aprueba planes. Si se produce un error o se agota el tiempo de espera, la solicitud queda sin aprobar. |
-| **Escribir** | Envía mensajes, fotos, archivos y comandos con barra. **Detener el turno actual** funciona como Esc en la terminal. Si envías un mensaje mientras Claude trabaja, queda en cola igual que al escribirlo en la terminal. |
+| **Escribir** | Envía mensajes, fotos, archivos y comandos con barra. **Detener el turno actual** funciona como Esc en la terminal. Si envías un mensaje mientras Claude trabaja, queda en cola igual que al escribirlo en la terminal. También puedes dictar un mensaje, que tu propia computadora convierte en texto, y escuchar una respuesta en voz alta. |
 | **Iniciar y gestionar** | Inicia sesiones en cualquier proyecto, en la terminal o en Claude Desktop. Fija, renombra, archiva, restaura y elimina sesiones. |
 | **Recibir avisos** | Recibe notificaciones push cuando Claude te necesite o termine. Bloquea la app con Face ID, huella o código. |
 
@@ -189,6 +189,7 @@ Afar busca actualizaciones una vez al día. Cuando hay una versión nueva, te av
 | `/afar account` | Lista y añade cuentas de Claude Code y cambia entre ellas |
 | `/afar hide` / `show` | Oculta una sesión en tus teléfonos o vuelve a mostrarla |
 | `/afar update` | Actualiza Afar en el momento |
+| `/afar voice on` | Escribir con la voz en la app del teléfono; esta computadora la pasa a texto. `/afar voice off` la elimina |
 
 Casi nunca tienes que escribirlos. Basta con decir «vincula mi teléfono», «conecta mi Chrome» o «deja esto en marcha mientras estoy fuera».
 

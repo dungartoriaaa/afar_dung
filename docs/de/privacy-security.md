@@ -35,6 +35,10 @@ Bei einem Fehler, einer Zeitüberschreitung oder einem Verbindungsabbruch bleibt
 
 Afar liest, versendet oder vermittelt weder OAuth-Tokens noch API-Schlüssel und ruft selbst kein Modell auf. Ein Prompt vom Handy wird in Claude Code genauso verarbeitet, als hättest du ihn am Computer eingegeben.
 
+## Spracheingabe
+
+Aus, bis du sie einschaltest. Dann lädt dein Computer ein Sprachmodell und das Programm dafür von GitHub, prüft beides gegen die in Afar festgelegten SHA-256-Werte und behält es bis `/afar voice off`. Aufnahmen gehen verschlüsselt an deinen Computer, werden dort zu Text und gleich danach gelöscht. Der Ton erreicht nie einen Sprachdienst.
+
 ## Benachrichtigungen
 
 Benachrichtigungen gehen direkt vom Computer an den Push-Dienst deines Browsers. Sie laufen am Relay vorbei. Auf dem Sperrbildschirm steht nur ein neutraler Text, solange du keine Details aktivierst.

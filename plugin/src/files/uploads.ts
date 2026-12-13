@@ -50,7 +50,7 @@ export function isFilePart(m: Pick<Chunk, 'fileId' | 'index' | 'total' | 'data'>
   return m.index === m.total - 1 || length === PART_CHARS
 }
 
-async function partsFolder($: EngineInterface): Promise<{ dir: string; at(name: string): string } | undefined> {
+export async function partsFolder($: EngineInterface): Promise<{ dir: string; at(name: string): string } | undefined> {
   const folders = await photoFolders($)
   if (!folders) return undefined
   const dir = folders.at(folders.photos, 'uploads')
@@ -62,12 +62,26 @@ export async function receiveFilePart($: EngineInterface, m: Chunk): Promise<voi
   if (!isFilePart(m)) return
   const folder = await partsFolder($)
   if (!folder) return
+  if (await clearStale($, folder) >= PARTS_WAITING_MAX) return
+  await $.fs.write(folder.at(m.fileId + '.' + m.index), standard(m.data))
+  // A cut send (a recording's, a file's) does not wait for the next one to be cleared away.
+  if (isSweepDue) return
+  isSweepDue = true
+  $.clock.after(PART_AGE_MS + 60_000, () => {
+    isSweepDue = false
+    void clearStale($, folder).catch(() => {})
+  })
+}
+
+let isSweepDue = false
+
+/** Removes parts no message took within the hour; how many still wait. */
+async function clearStale($: EngineInterface, folder: { dir: string; at(name: string): string }): Promise<number> {
   const listed = (await $.fs.list(folder.dir).catch(() => [] as Entry[])).filter(e => e.kind === 'file' && PART_NAME.test(e.name))
   const now = Date.now()
   const stale = listed.filter(e => e.mtimeMs && now - e.mtimeMs > PART_AGE_MS)
   for (const e of stale) await removeFile($, folder.at(e.name))
-  if (listed.length - stale.length >= PARTS_WAITING_MAX) return
-  await $.fs.write(folder.at(m.fileId + '.' + m.index), standard(m.data))
+  return listed.length - stale.length
 }
 
 /** Bytes a part's standard base64 spells. */

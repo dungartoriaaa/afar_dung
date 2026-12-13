@@ -165,7 +165,7 @@ export function fakeComputer(options: Options) {
       delete: async (key: string) => { store.delete(key) },
       keys: async () => [...store.keys()],
     },
-    clock: { sleep: async () => {} },
+    clock: { sleep: async () => {}, after: () => ({ cancel() {} }) },
     process: {
       hookEnv: async () => ({}),
       run: async (argv: readonly string[]) => {

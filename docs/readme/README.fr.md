@@ -74,7 +74,7 @@ Lancez une tâche longue sur votre ordinateur et poursuivez-la depuis votre tél
 | --- | --- |
 | **Suivre** | Liste des sessions en direct par ordinateur, réponses en continu, étapes des outils, diffs, listes de tâches, agents et commandes en arrière-plan, fichiers modifiés. Les messages plus anciens se chargent quand vous remontez. |
 | **Décider** | Autorisez ou refusez avec les choix de Claude Code, y compris l’option « Ne plus demander ». Répondez aux questions de Claude et approuvez ses plans. Une erreur ou un délai dépassé n’entraîne aucune approbation. |
-| **Envoyer** | Messages, photos, fichiers et commandes slash. **Arrêter le tour en cours** équivaut à appuyer sur Échap dans le terminal. Les messages envoyés pendant que Claude travaille sont mis en attente, comme ceux que vous tapez dans le terminal. |
+| **Envoyer** | Messages, photos, fichiers et commandes slash. **Arrêter le tour en cours** équivaut à appuyer sur Échap dans le terminal. Les messages envoyés pendant que Claude travaille sont mis en attente, comme ceux que vous tapez dans le terminal. Vous pouvez aussi dicter un message, que votre propre ordinateur transforme en texte, et écouter une réponse à voix haute. |
 | **Démarrer et gérer** | Créez des sessions dans n’importe quel projet, dans un terminal ou dans Claude Desktop. Épinglez, renommez, archivez, restaurez et supprimez des sessions. |
 | **Rester informé** | Recevez des notifications push quand Claude a besoin de vous ou a terminé. Verrouillez l’app avec Face ID, votre empreinte ou un code. |
 
@@ -189,6 +189,7 @@ Afar vérifie une fois par jour si une nouvelle version est disponible et vous e
 | `/afar account` | Lister, ajouter et changer de compte Claude Code |
 | `/afar hide` / `show` | Masquer une session sur vos téléphones ou la réafficher |
 | `/afar update` | Mettre Afar à jour immédiatement |
+| `/afar voice on` | Saisie vocale dans l’app mobile, convertie en texte sur cet ordinateur ; `/afar voice off` la supprime |
 
 Vous aurez rarement besoin de les taper. Demandez simplement « Associe mon téléphone », « Connecte mon Chrome » ou « Laisse tourner pendant mon absence ».
 

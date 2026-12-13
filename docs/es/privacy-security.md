@@ -35,6 +35,10 @@ Si se produce un error, se agota el tiempo de espera o se pierde la conexión, l
 
 Afar nunca lee, envía ni reenvía tus tokens OAuth ni tus claves de API. Tampoco llama a un modelo por su cuenta. Claude Code procesa los mensajes que envías desde el teléfono igual que si los escribieras en la computadora.
 
+## Escribir con la voz
+
+Está desactivado hasta que lo actives. Entonces la computadora descarga de GitHub un modelo de voz y el programa que lo ejecuta, comprueba ambos con los valores SHA-256 fijados en Afar y los conserva hasta que escribas `/afar voice off`. Las grabaciones llegan cifradas a tu computadora, se pasan a texto allí y se borran enseguida. El audio nunca llega a un servicio de voz.
+
 ## Notificaciones
 
 La computadora envía las notificaciones directamente al servicio push del navegador. No pasan por el relay. La pantalla de bloqueo solo muestra un texto genérico, salvo que actives los detalles.

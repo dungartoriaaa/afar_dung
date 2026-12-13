@@ -74,7 +74,7 @@ Start a long task at your desk, leave, and keep it moving from your phone. The p
 | --- | --- |
 | **Watch** | Live session list per computer, streaming replies, tool steps, diffs, checklists, background agents and commands, changed files. Older messages load as you scroll up. |
 | **Decide** | Allow or deny with Claude Code's own choices, including its "don't ask again" row. Answer Claude's questions; approve a plan. A failure or timeout never approves anything. |
-| **Prompt** | Messages, photos, files and slash commands. **Stop** ends the turn like Esc at the terminal. A message sent while Claude works is queued, as Claude Code queues one typed at the terminal. |
+| **Prompt** | Messages, photos, files and slash commands. **Stop** ends the turn like Esc at the terminal. A message sent while Claude works is queued, as Claude Code queues one typed at the terminal. Speak a message and your own computer turns it into text; have an answer read aloud. |
 | **Start and manage** | New sessions in any project, in a terminal or Claude Desktop. Pin, rename, archive, restore and delete sessions. |
 | **Stay in touch** | Push notifications when Claude needs you or finishes. App lock with Face ID, fingerprint or passcode. |
 
@@ -189,6 +189,7 @@ Afar checks for a new version once a day and tells you on the computer and in th
 | `/afar account` | List, add and switch Claude Code accounts |
 | `/afar hide` / `show` | Keep one session off your phones, or bring it back |
 | `/afar update` | Update Afar now |
+| `/afar voice on` | Speech to text in the phone app, done on this computer; `/afar voice off` removes it |
 
 You rarely need to type them: "pair my phone", "connect my Chrome" or "keep this running while I'm away" work in plain words.
 

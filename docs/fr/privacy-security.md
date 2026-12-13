@@ -35,6 +35,10 @@ En cas d’erreur, de délai dépassé ou de perte de connexion, la demande de C
 
 Afar ne lit, ne transmet et ne relaie jamais vos jetons OAuth ou vos clés API. Il n’appelle lui-même aucun modèle. Un message envoyé depuis le téléphone est traité par Claude Code comme si vous l’aviez tapé au clavier.
 
+## Saisie vocale
+
+Elle reste désactivée tant que vous ne l’activez pas. L’ordinateur télécharge alors depuis GitHub un modèle vocal et le programme qui l’exécute, vérifie les deux avec les valeurs SHA-256 fixées dans Afar et les conserve jusqu’à `/afar voice off`. Les enregistrements arrivent chiffrés sur votre ordinateur, y sont convertis en texte, puis supprimés aussitôt. Le son n’atteint jamais un service vocal.
+
 ## Notifications
 
 L’ordinateur envoie les notifications directement au service push de votre navigateur, sans passer par le relais. L’écran verrouillé affiche un texte générique, sauf si vous activez les détails.

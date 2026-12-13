@@ -87,6 +87,7 @@ function host(disk: Disk, options: { denied?: RegExp; writeDenied?: RegExp; asks
   return {
     store: options.store ?? localStore(),
     fs: disk.fs,
+    clock: { after: () => ({ cancel() {} }) },
     env: { get: async (name: string) => (name === 'TEMP' ? 'C:\\Temp' : name === 'USERPROFILE' ? options.home : undefined) },
     session: { cwd: async () => options.cwd ?? ROOT, root: async () => ROOT, messages: async () => options.messages ?? [] },
     tool: {

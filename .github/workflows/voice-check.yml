@@ -1,0 +1,27 @@
+name: Voice typing check
+
+# The pinned speech program and model on every OS and CPU voice typing is offered on
+# (plugin/scripts/voice-check.mjs). By hand, and when a pin changes: each job fetches a gigabyte.
+on:
+  push:
+    paths: [plugin/src/voice/release.ts, plugin/scripts/voice-check.mjs, .github/workflows/voice-check.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: node plugin/scripts/voice-check.mjs "${{ runner.temp }}/voice"

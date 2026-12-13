@@ -302,10 +302,12 @@ async function replaceRunning($: EngineInterface, part: string, path: string): P
   return false
 }
 
+/** curl over https alone, redirects too, quiet but for what went wrong, and a page that is not there a failure. */
+export const HTTPS_ONLY = ['--fail', '--silent', '--show-error', '--location', '--proto', '=https', '--proto-redir', '=https']
+
 /** curl by its argument vector: https only, redirects too, and no more than the cap. Undefined once fetched, else why not. */
 async function curl($: EngineInterface, url: string, part: string, maxBytes: number): Promise<string | undefined> {
-  const run = await $.process.run([await curlPath($), '--fail', '--silent', '--show-error', '--location', '--proto', '=https', '--proto-redir', '=https',
-    '--max-filesize', String(maxBytes), '--max-time', '120', '--create-dirs', '--output', part, url], { timeoutMs: 150_000 })
+  const run = await $.process.run([await curlPath($), ...HTTPS_ONLY, '--max-filesize', String(maxBytes), '--max-time', '120', '--create-dirs', '--output', part, url], { timeoutMs: 150_000 })
     .catch(() => undefined)
   if (!run) return 'curl could not start (it comes with Windows 10 and later, macOS and most Linux)'
   if (run.exitCode === 0) return undefined

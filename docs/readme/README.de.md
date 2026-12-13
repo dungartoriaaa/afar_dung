@@ -74,7 +74,7 @@ Starte am Schreibtisch eine längere Aufgabe und steuere sie unterwegs vom Handy
 | --- | --- |
 | **Zusehen** | Live-Sitzungsliste pro Computer, laufend eintreffende Antworten, Tool-Schritte, Diffs, Checklisten, Hintergrundagenten und -befehle sowie geänderte Dateien. Ältere Nachrichten werden beim Hochscrollen nachgeladen. |
 | **Entscheiden** | Aufrufe mit denselben Optionen wie in Claude Code zulassen oder ablehnen, einschließlich der Option, künftig nicht erneut zu fragen. Beantworte Claudes Fragen oder gib einen Plan frei. Fehler und Zeitüberschreitungen führen nie zu einer Freigabe. |
-| **Prompts senden** | Nachrichten, Fotos, Dateien und Slash-Befehle. Mit **Aktuelle Antwort stoppen** beendest du den laufenden Durchgang wie mit Esc im Terminal. Wenn du eine Nachricht sendest, während Claude arbeitet, kommt sie wie eine im Terminal eingegebene Nachricht in die Warteschlange. |
+| **Prompts senden** | Nachrichten, Fotos, Dateien und Slash-Befehle. Mit **Aktuelle Antwort stoppen** beendest du den laufenden Durchgang wie mit Esc im Terminal. Wenn du eine Nachricht sendest, während Claude arbeitet, kommt sie wie eine im Terminal eingegebene Nachricht in die Warteschlange. Du kannst eine Nachricht auch sprechen, dein eigener Computer macht daraus Text, und dir eine Antwort vorlesen lassen. |
 | **Starten und verwalten** | Starte neue Sitzungen in einem beliebigen Projekt, im Terminal oder in Claude Desktop. Du kannst Sitzungen anheften, umbenennen, archivieren, wiederherstellen und löschen. |
 | **Auf dem Laufenden bleiben** | Push-Mitteilungen, wenn Claude dich braucht oder fertig ist. App-Sperre mit Face ID, Fingerabdruck oder Gerätecode. |
 
@@ -189,6 +189,7 @@ Afar sucht einmal täglich nach einer neuen Version. Sobald eine verfügbar ist,
 | `/afar account` | Konten in Claude Code auflisten, hinzufügen und wechseln |
 | `/afar hide` / `show` | Blendet eine Sitzung auf deinen Handys aus oder wieder ein |
 | `/afar update` | Aktualisiert Afar sofort |
+| `/afar voice on` | Spracheingabe in der Handy-App, auf diesem Computer in Text umgewandelt; `/afar voice off` entfernt sie |
 
 Du musst diese Befehle selten eintippen. Sag einfach „Kopple mein Handy“, „Verbinde mein Chrome“ oder „Lass das weiterlaufen, während ich weg bin“.
 

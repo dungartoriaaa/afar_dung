@@ -18,6 +18,8 @@ import { createComposerExpand } from "./composer-expand";
 import { heldPress, menuStep, slashKey } from "./composer-keys";
 import { lastEditable } from "./queued";
 import { hasDraft, openQueuedDraft, type ComposerDraft } from "./queued-draft";
+import { createVoiceTyping, type VoiceClient } from "./voice-typing";
+import { VoiceBar, VoiceButton, VoiceLine, VoiceSheet } from "./VoiceTyping";
 
 export interface QueueEditor {
   available(): boolean;
@@ -70,6 +72,8 @@ export function Composer(props: {
   loadCommands: () => Promise<SlashCommand[]>;
   /** The person typed a character or added a photo or file (a session not running wakes on it). */
   onActivity?: () => void;
+  /** Speaking in place of typing, where the computer turns speech into text (voice-typing.ts). */
+  voice: VoiceClient;
   /** Shown in the empty box while idle (the desktop's "Type / for commands"); its name stays the usual one. */
   hint?: string;
 }) {
@@ -205,6 +209,15 @@ export function Composer(props: {
     box.style.height = `${Math.min(box.scrollHeight, growLimit())}px`;
   };
   const expand = createComposerExpand({ field: () => box, wrap: () => wrap, cap: growLimit, refit: () => fit() });
+  const voice = createVoiceTyping(props.voice, {
+    field: () => box,
+    draft: () => props.draft,
+    setDraft(text) {
+      props.onDraft(text);
+      props.onActivity?.();
+    },
+    fit,
+  });
   const [parked, setParked] = createSignal<ComposerDraft>();
   const currentDraft = (): ComposerDraft => ({ text: props.draft, photos: photos(), files: files() });
   const showDraft = (draft: ComposerDraft) => {
@@ -323,6 +336,7 @@ export function Composer(props: {
         </ul>
       </Show>
       <AttachmentTrays attachments={attachments} sending={sending()} />
+      <VoiceLine voice={voice} />
       <form
         class="composer"
         classList={{ "is-expanded": expand.isExpanded(), "is-growing": expand.isGrowing() }}
@@ -430,6 +444,8 @@ export function Composer(props: {
             }
           }}
         />
+        <VoiceButton voice={voice} />
+        <VoiceBar voice={voice} />
         <Show
           when={isStopShown()}
           fallback={
@@ -446,6 +462,7 @@ export function Composer(props: {
         </Show>
       </form>
       {props.footer}
+      <VoiceSheet voice={voice} />
       <Sheet isOpen={isRecentOpen()} label={t("composer.recent")} onClose={() => setRecentOpen(false)}>
         <header class="sheet-title">
           <b>{t("composer.recent")}</b>

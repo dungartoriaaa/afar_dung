@@ -654,6 +654,7 @@ export function Thread(props: { sessionId: string }) {
           onQueued={(action, item) => void (action === "now" ? remote.sendQueuedNow(props.sessionId, item.id) : remote.cancelQueued(props.sessionId, item.id))}
           waitsForTurn={session()?.waitsForTurn}
           loadCommands={() => remote.commands(props.sessionId)}
+          voice={remote}
         />
       </Show>
       </Show>

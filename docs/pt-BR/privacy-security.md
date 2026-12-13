@@ -35,6 +35,10 @@ Se houver erro, se o tempo de espera acabar ou se a conexão cair, a pergunta do
 
 O Afar nunca lê, envia nem repassa seus tokens OAuth ou chaves de API. Também nunca chama um modelo por conta própria. O Claude Code executa o prompt que você envia pelo celular como se você o tivesse digitado no computador.
 
+## Digitar por voz
+
+Fica desativado até você ativar. O computador então baixa do GitHub um modelo de voz e o programa que o executa, confere os dois com os valores SHA-256 fixados no Afar e os mantém até você digitar `/afar voice off`. As gravações chegam criptografadas ao computador, viram texto ali e são apagadas em seguida. O áudio nunca chega a um serviço de voz.
+
 ## Notificações
 
 O computador envia notificações diretamente ao serviço de push do navegador, sem passar pelo relay. A tela de bloqueio mostra texto genérico, a menos que você ative os detalhes.

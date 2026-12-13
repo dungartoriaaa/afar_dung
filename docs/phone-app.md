@@ -63,6 +63,17 @@ When Claude asks a question with options, pick one (or **Other** to write your o
 - **Edit** and **Remove** show only while the computer still holds the message, since Claude Code cannot give back one it has. **Remove** shows Removing until the computer confirms; if it is too late, the bubble says Claude Code has it.
 - The stop button ends the turn under way, as Esc does at the terminal: a shell command that the stop would leave running in the background is ended too. Commands Claude started in the background keep running; stop them from the agents sheet ([Agents](#agents)).
 
+## Voice typing
+
+Speak a message instead of typing it. Your computer turns the recording into text itself, in any of the app's languages, and the text lands in the message box for you to read, change and send. It is never sent on its own.
+
+- **Turn it on once.** The first tap on the microphone beside the send button says what it does and asks. Your computer then downloads a speech model and the program that runs it, about 920 MB; the phone shows how far it is, and you can close that and go on. It needs 2.3 GB free while it unpacks and keeps about 1 GB. At the computer, `/afar voice on` does the same, `/afar voice status` says where it stands and `/afar voice off` removes the files.
+- **Record.** Tap the microphone and speak, then tap the check mark. The cross drops the recording. A recording ends by itself after 2 minutes, or when you leave the app, and what you said until then still becomes text.
+- **Wait a moment.** A short sentence takes about 5 to 10 seconds on a recent laptop, and 2 minutes of speech under a minute. A computer from around 2018 can need twice as long as you spoke. Your draft stays as it is meanwhile.
+- The recording travels end-to-end encrypted to your computer and is deleted there as soon as it is text. No speech service is involved, and your browser's own speech recognition is not used.
+
+The microphone shows where the browser can record and the computer runs an Afar that offers this, on 64-bit Windows, macOS or Linux with Claude Code 2.1.328 or newer. On Linux, unpacking needs `bzip2`. The model is [Qwen3-ASR 0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B), run by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx); both are under the Apache 2.0 license.
+
 ## Model, effort and permission mode
 
 <img src="media/screens/phone-session-sheet.webp" width="300" alt="Release notes 0.4 uses Opus 5.5, Manual mode and High effort. Fast mode is Unknown. Context is at 42%, the 5-hour limit at 83% and the weekly limit at 31%, with reset times below the bars.">

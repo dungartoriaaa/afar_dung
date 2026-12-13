@@ -64,6 +64,17 @@ Quando o Claude fizer uma pergunta, escolha uma das opções ou toque em **Outro
 - **Editar** e **Remover** aparecem apenas enquanto o computador ainda guarda a mensagem. O Claude Code não pode devolver uma mensagem que já recebeu. Ao tocar em **Remover**, você vê **Removendo** até o computador confirmar. Se for tarde demais, aparece **O Claude Code já recebeu** no balão.
 - O botão **Parar o turno atual** encerra a execução, como a tecla Esc no terminal. Também encerra um comando de shell que, ao interromper o turno, ficaria rodando em segundo plano. Os comandos que o Claude já iniciou em segundo plano continuam rodando. Para pará-los, abra o painel [Agentes](#agentes).
 
+## Digitar por voz
+
+Fale a mensagem em vez de digitar. O próprio computador transforma a gravação em texto, em qualquer idioma do app, e o texto vai para a caixa de mensagem para você ler, alterar e enviar. Ele nunca é enviado sozinho.
+
+- **Ative uma vez.** No primeiro toque no microfone, ao lado do botão de enviar, o app explica o que ele faz e pergunta se você quer ativar. O computador então baixa um modelo de voz e o programa que o executa, cerca de 920 MB. O celular mostra o andamento, e você pode fechar essa tela e continuar. São necessários 2,3 GB livres durante a descompactação; depois, os arquivos ocupam cerca de 1 GB. No computador, `/afar voice on` faz o mesmo, `/afar voice status` mostra a situação e `/afar voice off` remove os arquivos.
+- **Grave.** Toque no microfone, fale e toque no sinal de confirmação. O X descarta a gravação. Ela termina sozinha depois de 2 minutos ou quando você sai do app, e o que foi dito até ali ainda vira texto.
+- **Aguarde um instante.** Uma frase curta leva de 5 a 10 segundos em um notebook recente, e 2 minutos de fala, menos de um minuto. Um computador de 2018, mais ou menos, pode levar o dobro do tempo que você falou. Enquanto isso, seu rascunho fica como está.
+- A gravação vai para o computador com criptografia de ponta a ponta e é apagada lá assim que vira texto. Nenhum serviço de voz participa, e o reconhecimento de voz do navegador não é usado.
+
+O microfone aparece quando o navegador consegue gravar e o Afar do computador oferece esse recurso, no Windows, macOS ou Linux de 64 bits com Claude Code 2.1.328 ou mais recente. No Linux, a descompactação precisa do `bzip2`. O modelo é o [Qwen3-ASR 0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B), executado pelo [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx); ambos têm licença Apache 2.0.
+
 ## Modelo, esforço e modo de permissão
 
 <img src="../media/screens/phone-session-sheet.webp" width="300" alt="A sessão Release notes 0.4 usa Opus 5.5, modo Manual e esforço Alto. Modo rápido aparece como Desconhecido. O contexto está em 42%, o limite de 5 horas em 83% e o semanal em 31%, com os horários de renovação abaixo das barras.">

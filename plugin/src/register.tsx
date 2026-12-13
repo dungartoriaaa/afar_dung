@@ -63,6 +63,7 @@ import type { DashboardActions } from './dashboard/routes'
 import { setupFacts } from './setup/status'
 import { registry } from './mirror/registry'
 import { noteOnComputer, welcomeOnce } from './mirror/notices'
+import { voiceCommand } from './voice/index'
 import { PairingSession, type PairingDeps } from './pairing/controller'
 import { linkText, openLink, serveAsks, type LinkAnswer, type PathAsk } from './pairing/link'
 import { tellLinkPairing } from './pairing/link-notice'
@@ -156,7 +157,7 @@ export function register(on: On): void {
     await $.command.register({
       name: 'afar',
       description: 'Pair a phone or browser and control your sessions from it',
-      argumentHint: '[status | doctor | update | relay | net [list | add [name] | remove <name>] | hide | show | keep-on | keep-off | pair link [path] | code <digits> | account [name | add <name>] | sessions | dashboard [stop] | chrome connect|status|stop]',
+      argumentHint: '[status | doctor | update | relay | net [list | add [name] | remove <name>] | hide | show | keep-on | keep-off | pair link [path] | code <digits> | account [name | add <name>] | sessions | dashboard [stop] | chrome connect|status|stop | voice [on|off|status]]',
       // Hide takes effect mid-turn, not after it; the pane opens at once too.
       immediate: true,
     })
@@ -241,6 +242,8 @@ export function register(on: On): void {
       void updateCommand($).then(text => noteOnComputer($, text)).catch(() => {})
       return { text: 'Afar is updating on this computer; the transcript says when it is done.' }
     }
+    const voice = /^voice(?:\s+(\S+))?$/.exec(word)
+    if (voice) return { text: await voiceCommand($, voice[1] ?? '') }
     if (word === 'doctor') return { text: doctorReport(await doctorChecks($, { withSignIn: true })) }
     const dashboard = /^dashboard(?:\s+(.*))?$/i.exec(e.args.trim())
     if (dashboard) return { text: await dashboardCommand($, dashboard[1]?.trim() ?? '', dashboardActions($)) }

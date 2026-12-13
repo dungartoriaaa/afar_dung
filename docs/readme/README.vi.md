@@ -74,7 +74,7 @@ Bạn có thể bắt đầu một việc mất nhiều thời gian ở máy tí
 | --- | --- |
 | **Theo dõi** | Xem danh sách phiên theo thời gian thực trên từng máy tính, câu trả lời đang hiện dần, từng bước gọi tool, diff, checklist, các agent và lệnh chạy nền, cùng những file đã đổi. Cuộn lên để tải tin nhắn cũ hơn. |
 | **Quyết định** | Cho phép hoặc từ chối bằng đúng các lựa chọn của Claude Code, kể cả lựa chọn không hỏi lại. Trả lời câu hỏi của Claude và duyệt kế hoạch. Khi có lỗi hoặc hết thời gian chờ, yêu cầu không bao giờ tự được duyệt. |
-| **Gửi prompt** | Gửi tin nhắn, ảnh, file và lệnh bắt đầu bằng dấu gạch chéo. **Dừng lượt hiện tại** có tác dụng như nhấn Esc trong terminal. Tin nhắn gửi lúc Claude đang làm việc sẽ được xếp hàng chờ, giống như khi bạn gõ trong terminal. |
+| **Gửi prompt** | Gửi tin nhắn, ảnh, file và lệnh bắt đầu bằng dấu gạch chéo. **Dừng lượt hiện tại** có tác dụng như nhấn Esc trong terminal. Tin nhắn gửi lúc Claude đang làm việc sẽ được xếp hàng chờ, giống như khi bạn gõ trong terminal. Bạn có thể nói thay vì gõ, chính máy tính của bạn chuyển lời nói thành chữ, và nghe đọc to câu trả lời. |
 | **Mở và quản lý phiên** | Mở phiên mới trong bất kỳ dự án nào, ở terminal hoặc Claude Desktop. Ghim, đổi tên, lưu trữ, khôi phục và xóa phiên. |
 | **Nhận thông báo** | Nhận thông báo đẩy khi Claude cần bạn hoặc đã làm xong. Khóa app bằng Face ID, vân tay hoặc mật mã. |
 
@@ -189,6 +189,7 @@ Afar kiểm tra phiên bản mới mỗi ngày một lần và báo cho bạn tr
 | `/afar account` | Liệt kê, thêm và đổi tài khoản Claude Code |
 | `/afar hide` / `show` | Ẩn một phiên khỏi các điện thoại đã ghép hoặc cho hiện lại |
 | `/afar update` | Cập nhật Afar ngay |
+| `/afar voice on` | Nhập bằng giọng nói trong app điện thoại, xử lý ngay trên máy tính này; `/afar voice off` để gỡ bỏ |
 
 Bạn hiếm khi phải gõ các lệnh này. Cứ nói bằng lời thường như “ghép điện thoại của tôi”, “kết nối Chrome của tôi” hay “giữ máy chạy khi tôi đi vắng” là được.
 
