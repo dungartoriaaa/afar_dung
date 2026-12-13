@@ -92,7 +92,7 @@ export default {
         { docs: "Como escolher o perfil do Chrome que o Claude vai usar?" },
         { docs: "Várias sessões podem usar o Chrome ao mesmo tempo sem misturar as abas?" },
         { docs: "O Afar funciona no Microsoft Edge ou no Brave?" },
-        { docs: "Como impedir que o Claude faça algo arriscado no navegador?" },
+        { q: "Como impedir que o Claude faça algo arriscado no navegador?", a: "O Afar orienta o Claude a deixar com você as senhas, os códigos de uso único e os números de cartão. Ative o **Modo cuidadoso** no perfil para que o próprio Afar também bloqueie esses campos e peça confirmação antes de o Claude abrir um site novo ou clicar para pagar, enviar ou excluir algo. A janela da extensão também tem um botão para interromper o Claude naquele navegador na hora." },
       ],
     },
     { type: "guides" },

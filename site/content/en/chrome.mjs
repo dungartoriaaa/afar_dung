@@ -92,7 +92,7 @@ export default {
         { docs: "Can I choose which Chrome profile Claude uses?" },
         { docs: "Can several sessions use Chrome at the same time without mixing tabs?" },
         { docs: "Does it work in Microsoft Edge or Brave?" },
-        { docs: "Can I stop Claude from doing something risky in my browser?" },
+        { q: "Can I stop Claude from doing something risky in my browser?", a: "Claude is told to leave passwords, one-time codes and card numbers to you. Turn on Careful mode for a profile and Afar also refuses those fields itself, and asks before Claude opens a new site and before a click that pays, sends or deletes. The extension's popup has a button that stops Claude in that browser at once." },
       ],
     },
     { type: "guides" },

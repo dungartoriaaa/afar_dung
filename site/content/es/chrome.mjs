@@ -92,7 +92,7 @@ export default {
         { docs: "¿Cómo elijo el perfil de Chrome que usa Claude?" },
         { docs: "¿Pueden varias sesiones usar Chrome a la vez sin mezclar las pestañas?" },
         { docs: "¿Funciona Afar con Microsoft Edge o Brave?" },
-        { docs: "¿Cómo evito que Claude haga algo arriesgado en mi navegador?" },
+        { q: "¿Cómo evito que Claude haga algo arriesgado en mi navegador?", a: "Afar le indica a Claude que te deje a ti las contraseñas, los códigos de un solo uso y los números de tarjeta. Activa **Modo prudente** en el perfil para que Afar también bloquee esos campos y te pregunte antes de que Claude abra un sitio nuevo o pulse un botón para pagar, enviar o eliminar algo. En la ventana emergente de la extensión hay un botón para detener a Claude de inmediato en ese navegador." },
       ],
     },
     { type: "guides" },

@@ -92,7 +92,7 @@ export default {
         { docs: "Wie lege ich fest, welches Chrome-Profil Claude verwendet?" },
         { docs: "Können mehrere Claude-Sitzungen gleichzeitig Chrome nutzen, ohne dass ihre Tabs durcheinandergeraten?" },
         { docs: "Funktioniert Afar auch in Microsoft Edge oder Brave?" },
-        { docs: "Wie verhindere ich riskante Aktionen von Claude in meinem Browser?" },
+        { q: "Wie verhindere ich riskante Aktionen von Claude in meinem Browser?", a: "Claude ist angewiesen, Passwörter, Einmalcodes und Kartennummern dir zu überlassen. Aktiviere **Vorsichtiger Modus** für das Profil. Dann blockiert Afar diese Felder zusätzlich selbst und fragt nach, bevor Claude eine neue Website öffnet oder auf eine Schaltfläche zum Bezahlen, Senden oder Löschen klickt. Im Popup der Erweiterung kannst du Claude in diesem Browser sofort stoppen." },
       ],
     },
     { type: "guides" },

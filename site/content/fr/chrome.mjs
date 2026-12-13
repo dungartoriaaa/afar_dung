@@ -92,7 +92,7 @@ export default {
         { docs: "Comment choisir le profil Chrome que Claude utilise ?" },
         { docs: "Plusieurs sessions peuvent-elles utiliser Chrome en même temps sans mélanger leurs onglets ?" },
         { docs: "Afar fonctionne-t-il avec Microsoft Edge ou Brave ?" },
-        { docs: "Comment empêcher Claude d’effectuer une action risquée dans mon navigateur ?" },
+        { q: "Comment empêcher Claude d’effectuer une action risquée dans mon navigateur ?", a: "Afar demande à Claude de vous laisser saisir les mots de passe, les codes à usage unique et les numéros de carte. Activez le **Mode prudent** pour le profil. Afar bloquera alors aussi ces champs et vous demandera confirmation avant que Claude ouvre un nouveau site ou clique pour payer, envoyer ou supprimer quelque chose. La fenêtre de l’extension comporte aussi un bouton qui arrête immédiatement Claude dans ce navigateur." },
       ],
     },
     { type: "guides" },
