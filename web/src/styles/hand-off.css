@@ -1,0 +1,18 @@
+/* Continue on another account: the questions sit in a soft card, as the new-session trust question does. */
+.handoff-ask {
+  display: grid; grid-template-columns: 22px 1fr; gap: 8px 10px; align-items: start;
+  margin: 4px 2px 10px; padding: 14px; border-radius: 14px; background: var(--fill);
+}
+.handoff-ask-icon { color: var(--muted); padding-top: 1px; }
+.handoff-ask b { font-size: var(--text-ui); font-weight: 600; color: var(--ink); line-height: 1.4; }
+.handoff-ask p { grid-column: 2; margin: 0; font-size: var(--text-meta); line-height: 1.45; color: var(--ink-2); }
+.handoff-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+/* Under way, then done or why not. */
+.handoff-status {
+  display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 10px;
+  min-height: var(--row); padding: 8px 8px 12px; font-size: var(--text-ui); color: var(--ink-2);
+  animation: sheet-fade 0.2s var(--ease) both;
+}
+.handoff-status > :first-child { color: var(--accent-text); }
+.handoff-status.failed > :first-child { color: var(--warn); }

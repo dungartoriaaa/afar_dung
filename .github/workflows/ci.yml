@@ -1,0 +1,86 @@
+name: CI
+
+# Pull requests, main, and by hand. Pushes to other branches do not run it,
+# to keep Actions minutes for what is about to merge.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    name: Protocol, phone app and relay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @afar/protocol build
+      - run: pnpm typecheck
+      # relay/src/conformance.test.ts drives the Worker and `afar-core relay
+      # serve` through one script; the runner image has cargo.
+      - run: cargo build --locked -p afar-core
+      - run: pnpm test
+        env:
+          AFAR_CORE_BIN: ${{ github.workspace }}/target/debug/afar-core
+      - run: pnpm --filter @afar/web build
+      # hooks/register.js, src/vendor/deps.js and relay-bundle/ (the relay the mod
+      # deploys to a person's own Cloudflare account) are committed build output:
+      # a change under plugin/src or relay/ that was not rebuilt fails here.
+      - name: The mod's committed bundle matches its source
+        run: |
+          pnpm --filter @afar/plugin build
+          git diff --exit-code -- plugin/hooks/register.js plugin/src/vendor/deps.js plugin/relay-bundle
+
+  mod:
+    name: Mod on Claude Code ${{ matrix.claude-code }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported build, the builds where an API Afar uses arrived
+        # (plugin/src/compat/features.ts), the stable channel and the newest.
+        claude-code: ['2.1.287', '2.1.305', '2.1.323', '2.1.328', stable, latest]
+    env:
+      DISABLE_AUTOUPDATER: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code@${{ matrix.claude-code }}
+      - run: claude --version
+      - run: claude plugin validate plugin
+      - run: claude plugin test plugin
+
+  net:
+    name: afar-net (Go)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: net/go.mod
+          cache-dependency-path: net/go.sum
+      - name: Formatted, vetted and tested
+        working-directory: net
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+          go vet ./...
+          go test ./...
+      # The release builds for every OS from Linux; a change that breaks one fails here first.
+      - name: Builds for Windows and macOS too
+        working-directory: net
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          GOOS=windows GOARCH=amd64 go build -tags ts_omit_logtail -o /dev/null .
+          GOOS=darwin GOARCH=arm64 go build -tags ts_omit_logtail -o /dev/null .

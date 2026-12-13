@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = ["core"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+rust-version = "1.89"
+
+# The helper sits on the streaming path, so release builds favour speed:
+# one codegen unit and fat LTO let the optimizer inline across crates.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# The direct link's WebRTC stack sits off the streaming hot path's CPU budget:
+# size-optimised, it keeps the helper well inside its 6 MB budget.
+[profile.release.package.str0m]
+opt-level = "s"
+
+[profile.release.package.sctp-proto]
+opt-level = "s"
+
+[profile.release.package.dimpl]
+opt-level = "s"

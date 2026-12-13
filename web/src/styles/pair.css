@@ -1,0 +1,195 @@
+.pair { align-items: stretch; }
+
+.pair-brand {
+  height: var(--bar); display: flex; align-items: center; gap: 7px; padding: 0 18px;
+  font-weight: 600; font-size: 0.9375rem; letter-spacing: -0.035em; color: var(--ink);
+}
+
+/* The one thing to set before pairing: the language, at the bar's end. */
+.pair-lang {
+  position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
+  height: 30px; padding: 0 11px 0 9px; border: 0; border-radius: 999px;
+  background: var(--fill); color: var(--ink-2);
+  font: inherit; font-weight: 500; font-size: 0.8125rem; letter-spacing: -0.01em;
+  transition: transform 0.18s var(--spring), background 0.15s;
+}
+/* A 44 px hit area around the 30 px pill. */
+.pair-lang::before { content: ""; position: absolute; inset: -7px 0; }
+.pair-lang:active { transform: scale(0.95); }
+@media (hover: hover) { .pair-lang:hover { background: var(--fill-2); } }
+.pair-lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.pair-main { flex: 1; min-height: 0; display: grid; place-items: center; padding: 0 24px 8vh; }
+.pair-stage { display: grid; justify-items: center; gap: 10px; text-align: center; max-width: 340px; }
+
+.pair-eyebrow { font-size: var(--text-meta); color: var(--muted); font-weight: 500; }
+.pair-computer {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px;
+  border-radius: 999px; background: var(--fill); color: var(--ink-2); font-size: 0.8125rem;
+}
+.pair-computer b { font-weight: 600; color: var(--ink); letter-spacing: 0.01em; }
+
+/* The six digits rise in one after another, a beat apart. */
+.pair-code { display: flex; gap: 6px; margin: 14px 0 6px; font: 600 2.125rem/1 var(--mono); letter-spacing: 0; }
+.pair-code .digit {
+  width: 44px; height: 60px; border-radius: 13px; display: grid; place-items: center;
+  background: var(--surface); box-shadow: 0 0 0 0.5px var(--hair-2), 0 1px 2px var(--hair);
+  font-variant-numeric: tabular-nums;
+  animation: rise 0.5s var(--spring) both; animation-delay: calc(var(--i, 0) * 45ms);
+}
+.pair-code .digit.gap { margin-left: 12px; }
+/* Placeholders keep the tiles' shape and ring, so the code lands without a jump. */
+.pair-code.is-loading .digit {
+  box-shadow: 0 0 0 0.5px var(--hair-2); animation: shimmer 1.4s linear infinite;
+  background: linear-gradient(90deg, var(--fill) 25%, var(--fill-2) 50%, var(--fill) 75%); background-size: 200% 100%;
+}
+.pair-code.is-loading .digit:nth-child(4) { margin-left: 12px; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.92); } }
+
+.pair-key { display: inline-flex; align-items: center; gap: 5px; font: 0.71875rem var(--mono); color: var(--muted); }
+.pair-key .icon { color: var(--accent-text); }
+
+.pair-status {
+  margin-top: 14px; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.78125rem; color: var(--ink-2);
+}
+
+.pair-title { font-size: var(--text-title); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-top: 8px; }
+.pair-hint { font-size: var(--text-ui); line-height: 1.45; color: var(--muted); max-width: 32ch; }
+.pair-hint-once { margin-top: 8px; max-width: none; }
+
+.pair-done { color: var(--accent); animation: pop 0.55s var(--spring) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+.pair-fail {
+  width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center;
+  background: var(--surface); box-shadow: 0 0 0 0.5px var(--hair-2); color: var(--ink-2);
+  animation: pop 0.45s var(--spring) both;
+}
+
+.pair-actions {
+  display: grid; gap: 6px; padding: 12px 20px calc(var(--safe-bottom) + 16px);
+  animation: rise 0.5s var(--spring) 0.15s both;
+}
+.pair-why { text-align: center; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+.pair-why.is-missed { color: var(--warn); }
+
+/* Welcome: the app's tile and a large title, left-aligned, then the three steps on a rail. */
+.welcome-main { align-items: center; justify-items: stretch; padding: 0 24px 4vh; }
+.welcome { display: grid; justify-items: start; width: 100%; max-width: 420px; margin: 0 auto; }
+.welcome-tile {
+  width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+  background: var(--surface); box-shadow: var(--shadow-pop);
+  animation: rise 0.5s var(--spring) both;
+}
+.welcome-title {
+  margin-top: 22px; font-size: var(--text-display); line-height: 1.12; font-weight: 650; letter-spacing: -0.03em;
+  animation: rise 0.5s var(--spring) 40ms both;
+}
+.welcome-steps { display: grid; width: 100%; margin: 20px 0 0; padding: 0; list-style: none; }
+.welcome-steps li {
+  position: relative; display: grid; grid-template-columns: 32px 1fr; align-items: start; gap: 14px;
+  padding: 9px 0; font-size: 0.875rem; line-height: 1.4; color: var(--ink-2);
+  animation: rise 0.5s var(--spring) 100ms both;
+}
+.welcome-steps li:nth-child(2) { animation-delay: 160ms; }
+.welcome-steps li:nth-child(3) { animation-delay: 220ms; }
+/* The rail from one step's icon to the next says they go in order. */
+.welcome-steps li:not(:last-child)::after {
+  content: ""; position: absolute; left: 15.5px; top: 45px; bottom: -5px; width: 1px;
+  border-radius: 1px; background: var(--hair-2);
+}
+.welcome-icon {
+  width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--surface); box-shadow: 0 0 0 0.5px var(--hair-2); color: var(--ink);
+}
+/* One line of text sits centred on the icon; a second line runs on below. */
+.welcome-text { padding-top: 6px; text-wrap: pretty; }
+.welcome-cmd {
+  padding: 1px 6px; border-radius: 6px; white-space: nowrap;
+  font: 500 0.92em var(--mono); color: var(--ink); background: var(--code); box-shadow: inset 0 0 0 0.5px var(--hair);
+}
+
+/* On a phone the card adds no box: its content and actions lay out as before. */
+.pair-card { display: contents; }
+/* A private tab's note, above the code or the link to confirm. */
+.pair-card > .private-note { flex: none; margin: 8px 18px 0; }
+
+/* Wide screens: the content and its actions together in one card of phone width,
+   centred in the window under the bar, never a bar stretched across the bottom. */
+@media (min-width: 720px) {
+  /* The bottom pad matches the bar, so the card centres in the window; a short window scrolls. */
+  .pair { overflow-y: auto; padding-bottom: var(--bar); }
+  .pair-brand { flex: none; }
+  .pair-card {
+    display: flex; flex-direction: column; flex: none; width: min(100% - 48px, 440px); margin: auto;
+    padding: 40px 36px 32px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow-pop);
+  }
+  .pair-card > .pair-main { flex: none; display: block; padding: 0; }
+  .pair-card > .private-note { margin: 0 0 24px; }
+  .pair-card .pair-stage { margin: 0 auto; }
+  .pair-card > .pair-actions { padding: 28px 0 0; }
+  .pair-card .welcome { max-width: none; }
+}
+
+/* On a computer: Afar points to the phone (the QR beside the steps) and offers this browser second. */
+.phone-help {
+  display: grid; justify-items: center; align-content: start; gap: 6px; padding: 26px 22px 18px;
+  border-radius: 22px; background: var(--fill); text-align: center;
+}
+.phone-help-icon {
+  width: 40px; height: 40px; margin-bottom: 6px; display: grid; place-items: center; border-radius: 13px;
+  background: var(--accent-soft); color: var(--accent-text);
+}
+.phone-help-title { font-size: max(16px, 1rem); font-weight: 640; letter-spacing: -0.015em; line-height: 1.25; }
+.phone-help-body { max-width: 30ch; font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+/* White under the code in both themes: every camera reads dark on light. */
+.qr {
+  width: 172px; height: 172px; margin: 12px 0 6px; padding: 10px; border-radius: 16px;
+  background: #fff; color: #111; box-shadow: 0 0 0 0.5px var(--hair-2);
+}
+.qr svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.qr-wait { display: block; width: 100%; height: 100%; border-radius: 8px; }
+.phone-address { display: flex; align-items: center; gap: 2px; max-width: 100%; padding-left: 10px; }
+.phone-address .mono { min-width: 0; font-size: 0.78125rem; color: var(--ink-2); overflow-wrap: anywhere; user-select: all; }
+
+.pair-here { display: grid; gap: 10px; width: 100%; margin-top: 22px; padding-top: 20px; box-shadow: inset 0 0.5px 0 var(--hair-2); }
+.pair-here-label { font-size: 0.78125rem; font-weight: 560; color: var(--muted); }
+.pair-here-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Second to the phone, so soft rather than the accent. */
+.pair-alt {
+  height: 40px; padding: 0 15px 0 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 7px;
+  background: var(--fill); color: var(--ink); font-weight: 560;
+  transition: background-color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+.pair-alt .icon { color: var(--ink-2); }
+@media (hover: hover) { .pair-alt:hover { background: var(--fill-2); } }
+.pair-alt:active { transform: scale(0.97); }
+.pair-alt[aria-expanded="true"] { background: var(--fill-2); }
+.pair-link { display: flex; gap: 8px; align-items: center; animation: rise 0.3s var(--spring) both; }
+.pair-link .np-input { flex: 1; min-width: 0; font-size: 0.875rem; }
+.pair-here .np-note { padding: 0 2px; }
+
+/* A computer window wide enough: the steps on the left, the phone's QR on the right. */
+@media (min-width: 900px) {
+  .pair-card.has-help {
+    display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: stretch; column-gap: 36px;
+    width: min(100% - 48px, 860px); padding: 36px;
+  }
+}
+/* Narrower, the phone's QR goes under the steps, its words beside it to keep the card short. */
+@media (min-width: 720px) and (max-width: 899.98px) {
+  .pair-card.has-help { width: min(100% - 48px, 500px); }
+  .pair-card.has-help > .phone-help {
+    margin-top: 24px; padding: 18px; grid-template-columns: auto minmax(0, 1fr); justify-items: start; column-gap: 18px;
+    grid-template-areas: "qr icon" "qr title" "qr body" "qr address"; grid-template-rows: auto auto auto 1fr; text-align: left;
+  }
+  .phone-help > .qr { grid-area: qr; width: 148px; height: 148px; margin: 0; padding: 8px; }
+  .phone-help > .phone-help-icon { grid-area: icon; width: 34px; height: 34px; margin-bottom: 4px; }
+  .phone-help > .phone-help-title { grid-area: title; }
+  .phone-help > .phone-help-body { grid-area: body; }
+  .phone-help > .phone-address { grid-area: address; align-self: end; padding-left: 0; }
+}
+
+/* A pairing link's name field (docs/server.md): the label over a full-width input. */
+.pair-name { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 320px; font-size: 0.8125rem; color: var(--muted); text-align: left; }
+.pair-name .np-input { width: 100%; font-size: 0.9375rem; }

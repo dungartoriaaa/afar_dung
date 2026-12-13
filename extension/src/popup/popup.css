@@ -1,0 +1,562 @@
+/* Afar's look, shared with the phone app (web/src/styles/tokens.css): warm
+   neutrals, one teal accent, hairlines instead of cards, Phosphor glyphs. The
+   popup is a raised sheet, so it sits on the phone's --raise surface. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #262522);
+  --ink: light-dark(#1c1b19, #eceae5);
+  --ink-2: light-dark(#4a4844, #c4c1ba);
+  --muted: light-dark(#77746d, #9a978f);
+  --hair: light-dark(rgb(28 27 25 / 0.09), rgb(255 255 255 / 0.08));
+  --hair-2: light-dark(rgb(28 27 25 / 0.16), rgb(255 255 255 / 0.14));
+  --fill: light-dark(rgb(28 27 25 / 0.045), rgb(255 255 255 / 0.05));
+  --fill-2: light-dark(rgb(28 27 25 / 0.08), rgb(255 255 255 / 0.09));
+  --accent: light-dark(#0e7c6f, #43c6b1);
+  --accent-hover: light-dark(#0b6c60, #5cd2bf);
+  --accent-ink: light-dark(#ffffff, #052520);
+  --accent-soft: light-dark(rgb(14 124 111 / 0.1), rgb(67 198 177 / 0.14));
+  --accent-text: light-dark(#0a6559, #5fd3bf);
+  --warn: light-dark(#a3620c, #e8b04f);
+  /* Darker than --warn so small text on --warn-soft keeps 4.5:1. */
+  --warn-text: light-dark(#875008, #ebb85e);
+  --warn-soft: light-dark(rgb(163 98 12 / 0.1), rgb(232 176 79 / 0.13));
+  --danger: light-dark(#b8372f, #ef6c64);
+  --danger-soft: light-dark(rgb(184 55 47 / 0.08), rgb(239 108 100 / 0.12));
+
+  /* Chrome's own tab group colours in each theme, so a row matches its group in the tab strip. */
+  --group-grey: light-dark(#5f6368, #dadce0);
+  --group-blue: light-dark(#1a73e8, #8ab4f8);
+  --group-red: light-dark(#d93025, #f28b82);
+  --group-yellow: light-dark(#f9ab00, #fdd663);
+  --group-green: light-dark(#188038, #81c995);
+  --group-pink: light-dark(#d01884, #ff8bcb);
+  --group-purple: light-dark(#a142f4, #d7aefb);
+  --group-cyan: light-dark(#007b83, #78d9ec);
+  --group-orange: light-dark(#fa903e, #fcad70);
+
+  /* Extension pages cannot load the phone's web fonts, so the system's own UI faces. */
+  --ui: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --text-ui: 13.5px;
+  --text-meta: 12px;
+  --text-label: 11.5px;
+  --radius-panel: 12px;
+  --radius-control: 10px;
+  --radius-chip: 7px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* Rows and buttons set their own display, which would otherwise win over hidden. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: 340px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--text-ui) / 1.4 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  /* Japanese wraps between phrases, not inside them. */
+  word-break: auto-phrase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+p {
+  text-wrap: pretty;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease),
+    transform 100ms var(--ease);
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sprite {
+  display: none;
+}
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header: the mark, the name, and the helper's state on the right. */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 12px 0 14px;
+  border-bottom: 1px solid var(--hair);
+}
+.mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+}
+.mark-bowl {
+  fill: none;
+  stroke: var(--ink);
+}
+.mark-stem {
+  fill: var(--accent);
+}
+h1 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px 0 7px;
+  border-radius: var(--radius-chip);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status .icon {
+  width: 14px;
+  height: 14px;
+}
+.status[data-state="on"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.status[data-state="off"] {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+
+/* Not connected: what is wrong and the one command that fixes it. */
+.problem {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  margin: 12px 12px 0;
+  padding: 12px 12px 12px 11px;
+  border: 1px solid light-dark(rgb(163 98 12 / 0.16), rgb(232 176 79 / 0.16));
+  border-radius: var(--radius-panel);
+  background: var(--warn-soft);
+}
+.problem-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--warn);
+}
+.problem h2 {
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 20px;
+}
+.problem p {
+  margin-top: 1px;
+  color: var(--ink-2);
+  font-size: var(--text-meta);
+}
+.command {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  margin-top: 10px;
+  padding: 0 3px 0 10px;
+  border: 1px solid var(--hair-2);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.command code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font: 12.5px / 1 var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: all;
+}
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--ink-2);
+}
+.icon-button:hover {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+.icon-button:active {
+  transform: translateY(1px);
+}
+.icon-button[data-done] {
+  color: var(--accent-text);
+}
+
+/* Sections are split by hairlines, never boxed. */
+.section {
+  padding: 12px 14px 14px;
+}
+.section + .section {
+  border-top: 1px solid var(--hair);
+}
+.problem + .section {
+  margin-top: 4px;
+}
+.label {
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  background: var(--fill);
+  color: var(--ink-2);
+}
+
+/* This tab: its title, and what Claude may do there in the tone of the tile. */
+.tab-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.tab-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.tab-title {
+  overflow: hidden;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-note {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.35;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.tab-row[data-tone="accent"] .tile {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.tab-row[data-tone="accent"] .tab-note {
+  color: var(--accent-text);
+}
+.tab-row[data-tone="warn"] .tile {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.tab-row[data-tone="warn"] .tab-note {
+  color: var(--warn-text);
+}
+
+/* Several sessions: the person picks which one gets the tab. */
+.choose {
+  margin-top: 14px;
+}
+.choose .label {
+  display: block;
+}
+.select {
+  position: relative;
+}
+.select select {
+  width: 100%;
+  height: 36px;
+  padding: 0 34px 0 32px;
+  border: 1px solid var(--hair-2);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+.select select:hover {
+  border-color: light-dark(rgb(28 27 25 / 0.28), rgb(255 255 255 / 0.26));
+  background: var(--fill);
+}
+.select select:focus-visible {
+  outline-offset: 1px;
+}
+.select .swatch,
+.select .caret {
+  position: absolute;
+  top: 50%;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.select .swatch {
+  left: 12px;
+}
+.select .caret {
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.swatch {
+  justify-self: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.primary:disabled {
+  background: var(--fill-2);
+  color: var(--muted);
+}
+
+/* Claude's groups: one row per session, then the person's own tabs. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rows:empty {
+  display: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 36px;
+}
+.row + .row {
+  border-top: 1px solid var(--hair);
+}
+.row > .icon {
+  color: var(--muted);
+}
+.forget {
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--fill-2);
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-meta);
+  cursor: pointer;
+}
+.forget:hover {
+  background: var(--hair);
+}
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+}
+.count .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.empty {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.empty .tile {
+  color: var(--muted);
+}
+.empty-text {
+  display: grid;
+  gap: 1px;
+}
+.empty-title {
+  font-weight: 560;
+  text-wrap: pretty;
+}
+.empty-hint {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+/* Full DevTools access: the person's switch, with what it lets Claude do right under it. */
+.setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+.setting-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.setting-title {
+  font-weight: 560;
+  cursor: pointer;
+}
+.setting-note {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.switch {
+  position: relative;
+  flex: none;
+  width: 32px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--fill-2);
+  box-shadow: inset 0 0 0 1px var(--hair-2);
+  cursor: pointer;
+  appearance: none;
+  transition:
+    background-color 150ms var(--ease),
+    box-shadow 150ms var(--ease);
+}
+.switch::before {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: light-dark(#ffffff, #eceae5);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
+  content: "";
+  transition: transform 150ms var(--ease);
+}
+.switch:checked {
+  background: var(--accent);
+  box-shadow: none;
+}
+.switch:checked::before {
+  transform: translateX(12px);
+}
+.switch:hover:not(:checked) {
+  background: light-dark(rgb(28 27 25 / 0.12), rgb(255 255 255 / 0.13));
+}
+
+/* Stop: quiet until pointed at, and always there. */
+.foot {
+  padding: 6px;
+  border-top: 1px solid var(--hair);
+}
+.stop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: var(--radius-control);
+  color: var(--danger);
+  font-weight: 560;
+  text-align: start;
+}
+.stop:hover {
+  background: var(--danger-soft);
+}
+.stop:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  select,
+  .switch,
+  .switch::before {
+    transition: none;
+  }
+}

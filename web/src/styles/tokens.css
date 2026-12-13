@@ -1,0 +1,77 @@
+/* Afar tokens (docs/phone-app.md): warm
+   neutrals, one teal accent, dense type, springs for motion. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f7f6f3, #141413);
+  --surface: light-dark(#ffffff, #1e1d1b);
+  --raise: light-dark(#ffffff, #262522);
+  --ink: light-dark(#1c1b19, #eceae5);
+  --ink-2: light-dark(#4a4844, #c4c1ba);
+  /* At least 4.5:1 for small text on the page, cards, fills, bubbles and code. */
+  --muted: light-dark(#6d6a64, #9a978f);
+  --hair: light-dark(rgb(28 27 25 / 0.09), rgb(255 255 255 / 0.08));
+  --hair-2: light-dark(rgb(28 27 25 / 0.16), rgb(255 255 255 / 0.14));
+  --fill: light-dark(rgb(28 27 25 / 0.045), rgb(255 255 255 / 0.05));
+  --fill-2: light-dark(rgb(28 27 25 / 0.08), rgb(255 255 255 / 0.09));
+  --bubble: light-dark(#efede8, #2a2926);
+  --code: light-dark(#f2f0ec, #252421);
+
+  --accent: light-dark(#0e7c6f, #43c6b1);
+  --accent-ink: light-dark(#ffffff, #052520);
+  --accent-soft: light-dark(rgb(14 124 111 / 0.1), rgb(67 198 177 / 0.14));
+  --accent-text: light-dark(#0a6559, #5fd3bf);
+  --warn: light-dark(#a3620c, #e8b04f);
+  --warn-soft: light-dark(rgb(163 98 12 / 0.1), rgb(232 176 79 / 0.13));
+  --danger: light-dark(#b8372f, #ef6c64);
+  --danger-soft: light-dark(rgb(184 55 47 / 0.1), rgb(239 108 100 / 0.14));
+
+  /* The ring gives a floating surface an edge in dark mode, where the drop shadow vanishes. */
+  --shadow-pop: 0 0 0 0.5px var(--hair-2), 0 18px 36px -18px light-dark(rgb(60 48 30 / 0.3), rgb(0 0 0 / 0.8));
+  /* Behind sheets: near-black dims paper, but dark mode needs more to separate the sheet. */
+  --scrim: light-dark(rgb(12 11 10 / 0.34), rgb(0 0 0 / 0.56));
+  /* An off switch's track: visible on a white card, not just a tint. */
+  --track-off: light-dark(rgb(28 27 25 / 0.15), rgb(255 255 255 / 0.16));
+  /* The off track's edge: at least 3:1 against a card in both themes, so an off switch reads as a control. */
+  --track-edge: light-dark(rgb(28 27 25 / 0.5), rgb(255 255 255 / 0.38));
+
+  --spring: cubic-bezier(0.2, 0.9, 0.22, 1.12);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --ui: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, Consolas, monospace;
+  --read: "Literata Variable", Georgia, serif;
+
+  /* Density from the craft rules: 13.5 px interface, 52 px rows, 44 px bars.
+     Type sizes are rem (px / 16) everywhere, so a larger browser text setting
+     scales the app; boxes stay px. */
+  --text-ui: 0.84375rem;
+  --text-meta: 0.75rem;
+  --text-prose: 0.9375rem;
+  /* Titles: a result screen's one line, and the first screen's heading. */
+  --text-title: 1.3125rem;
+  --text-display: 1.75rem;
+  --row: 52px;
+  --bar: 44px;
+  --radius-row: 14px;
+  --radius-control: 12px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Wide screens (720 px and up) keep the app in one centred column of this width. */
+  --column: 720px;
+}
+
+@media (min-width: 720px) {
+  /* What each side leaves around the column: a screen pads by it, and its scroll
+     area takes it back as padding so the wheel and the scrollbar work across the window. */
+  :root { --side: max(0px, calc((100vw - var(--column)) / 2)); }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

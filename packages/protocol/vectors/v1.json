@@ -1,0 +1,64 @@
+{
+  "computer": {
+    "privateJwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "6TEMyxkHcwQ5irYyeUNeu7YDxEbd6YigccNn0_0DXcM",
+      "y": "cQ6U8KxDCUaJtbf4r93146Q3yHmn4w4T3knO-95HUgE",
+      "d": "bNlkg_E9CxrQ_UDQHqbMbNiYfeJ2oQmquMki2MIRq8k",
+      "ext": true,
+      "key_ops": [
+        "deriveBits"
+      ]
+    },
+    "publicKey": "BOkxDMsZB3MEOYq2MnlDXru2A8RG3emIoHHDZ9P9A13DcQ6U8KxDCUaJtbf4r93146Q3yHmn4w4T3knO-95HUgE"
+  },
+  "device": {
+    "privateJwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "J7X-xT3how4ZN41PQRqKonE5nbQdTyne94jyzEw4Pxw",
+      "y": "adKEXYQeW-gqjydIEUEulUkNRSMcOak6rEsvU3I3EW8",
+      "d": "zS4I9zYK0mWAWjB-pRA0Qjq4l7haSXqtfdSYvmqjEa8",
+      "ext": true,
+      "key_ops": [
+        "deriveBits"
+      ]
+    },
+    "publicKey": "BCe1_sU94aMOGTeNT0EaiqJxOZ20HU8p3veI8sxMOD8cadKEXYQeW-gqjydIEUEulUkNRSMcOak6rEsvU3I3EW8"
+  },
+  "ticket": {
+    "v": 1,
+    "relay": "https://relay.example",
+    "room": "sample-room",
+    "ticketId": "AAAAAAAAAAAAAAAAAAAACA",
+    "secret": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+    "fp": "BC13 0F29 40D8",
+    "expiresAt": 2000000000000
+  },
+  "confirmCode": "083185",
+  "hello": {
+    "payload": {
+      "publicKey": "BCe1_sU94aMOGTeNT0EaiqJxOZ20HU8p3veI8sxMOD8cadKEXYQeW-gqjydIEUEulUkNRSMcOak6rEsvU3I3EW8",
+      "name": "Phone"
+    },
+    "iv": "8PHy8_T19vf4-fr7",
+    "sealed": "8PHy8_T19vf4-fr7BE6r56nXB5BpEqCgc-e19KLiBn9b4m9zLEz-GGonBEUw9A804iaGBJwD6GuRNTHCXBDF-4QGfe9qAkuvNgButGMAKT0OhEvabUvWj9IFSnF_29WY7QE0a7qabPsMK9aogfdSO_IdTrfjdw6UjjsmTOb66HARyqZAvad2B3nwKcXBpvkIE_0"
+  },
+  "payload": {
+    "v": 1,
+    "type": "turn.delta",
+    "sessionId": "s1",
+    "rowId": "r1",
+    "text": "café 🙂"
+  },
+  "envelope": {
+    "v": 1,
+    "room": "sample-room",
+    "from": "desk\"1",
+    "to": "phone-α",
+    "seq": 42,
+    "iv": "AAECAwQFBgcICQoL",
+    "ct": "Bp6eS1gOSr2Tx-6VjMUII_Yr0nWtgULWxJYFhlStMDwCfjT49oZlVF0lE5bFtlL71nmnij7zsv4icMbwq_0y8ezHHHfyBomWIhKRzzbixEE6ebEcU9ZTX4K8WdN4"
+  }
+}

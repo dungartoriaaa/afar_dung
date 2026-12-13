@@ -1,0 +1,38 @@
+/* The grabber on the message box's top edge (ui/thread/composer-expand.tsx): drag it up and the field grows into a
+   tall editor, down and it fits its text again. Its touch area straddles the edge; the bar sits just inside it. */
+.composer, .start-pill { position: relative; }
+/* 112 x 36: most of it above the edge, so a tap near the top of the field still lands in the field.
+   The chips above keep their own taps (thread.css .composer-chips). */
+.composer-grip {
+  position: absolute; z-index: 1; top: -24px; left: 50%; width: 112px; height: 36px; margin-left: -56px;
+  display: grid; justify-items: center; align-content: start; padding-top: 29px;
+  touch-action: none; cursor: ns-resize;
+}
+.composer-grip i {
+  width: 32px; height: 4px; border-radius: 4px; background: var(--hair-2); opacity: 0.55;
+  transition: opacity 0.18s var(--ease), background-color 0.18s var(--ease), width 0.22s var(--spring);
+}
+/* Quiet until the box is in use; under the finger it answers at once. */
+.composer:focus-within .composer-grip i, .start-pill:focus-within .composer-grip i,
+.is-expanded > .composer-grip i { opacity: 1; }
+.composer-grip:active i, .is-growing > .composer-grip i { opacity: 1; width: 40px; background: var(--muted); }
+
+/* Grown or growing, the field has no cap of its own: the grabber sets its height. */
+.composer.is-expanded textarea, .composer.is-growing textarea,
+.start-pill.is-expanded textarea, .start-pill.is-growing textarea { max-height: none; }
+.screen:has(.composer.is-expanded, .start-pill.is-expanded) {
+  max-height: var(--composer-view-height, none);
+  margin-top: var(--composer-view-top, 0px);
+}
+.composer.is-expanded, .start-pill.is-expanded { border-radius: 22px; }
+/* The New session field draws its own placeholder, centred on one line: grown, it stays on the first line. */
+.start-pill.is-expanded .start-placeholder, .start-pill.is-growing .start-placeholder { align-items: flex-start; padding-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-grip i { transition: none; }
+  /* The base rule sets a short transition duration. These sizes are measured in the same frame. */
+  #root:has(.composer.is-expanded, .start-pill.is-expanded),
+  .screen:has(.composer.is-expanded, .start-pill.is-expanded),
+  .composer.is-expanded textarea, .composer.is-growing textarea,
+  .start-pill.is-expanded textarea, .start-pill.is-growing textarea { transition-property: none; }
+}

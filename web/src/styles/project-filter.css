@@ -1,0 +1,206 @@
+/* The project filter: which project folders the lists show (ui/home/ProjectFilterSheet,
+   ui/desktop/FilterPopover). A funnel chip on the phone's home, a funnel button by the
+   desktop sidebar's search; one list of ticks in both. Tokens only, light and dark. */
+
+/* Phone home: the chip under the top bar, and the quiet count of busy projects it hides. */
+.hfilter { flex: none; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 2px 16px 8px; }
+.hfilter-chip {
+  position: relative; height: 34px; min-width: 0; max-width: 64%; flex: none; display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 11px 0 11px; border-radius: 17px; background: var(--fill); color: var(--ink);
+  font-size: 0.875rem; font-weight: 560; letter-spacing: -0.005em;
+  transition: background-color 0.18s var(--ease), color 0.18s, transform 0.16s var(--spring);
+}
+/* The hit area reaches 44 px. */
+.hfilter-chip::before, .hfilter-others::before, .hscope-all::before, .pf-clear::before { content: ""; position: absolute; inset: -5px -2px; }
+.hscope-all::before, .pf-clear::before { inset: -7px -2px; }
+.hfilter-chip > span:not(.icon) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hfilter-chip > .icon { color: var(--ink-2); }
+.hfilter-chip > .pf-caret { color: var(--muted); margin-left: -1px; }
+.hfilter-chip.on { background: var(--accent-soft); color: var(--accent-text); }
+.hfilter-chip.on > .icon { color: var(--accent-text); }
+.hfilter-chip:active { transform: scale(0.96); background: var(--fill-2); }
+.hfilter-chip.on:active { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+@media (hover: hover) {
+  .hfilter-chip:hover { background: var(--fill-2); }
+  .hfilter-chip.on:hover { background: color-mix(in srgb, var(--accent) 17%, transparent); }
+}
+.hfilter-others {
+  position: relative; min-width: 0; height: 34px; margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  padding: 0 6px 0 8px; border-radius: 10px; font-size: 0.78125rem; color: var(--muted);
+  transition: color 0.18s, background-color 0.18s var(--ease);
+  animation: h-in 0.2s var(--ease) both;
+}
+.hfilter-others > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hfilter-others > .live-dot { flex: none; }
+.hfilter-others:active { background: var(--fill); color: var(--ink-2); }
+@media (hover: hover) { .hfilter-others:hover { color: var(--ink-2); } }
+
+/* A waiting session from a project the filter hides: its project, tagged before the question. */
+.hrow-text .hrow-tag {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 46%; height: 18px; margin-right: 7px; padding: 0 6px 0 5px;
+  border-radius: 6px; background: var(--fill-2); color: var(--ink-2); font-size: 0.71875rem; font-weight: 560; vertical-align: 1px;
+}
+.hrow-text .hrow-tag > span { min-width: 0; font-size: inherit; color: inherit; }
+.hrow-text .hrow-tag .icon { color: var(--muted); }
+
+/* Searching inside the filter: where the search looks, and the way to look everywhere. */
+.hscope { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 16px 0 24px; font-size: 0.8125rem; color: var(--muted); }
+.hscope > .icon { color: var(--accent-text); }
+.hscope > span:not(.icon) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hscope-all {
+  position: relative; flex: none; height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px;
+  border-radius: 16px; background: var(--fill); color: var(--ink); font-size: 0.8125rem; font-weight: 560;
+  transition: background-color 0.18s var(--ease), transform 0.16s var(--spring);
+}
+.hscope-all:active { background: var(--fill-2); transform: scale(0.96); }
+@media (hover: hover) { .hscope-all:hover { background: var(--fill-2); } }
+
+/* The list of ticks, the phone's sheet first. */
+.pf-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pf-head .sheet-title { min-width: 0; }
+.pf-clear {
+  position: relative; flex: none; height: 30px; margin: -2px 2px 0 0; padding: 0 12px; border-radius: 15px;
+  background: var(--fill); color: var(--ink); font-size: 0.8125rem; font-weight: 560;
+  transition: background-color 0.18s var(--ease), transform 0.16s var(--spring);
+  animation: sheet-fade 0.18s var(--ease) both;
+}
+.pf-clear:active { background: var(--fill-2); transform: scale(0.95); }
+@media (hover: hover) { .pf-clear:hover { background: var(--fill-2); } }
+
+.pf { display: grid; }
+.pf-search { margin: 0 2px 6px; }
+.pf-search input::-webkit-search-cancel-button { display: none; }
+.pf-list { display: grid; gap: 1px; }
+.pf-row { position: relative; }
+.pf-pick {
+  width: 100%; min-height: 58px; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 8px 12px 8px 10px; border-radius: var(--radius-row); text-align: left; color: var(--ink);
+  -webkit-touch-callout: none; user-select: none;
+  transition: background-color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+.pf-pick:active { background: var(--fill-2); transform: scale(0.99); }
+@media (hover: hover) { .pf-pick:hover { background: var(--fill); } }
+.pf-all { min-height: 54px; }
+
+.pf-mark {
+  width: 20px; height: 20px; display: grid; place-items: center; border-radius: 6px; color: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 26%, transparent);
+  transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease), color 0.2s var(--ease), transform 0.3s var(--spring);
+}
+.pf-pick:active .pf-mark { transform: scale(0.88); }
+.pf-pick[aria-checked="true"] .pf-mark { background: var(--accent); box-shadow: none; color: var(--accent-ink); }
+
+.pf-text { min-width: 0; display: grid; gap: 2px; line-height: 1.3; }
+.pf-text b { font-size: 0.9375rem; font-weight: 580; letter-spacing: -0.005em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-text small { font-size: 0.75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-text small .mono { font-size: 0.71875rem; }
+.pf-meta { display: inline-flex; align-items: center; gap: 7px; font-size: 0.75rem; color: var(--muted); white-space: nowrap; transition: opacity 0.14s; }
+.pf-live { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pf-rule { height: 0.5px; margin: 3px 12px 3px 44px; border: 0; background: var(--hair-2); }
+.pf-skel { height: 58px; display: flex; align-items: center; padding: 0 12px 0 44px; }
+.pf-skel .skel { height: 11px; }
+.pf-hint { padding: 10px 12px 6px 10px; font-size: 0.75rem; line-height: 1.45; color: var(--muted); }
+
+/* Only this: a hold does it on a phone; a pointer or the keyboard gets a chip on the row. */
+.pf-only {
+  position: absolute; top: 50%; right: 10px; height: 26px; padding: 0 10px; border-radius: 8px;
+  background: var(--raise); color: var(--ink-2); font-size: 0.75rem; font-weight: 560;
+  box-shadow: 0 0 0 0.5px var(--hair-2), 0 2px 6px -2px light-dark(rgb(60 48 30 / 0.18), rgb(0 0 0 / 0.6));
+  opacity: 0; pointer-events: none; transform: translateY(-50%);
+  transition: opacity 0.14s var(--ease), color 0.14s, background-color 0.14s;
+}
+.pf-only:focus-visible { opacity: 1; pointer-events: auto; }
+.pf-row:has(.pf-only:focus-visible) .pf-meta { opacity: 0; }
+@media (hover: hover) {
+  .pf-row:hover .pf-only { opacity: 1; pointer-events: auto; }
+  .pf-row:hover .pf-meta { opacity: 0; }
+  .pf-only:hover { background: var(--accent-soft); color: var(--accent-text); box-shadow: none; }
+}
+
+/* ---- Desktop: the funnel by the sidebar's search, its popover, and what the sidebar adds. ---- */
+.side-find, .side-search-row { position: relative; display: flex; align-items: center; gap: 2px; }
+.side-find > .side-search { flex: 1; min-width: 0; }
+.desk-side .side-filter-button { width: 32px; height: 32px; }
+.desk-side .side-filter-button.on { background: var(--accent-soft); color: var(--accent-text); }
+.desk-side .side-filter-button[aria-expanded="true"] { background: var(--fill-2); color: var(--ink); }
+.desk-side .side-filter-button.on[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent-text); }
+.desk-side .side-filter-button[data-tip]::after { left: auto; right: 0; transform: translate(0, -4px); }
+@media (hover: hover) { .desk-side .side-filter-button[data-tip]:hover::after { transform: translate(0, 0); } }
+.desk-side .side-filter-button[aria-expanded="true"]::after { display: none; }
+
+/* As wide as the sidebar: the main column paints over anything reaching past its edge. */
+.filter-pop {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; max-height: min(72dvh, 600px);
+  display: flex; flex-direction: column; padding: 6px; border-radius: 12px; background: var(--raise);
+  box-shadow: 0 0 0 0.5px var(--hair-2), 0 16px 40px -14px light-dark(rgb(40 36 30 / 0.3), rgb(0 0 0 / 0.8));
+  animation: pf-pop 0.14s var(--ease) both;
+}
+@keyframes pf-pop { from { opacity: 0; transform: translateY(-4px); } }
+.filter-pop .pf-head { align-items: center; padding: 4px 4px 8px 8px; }
+.filter-pop .sheet-title { padding: 0; }
+.filter-pop .sheet-title b { font-size: 0.8125rem; font-weight: 600; }
+.filter-pop .pf-clear { height: 24px; margin: 0; padding: 0 9px; border-radius: 7px; font-size: 0.75rem; }
+.filter-pop .pf { min-height: 0; display: flex; flex-direction: column; }
+.filter-pop .pf-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.filter-pop .pf-hint { margin-top: 4px; padding: 8px 8px 4px; font-size: 0.71875rem; box-shadow: inset 0 0.5px 0 var(--hair); }
+
+.pf.desk .pf-search { height: 34px; margin: 0 0 4px; border-radius: 8px; grid-template-columns: 16px 1fr; padding: 0 10px; }
+.pf.desk .pf-search input { font-size: 0.8125rem; }
+.pf.desk .pf-pick { min-height: 44px; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; padding: 5px 10px 5px 8px; border-radius: 8px; }
+.pf.desk .pf-pick:active { transform: none; }
+.pf.desk .pf-all { min-height: 40px; }
+.pf.desk .pf-mark { width: 16px; height: 16px; border-radius: 5px; }
+.pf.desk .pf-mark .icon { width: 11px; height: 11px; }
+.pf.desk .pf-text { gap: 1px; }
+.pf.desk .pf-text b { font-size: 0.84375rem; font-weight: 520; }
+.pf.desk .pf-text small { font-size: 0.71875rem; }
+.pf.desk .pf-text small .mono { font-size: 0.6875rem; }
+.pf.desk .pf-meta { font-size: 0.71875rem; gap: 6px; }
+.pf.desk .pf-live { width: 6px; height: 6px; box-shadow: none; }
+.pf.desk .pf-rule { margin: 3px 8px 3px 34px; }
+.pf.desk .pf-skel { height: 44px; padding-left: 34px; }
+.pf.desk .pf-only { right: 8px; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 0.71875rem; }
+
+/* The sidebar's quiet line of busy projects the filter hides, and the waiting ones it never hides. */
+.side-others {
+  width: 100%; display: flex; align-items: center; gap: 8px; height: 28px; margin-bottom: 6px; padding: 0 8px; border-radius: 8px;
+  font-size: 0.75rem; color: var(--muted); text-align: left; transition: background-color 0.14s var(--ease), color 0.14s;
+}
+.side-others > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-others > .live-dot { flex: none; }
+@media (hover: hover) { .side-others:hover { background: var(--fill); color: var(--ink-2); } }
+.side-needs { margin-bottom: 10px; }
+.side-needs-head { display: flex; align-items: center; height: 26px; padding: 0 8px; font-size: 0.75rem; font-weight: 600; color: var(--warn); }
+.side-tag {
+  flex: none; max-width: 42%; height: 18px; display: inline-flex; align-items: center; padding: 0 6px; border-radius: 5px;
+  background: var(--fill-2); color: var(--muted); font-size: 0.6875rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.side-scope { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 2px 4px 8px; font-size: 0.75rem; color: var(--muted); }
+.side-scope > span:not(.icon) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-scope > .icon { color: var(--accent-text); }
+.side-scope > button {
+  flex: none; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--fill); color: var(--ink-2);
+  font-size: 0.75rem; font-weight: 500; transition: background-color 0.14s var(--ease), color 0.14s;
+}
+@media (hover: hover) { .side-scope > button:hover { background: var(--fill-2); color: var(--ink); } }
+/* The desktop home's waiting cards: a card from a hidden project names it before its question. */
+.desk-need-text .desk-need-tag {
+  display: inline-flex; align-items: center; height: 18px; margin-right: 7px; padding: 0 6px; border-radius: 5px;
+  background: var(--fill-2); color: var(--ink-2); font-size: 0.6875rem; font-weight: 500; vertical-align: 1px;
+}
+
+/* The filter while it narrows the sidebar, under the search: its projects in the accent, and a clear x. */
+.side-filter-chip {
+  align-self: flex-start; max-width: 100%; display: inline-flex; align-items: center; height: 26px; margin: 2px 0 0 4px;
+  border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); font-size: 0.75rem; font-weight: 560;
+  animation: pf-pop 0.14s var(--ease) both;
+}
+.side-filter-open {
+  min-width: 0; height: 100%; display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 8px; border-radius: 8px 0 0 8px;
+}
+.side-filter-open > span:not(.icon) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-filter-clear { flex: none; width: 24px; height: 100%; display: grid; place-items: center; border-radius: 0 8px 8px 0; }
+@media (hover: hover) {
+  .side-filter-open:hover, .side-filter-clear:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+}
+.side-filter-open:focus-visible, .side-filter-clear:focus-visible { outline-offset: -2px; }

@@ -1,0 +1,10 @@
+packages:
+  - packages/*
+  - relay
+  - web
+  - plugin
+  - extension
+
+allowBuilds:
+  esbuild: true
+  workerd: true

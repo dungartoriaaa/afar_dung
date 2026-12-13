@@ -1,0 +1,74 @@
+name: Release the relay image
+
+# A relay-v<version> tag builds relay/Dockerfile (workerd and the same Worker
+# code as the shared relay) for x86-64 and ARM, each on its own runner, and
+# publishes ghcr.io/<owner>/afar-relay:<version> and :latest as one image for
+# both. `/afar relay` and docs/deploy.md run it with `docker run`. Run by hand
+# it builds both and pushes nothing.
+on:
+  push:
+    tags: ['relay-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Every action is pinned by full commit SHA, its version beside it. Docker
+# itself is the runner's own: no third-party build or login action, and no
+# build cache, so a poisoned cache cannot end up in a published image.
+
+jobs:
+  build:
+    name: Image for ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { arch: amd64, os: ubuntu-latest }
+          - { arch: arm64, os: ubuntu-24.04-arm }
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # The tag names the version; the relay must say the same in /v1/info.
+      - name: The tag matches relay/package.json
+        if: startsWith(github.ref, 'refs/tags/relay-v')
+        run: |
+          version=$(node -p 'require("./relay/package.json").version')
+          test "relay-v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME but relay/package.json says $version"; exit 1; }
+      - name: Build
+        run: docker build --no-cache --pull -f relay/Dockerfile -t "afar-relay:${{ matrix.arch }}" .
+      - name: Answers /v1/info
+        run: |
+          docker run -d --name probe -p 127.0.0.1:8787:8080 -e ALLOWED_APP_ORIGINS=https://app.example "afar-relay:${{ matrix.arch }}"
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8787/v1/info && exit 0; sleep 1; done
+          docker logs probe; exit 1
+      - name: Push this architecture
+        if: startsWith(github.ref, 'refs/tags/relay-v')
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/afar-relay:${GITHUB_REF_NAME#relay-v}-${{ matrix.arch }}"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag "afar-relay:${{ matrix.arch }}" "$image"
+          docker push "$image"
+
+  publish:
+    name: One image for both
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/relay-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Version and latest
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          base="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/afar-relay"
+          version="${GITHUB_REF_NAME#relay-v}"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create -t "$base:$version" -t "$base:latest" "$base:$version-amd64" "$base:$version-arm64"

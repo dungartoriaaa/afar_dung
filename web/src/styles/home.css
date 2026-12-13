@@ -1,0 +1,301 @@
+/* Home v2 (DESIGN-V2 "Home"): Codex's structure and calm in Afar's tokens. Round
+   icon buttons on a soft fill, plain rows with no boxes, semibold section labels,
+   a floating composer that starts sessions. Also the new session's empty thread. */
+
+.home, .newthread, .desk-start { position: relative; }
+
+/* Top bar: 40 px circles left and right, the title centred. */
+.hbar {
+  height: 56px; flex: none; display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 8px;
+  padding: 0 14px;
+}
+.hbar.searching { grid-template-columns: minmax(0, 1fr) 40px; }
+.circle {
+  width: 40px; height: 40px; flex: none; position: relative; border-radius: 50%;
+  display: grid; place-items: center; background: var(--fill); color: var(--ink);
+  transition: background-color 0.18s var(--ease), transform 0.16s var(--spring);
+}
+/* The hit area reaches 44 px. */
+.circle::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; }
+.circle:active { transform: scale(0.92); background: var(--fill-2); }
+@media (hover: hover) { .circle:hover { background: var(--fill-2); } }
+
+.hbar-title {
+  justify-self: center; min-width: 0; max-width: 100%; display: grid; justify-items: center; gap: 1px;
+  padding: 3px 10px; border-radius: 12px; line-height: 1.2;
+}
+button.hbar-title { transition: background-color 0.18s var(--ease); }
+button.hbar-title:active { background: var(--fill); }
+.hbar-title b {
+  max-width: 100%; font-size: max(16px, 1rem); font-weight: 640; letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hbar-title .conn { font-size: 0.75rem; }
+.hbar-sub { max-width: 100%; font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Search: the field takes the title's place. */
+.hsearch {
+  height: 40px; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+  border-radius: 20px; background: var(--fill); color: var(--muted);
+  animation: h-in 0.2s var(--ease) both;
+}
+.hsearch input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font-size: max(16px, 1rem); color: var(--ink); }
+.hsearch input::-webkit-search-cancel-button { display: none; }
+
+/* Computer chips, with more than one paired. */
+.chips {
+  flex: none; display: flex; gap: 8px; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  height: 36px; flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 0 15px;
+  border-radius: 18px; font-size: 0.90625rem; font-weight: 560; color: var(--muted);
+  transition: background-color 0.18s var(--ease), color 0.18s, transform 0.14s var(--spring);
+}
+.chip[aria-checked="true"] { background: var(--fill-2); color: var(--ink); }
+.chip:active { transform: scale(0.96); }
+@media (hover: hover) { .chip:hover { color: var(--ink); } }
+.chip-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted); }
+.chip-dot.live { background: var(--accent); }
+.chip-dot.reconnecting { background: var(--warn); }
+.chip-dot.offline, .chip-dot.unreachable { background: var(--danger); }
+.chip-dot.gone { background: none; box-shadow: inset 0 0 0 1.5px var(--danger); }
+/* Not connected now, so whether it answers is unknown. */
+.chip-dot.unknown { background: none; box-shadow: inset 0 0 0 1.5px var(--hair-2); }
+
+/* The list scrolls under the floating composer. Scrolled, a hairline at its top edge says rows pass under
+   the top bar (and the chips), which stays solid, so the first row never looks overlapped. */
+.hlist {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 0 calc(var(--safe-bottom) + 112px);
+  border-top: 0.5px solid transparent;
+  transition: border-color 0.2s var(--ease);
+}
+.hlist.scrolled { border-top-color: var(--hair-2); }
+.hlabel { padding: 20px 24px 6px; font-size: 0.9375rem; font-weight: 640; letter-spacing: -0.005em; color: var(--ink); }
+.hlabel.need { color: var(--warn); }
+
+/* One row: no box, a soft press. */
+.hrow {
+  width: calc(100% - 16px); min-height: 52px; margin: 0 8px; display: flex; align-items: center; gap: 12px;
+  padding: 0 12px 0 16px; border-radius: 14px; text-align: left; color: var(--ink);
+  transition: background-color 0.18s var(--ease), transform 0.14s var(--ease);
+}
+.hrow:active { background: var(--fill); transform: scale(0.99); }
+@media (hover: hover) { .hrow:hover { background: var(--fill); } }
+.hrow-title {
+  flex: 1; min-width: 0; font-size: 0.96875rem; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hrow.nested { padding-left: 52px; }
+.hrow.nested .hrow-title { font-size: 0.9375rem; }
+.hrow-time { flex: none; font-size: 0.78125rem; color: var(--muted); }
+/* Where a live session runs ("Terminal", "Desktop · Work"): quiet, never more than a third of the row, cut first. */
+.hrow-env {
+  flex: 0 1 auto; min-width: 0; max-width: 32%; font-size: 0.75rem; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Needs you: the amber hand, the title, the question. */
+.hrow.need { min-height: 60px; }
+.hrow-tile {
+  width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 11px;
+  background: var(--warn-soft); color: var(--warn);
+}
+.hrow-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.hrow-text b, .hrow-text span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hrow-text b { font-size: 0.96875rem; font-weight: 560; }
+.hrow-text span { font-size: 0.8125rem; color: var(--muted); }
+.hrow-go { color: var(--muted); }
+
+/* Busy (loading more, searching): a thin turning arc. A session working shows the calm .work-dot (ui.css). Waiting: an amber dot. */
+.hspin {
+  width: 15px; height: 15px; flex: none; border-radius: 50%;
+  border: 1.75px solid color-mix(in srgb, var(--ink) 14%, transparent); border-top-color: var(--accent);
+  animation: h-spin 0.8s linear infinite;
+}
+.hdot { width: 9px; height: 9px; flex: none; margin: 0 3px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+@keyframes h-spin { to { transform: rotate(360deg); } }
+/* Open and idle: a small teal dot before the time. Running outside Afar: a quiet "Active" after a teal ring. */
+.hopen { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+.hrow-also { flex: none; display: inline-flex; align-items: center; color: var(--ink-2); }
+/* Idle, with agents it launched still working in the background. */
+/* An idle session whose agents or background commands still work: the title, then what works, on a second line. */
+.hrow-stack { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.hrow-sub { font-size: 0.78125rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hactive { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.78125rem; color: var(--ink-2); }
+.hactive > i { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+/* A project folder: the row opens its sessions; the pen starts one there. */
+.hproject-head { display: flex; align-items: center; gap: 2px; margin: 0 8px; }
+.hproject-toggle {
+  flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: 12px;
+  padding: 0 8px 0 16px; border-radius: 14px; text-align: left; color: var(--ink);
+  transition: background-color 0.18s var(--ease);
+}
+.hproject-toggle:active { background: var(--fill); }
+@media (hover: hover) { .hproject-toggle:hover { background: var(--fill); } }
+.hproject-toggle:disabled { opacity: 1; cursor: default; background: none; }
+.hproject-toggle > .icon:first-child { color: var(--ink-2); }
+.hproject-name { min-width: 0; display: grid; }
+.hproject-name b { font-size: 0.96875rem; font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hproject-name small { font-size: 0.71875rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hproject-caret { color: var(--muted); transition: transform 0.2s var(--ease); }
+.hproject-toggle[aria-expanded="true"] .hproject-caret { transform: rotate(90deg); }
+.hpen {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--ink-2);
+  transition: background-color 0.18s var(--ease), color 0.18s, transform 0.16s var(--spring);
+}
+.hpen:active { background: var(--fill-2); color: var(--accent-text); transform: scale(0.92); }
+@media (hover: hover) { .hpen:hover { background: var(--fill); color: var(--ink); } }
+.hproject-list { animation: h-in 0.2s var(--ease) both; }
+.hproject-none { padding: 6px 24px 12px 68px; font-size: 0.8125rem; color: var(--muted); }
+.hmore { min-height: 44px; gap: 8px; color: var(--muted); font-size: 0.875rem; }
+.hmore:disabled { opacity: 1; }
+.hrow.hmore:not(.nested) { padding-left: 16px; }
+
+/* Loading, nothing to show, asking the computer. */
+.hskel { display: grid; }
+.hskel-row { height: 52px; display: flex; align-items: center; padding: 0 24px; }
+.hskel-row .skel { height: 12px; }
+.hempty { display: grid; justify-items: center; gap: 8px; padding: 72px 32px; text-align: center; animation: h-in 0.25s var(--ease) both; }
+.hempty-icon {
+  width: 52px; height: 52px; margin-bottom: 6px; display: grid; place-items: center; border-radius: 16px;
+  background: var(--fill); color: var(--ink-2);
+}
+.hempty h2 { font-size: max(16px, 1rem); font-weight: 620; }
+.hempty p { max-width: 30ch; font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.hasking { display: flex; align-items: center; gap: 10px; padding: 14px 24px 2px; font-size: 0.8125rem; color: var(--muted); }
+
+/* The floating composer that starts a session. */
+.start-dock {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; justify-items: start; gap: 6px;
+  padding: 28px 12px calc(var(--safe-bottom) + 10px);
+  background: linear-gradient(to bottom, transparent, var(--bg) 26px);
+  pointer-events: none;
+}
+.start-dock > * { pointer-events: auto; }
+.start-pill {
+  width: 100%; display: flex; align-items: flex-end; gap: 4px; padding: 5px; border-radius: 26px;
+  background: var(--raise);
+  box-shadow: 0 0 0 0.5px var(--hair-2), 0 10px 28px -14px light-dark(rgb(60 48 30 / 0.38), rgb(0 0 0 / 0.9));
+}
+.start-plus {
+  width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--ink);
+  background: var(--fill); transition: background-color 0.18s var(--ease), transform 0.16s var(--spring);
+}
+.start-plus:active { background: var(--fill-2); transform: scale(0.92); }
+@media (hover: hover) { .start-plus:hover { background: var(--fill-2); } }
+.start-field { position: relative; flex: 1; min-width: 0; display: grid; }
+.start-open { min-height: 42px; border-radius: 8px; }
+.start-field textarea {
+  min-width: 0; resize: none; border: 0; outline: none; background: none;
+  font-size: max(16px, 1rem); line-height: 1.35; padding: 10px 4px; max-height: 120px; color: var(--ink);
+}
+/* The placeholder, the folder's name inside it a button. */
+/* Clipped to the field: no placeholder, loaded or not, runs under the Send button. */
+.start-placeholder {
+  position: absolute; inset: 0; display: flex; align-items: center; min-width: 0; padding: 0 4px; overflow: hidden;
+  font-size: max(16px, 1rem); color: var(--muted); white-space: nowrap; pointer-events: none;
+}
+.start-words { flex: none; }
+.start-placeholder > .start-words:first-child { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+.start-project {
+  min-width: 0; height: 32px; display: inline-flex; align-items: center; gap: 3px; margin: 0 1px; padding: 0 6px;
+  border-radius: 9px; color: var(--ink-2); font-weight: 560; pointer-events: auto;
+  transition: background-color 0.18s var(--ease);
+}
+.start-project span { min-width: 0; max-width: 11em; overflow: hidden; text-overflow: ellipsis; }
+.start-project .icon { color: var(--muted); }
+.start-project:active { background: var(--fill-2); }
+.start-send {
+  width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  transition: transform 0.22s var(--spring), background-color 0.2s;
+}
+.start-send:disabled { background: var(--fill-2); color: var(--muted); opacity: 1; }
+.start-send:not(:disabled):active { transform: scale(0.9); }
+/* Once text hides the placeholder: where it starts, above the field. */
+.start-chip {
+  height: 30px; max-width: 70%; display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; padding: 0 11px;
+  border-radius: 15px; background: var(--raise); box-shadow: 0 0 0 0.5px var(--hair-2);
+  font-size: 0.78125rem; font-weight: 560; color: var(--ink-2);
+  animation: h-in 0.18s var(--ease) both;
+}
+.start-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.start-chip .icon { color: var(--muted); }
+/* Photos and files the first message carries, above the pill (attach.css draws them). */
+.start-trays { width: 100%; display: grid; }
+.start-trays:empty { display: none; }
+.start-trays .photo-tray, .start-trays .file-tray { padding-inline: 6px; }
+.start-trays .photo-note { margin-inline: 8px; }
+
+/* A new session's empty thread. */
+.nt-body {
+  flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  padding: 12px 16px calc(var(--safe-bottom) + 112px);
+}
+.nt-empty {
+  margin: auto 0; display: grid; justify-items: center; gap: 4px; padding: 24px 16px 40px; text-align: center;
+  animation: h-in 0.25s var(--ease) both;
+}
+.nt-folder {
+  width: 56px; height: 56px; margin-bottom: 10px; display: grid; place-items: center; border-radius: 18px;
+  background: var(--accent-soft); color: var(--accent-text);
+}
+.nt-empty b { font-size: 1.125rem; font-weight: 640; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.nt-empty .mono { font-size: 0.78125rem; color: var(--muted); overflow-wrap: anywhere; }
+.nt-empty p { max-width: 28ch; margin-top: 10px; font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.nt-sent { display: grid; gap: 10px; margin-top: auto; }
+.nt-bubble {
+  justify-self: end; max-width: 82%; padding: 10px 14px; border-radius: 20px;
+  background: var(--accent-soft); color: var(--ink); font-size: 0.9375rem; line-height: 1.45;
+  white-space: pre-wrap; overflow-wrap: anywhere; animation: h-in 0.22s var(--spring) both;
+}
+.nt-note { display: flex; gap: 8px; align-items: flex-start; font-size: 0.8125rem; line-height: 1.45; color: var(--warn); }
+.nt-note .icon { margin-top: 2px; }
+.nt-body .np-trust { margin: 0; }
+
+/* Under a first prompt while its session starts (here and in a thread). */
+.starting-line { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 2px 6px; font-size: 0.8125rem; color: var(--ink-2); }
+
+/* A closed thread's composer has no "+": its text keeps off the pill's edge. */
+.composer > input:first-child + textarea { padding-left: 14px; }
+
+/* A closed thread's trust question or refusal, above its composer; in the home folder, a note in its place. */
+.resume-dock { margin: 0 12px 8px; }
+.resume-dock .np-trust { margin: 0; }
+p.resume-dock { padding: 0 4px; }
+p.read-only-note {
+  display: flex; gap: 8px; align-items: flex-start; margin-bottom: calc(var(--safe-bottom) + 12px); padding: 12px 14px;
+  border-radius: 14px; background: var(--fill); font-size: 0.8125rem; line-height: 1.45; color: var(--ink-2);
+}
+.read-only-note .icon { margin-top: 2px; flex: none; }
+
+@keyframes h-in { from { opacity: 0; transform: translateY(4px); } }
+/* Above a thread's composer: a session run outside Afar, or one with no window on the computer. */
+p.thread-note {
+  display: flex; gap: 8px; align-items: flex-start; margin: 0 12px 8px; padding: 10px 14px;
+  border-radius: 14px; background: var(--fill); font-size: 0.8125rem; line-height: 1.45; color: var(--ink-2);
+}
+.thread-note .icon { margin-top: 2px; flex: none; color: var(--accent-text); }
+
+/* Wide screens: the bars, the list's rows and the composer keep to the centred column;
+   the list still scrolls across the whole window. */
+@media (min-width: 720px) {
+  .home, .newthread { padding-inline: var(--side); }
+  .hlist { margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); }
+  .nt-body { margin-inline: calc(-1 * var(--side)); padding-inline: calc(var(--side) + 16px); }
+  .start-dock { padding-inline: calc(var(--side) + 12px); }
+}
+
+/* The account a new session starts under, when the computer has more than one. */
+.nt-account {
+  height: 34px; max-width: 100%; display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 0 13px;
+  border-radius: 17px; background: var(--fill); font-size: 0.84375rem; font-weight: 560; color: var(--ink-2);
+}
+.nt-account span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nt-account .icon { color: var(--muted); }
+/* A place a new session cannot start now: greyed, its reason readable under it. */
+.sheet-row.has-reason:disabled { opacity: 1; color: var(--muted); }
+.nt-reason { line-height: 1.35; }

@@ -1,0 +1,46 @@
+{
+  "hero": {
+    "thesis": ["Leave on time. Claude keeps going."],
+    "home": ["Head home. It keeps running.", null, "18:30"],
+    "bus": ["Watch it live from the bus.", null, "19:05"],
+    "yes": ["It needs a yes.", "The same question as on the server.", "19:12"],
+    "hold": ["Tap Yes. The server carries on."],
+    "done": ["Done. The changes, on your phone.", null, "21:40"],
+    "next": ["Send the next step from anywhere."],
+    "end": ["Control Claude Code from your phone", "No login · No VPN · End-to-end encrypted", "Pair once. Steer it for days."]
+  },
+  "approve": {
+    "same": ["The same question on both screens."],
+    "phone": ["Answer on the phone,"],
+    "diff": ["read the diff where you are,"],
+    "keyboard": ["or at the keyboard. First answer wins."],
+    "never": ["The phone never widens what Claude may do."]
+  },
+  "home": {
+    "every": ["Every session on your computer."],
+    "grouped": ["Grouped by project, live and closed."],
+    "pen": ["Tap the pen to start one there."],
+    "opens": ["It opens on the computer, in that folder."],
+    "find": ["Find any conversation and pick it up."]
+  },
+  "chrome": {
+    "real": ["Your real Chrome, signed in. Only this computer."],
+    "profile": ["Claude uses Work and opens its own tab."],
+    "steps": ["Every step shows on the phone."],
+    "devtools": ["Console and network, like DevTools."],
+    "sites": ["Careful mode asks before new sites."]
+  },
+  "setup": {
+    "install": ["Two lines to install."],
+    "scan": ["Type /afar. Scan the code."],
+    "digits": ["Your phone shows six digits."],
+    "paired": ["Type them on the computer. Paired."],
+    "proofs": ["No account. No app store. No VPN."]
+  },
+  "images": {
+    "title": ["Photos in, images out."]
+  },
+  "settings": {
+    "title": ["Tune the session."]
+  }
+}

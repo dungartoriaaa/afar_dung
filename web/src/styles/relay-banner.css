@@ -1,0 +1,15 @@
+.relay-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 12px 6px; padding: 7px 10px 7px 12px; border-radius: 10px;
+  background: var(--warn-soft); color: var(--warn); font-size: var(--text-meta); line-height: 1.35;
+}
+.relay-banner.calm { background: var(--fill); color: var(--ink-2); }
+.relay-banner.calm a { color: inherit; font-weight: 600; text-underline-offset: 2px; }
+.relay-banner-action {
+  flex: none; min-height: 32px; padding: 0 10px; border-radius: 8px;
+  color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
+}
+.link-paired-lines { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.relay-own { display: grid; gap: 10px; padding: 0 6px 6px; font-size: var(--text-ui); line-height: 1.45; }
+.relay-own-step { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.relay-own-step .set-icon { background: var(--fill); }

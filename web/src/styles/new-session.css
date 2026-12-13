@@ -1,0 +1,103 @@
+/* Picking where a new session starts (ui/home/ProjectPicker): project rows, the new-folder form, the wait states. */
+.np-row { grid-template-columns: 1fr auto; min-height: 52px; }
+.np-row b { font-weight: 580; }
+.np-row > span { min-width: 0; }
+.np-row small { display: block; margin-top: 1px; font-size: 0.71875rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-row:disabled:not(.is-opening) { opacity: 0.45; }
+.np-skel .np-row > span { display: grid; gap: 7px; }
+.np-skel-name { width: 34%; height: 12px; }
+.np-skel-folder { width: 56%; height: 9px; }
+
+.np-empty { display: grid; justify-items: center; gap: 8px; padding: 22px 12px 16px; text-align: center; font-size: var(--text-ui); line-height: 1.45; }
+
+.np-new { display: grid; gap: 8px; padding: 6px 2px 4px; }
+.np-input {
+  height: 44px; padding: 0 12px; border-radius: 12px; background: var(--fill); border: 0; outline: none;
+  font-size: max(16px, 1rem); color: var(--ink);
+}
+.np-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--warn); }
+.np-in { display: flex; align-items: center; gap: 8px; padding: 0 6px; font-size: var(--text-meta); color: var(--muted); }
+.np-in select {
+  flex: 1; min-width: 0; height: 36px; padding: 0 8px; border: 0; border-radius: 10px; background: var(--fill);
+  font: 0.75rem var(--mono); color: var(--ink);
+}
+/* The name and its round check, in one line. */
+.np-new-row { display: flex; gap: 8px; align-items: center; }
+.np-new-row .np-input { flex: 1; min-width: 0; }
+.np-go {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); transition: transform 0.2s var(--spring), background-color 0.2s;
+}
+.np-go:disabled { background: var(--fill-2); color: var(--muted); opacity: 1; }
+.np-go:not(:disabled):active { transform: scale(0.9); }
+.np-note { padding: 0 6px; font-size: var(--text-meta); line-height: 1.4; color: var(--muted); }
+.np-note.warn { color: var(--warn); }
+.np-new + .np-note, .sheet-body > .np-note { padding: 8px 8px 4px; }
+
+/* Each group under its label. */
+.sheet-body > .group-label { padding: 12px 8px 4px; }
+
+/* The question Claude Code would ask on the computer, asked here instead. */
+.np-trust { display: grid; gap: 8px; margin: 4px 2px 10px; padding: 14px; border-radius: 14px; background: var(--fill); }
+.np-trust b { font-size: var(--text-ui); font-weight: 600; color: var(--ink); }
+.np-trust p { margin: 0; font-size: var(--text-meta); line-height: 1.45; color: var(--ink-2); }
+.np-trust p.mono { color: var(--muted); overflow-wrap: anywhere; }
+.np-trust-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+/* Picking any folder: where it is, the way up, the folders inside, and the action kept in reach. */
+.np-path { display: flex; align-items: center; gap: 2px; margin: -6px 0 6px -8px; }
+.np-path b { min-width: 0; font-size: var(--text-ui); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.np-path b.mono { font: 500 0.78125rem var(--mono); color: var(--ink-2); }
+.np-dir { min-height: 48px; }
+.np-dir:disabled { opacity: 0.45; }
+.np-dir .set-icon { color: var(--muted); }
+.np-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-name b { font-weight: 580; }
+.np-name small { display: block; margin-top: 1px; font-size: 0.71875rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.np-skel-icon { width: 30px; height: 30px; border-radius: 9px; }
+.np-skel .np-dir .np-skel-name { height: 11px; }
+.np-foot {
+  position: sticky; bottom: 0; z-index: 1; display: grid; gap: 8px;
+  margin: 8px -12px 0; padding: 10px 14px 4px; background: var(--raise); box-shadow: 0 -0.5px 0 var(--hair);
+}
+.np-foot > .cta:disabled { opacity: 0.45; pointer-events: none; }
+.np-foot .np-trust { margin: 0; }
+.np-foot > .np-note { padding: 0 2px; }
+
+/* The new session's own message: its quiet state under the bubble, as in a thread. */
+.nt-mark { justify-self: end; }
+/* What the first message carries, above its words, as a thread shows a sent message's photos and files. */
+.nt-photos, .nt-files { list-style: none; margin: 0; padding: 0; justify-self: end; max-width: 82%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.nt-photos li { width: 96px; height: 96px; border-radius: 16px; overflow: hidden; background: var(--fill); box-shadow: inset 0 0 0 0.5px var(--hair); }
+.nt-photos img { width: 100%; height: 100%; object-fit: cover; }
+.nt-files li {
+  max-width: 240px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 14px;
+  font-size: 0.8125rem; color: var(--ink); background: var(--fill); box-shadow: inset 0 0 0 0.5px var(--hair);
+}
+.nt-files span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.nt-files .icon { flex: none; color: var(--ink-2); }
+/* Model, effort and mode, in the dock with the field (each opening its menu above it): over the field on a phone, as a
+   thread's settings pill, and under it on a computer, as Claude Desktop's footer. The thread keeps clear of the taller dock. */
+.newthread .start-dock { grid-template-columns: minmax(0, 1fr); }
+.newthread .start-dock > .status-line { order: -1; width: 100%; margin: 0; padding: 0 2px; }
+/* A phone's buttons can wrap. Keep their menus above the whole line, within the dock's edges. */
+.newthread .status-line:not(.is-desk) { position: relative; flex-wrap: wrap; }
+/* Above the message box's grip, which reaches up past the box's edge: the buttons keep their taps, the gaps let the grip have its own. */
+.newthread .status-line:not(.is-desk) { z-index: 2; pointer-events: none; }
+.newthread .status-line:not(.is-desk) > :not(.status-space) { pointer-events: auto; }
+.newthread .status-line:not(.is-desk) .status-anchor { position: static; }
+.newthread .status-line:not(.is-desk) .choice-menu { right: 4px; max-width: calc(100% - 8px); }
+.newthread .start-dock > .status-line.is-desk { order: 0; margin-top: -2px; padding: 0 6px; }
+.newthread .nt-body { padding-bottom: calc(var(--safe-bottom) + 146px); }
+.newthread .choice-menu { max-width: calc(100vw - 32px); }
+/* The header names where it starts, and changes it until the first message goes. */
+.nt-where {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 24px; margin-top: 1px; padding: 0 8px; border-radius: 8px;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+.nt-where > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.nt-where-name { color: var(--ink-2); font-weight: 560; }
+.nt-where .icon { flex: none; opacity: 0.7; }
+.nt-where:active { background: var(--fill); }
+@media (hover: hover) { .nt-where:hover { background: var(--fill); color: var(--ink-2); } }
+.nt-where:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }

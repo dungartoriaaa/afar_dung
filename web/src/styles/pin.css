@@ -1,0 +1,41 @@
+/* The PIN: six round cells; the real field lies over them, invisible, for the number pad. */
+.pin { position: relative; display: inline-grid; justify-self: center; cursor: text; }
+.pin-input {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
+  font-size: max(16px, 1rem); /* iOS zooms into smaller fields */
+  caret-color: transparent; color: transparent; background: transparent; border: 0;
+}
+.pin-cells { display: flex; gap: 10px; pointer-events: none; }
+.pin-cells i {
+  width: 42px; height: 50px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-2);
+  transition: box-shadow 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+.pin-cells i::after {
+  content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink);
+  transform: scale(0); transition: transform 0.22s var(--spring);
+}
+.pin-cells i.filled::after { transform: scale(1); }
+.pin-input:focus-visible + .pin-cells i.next,
+.pin:focus-within .pin-cells i.next { box-shadow: inset 0 0 0 2px var(--accent); }
+.pin.has-error .pin-cells i { box-shadow: inset 0 0 0 1.5px var(--warn); animation: pin-shake 0.36s var(--ease); }
+.pin.is-disabled { opacity: 0.5; }
+@keyframes pin-shake {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin.has-error .pin-cells i { animation: none; }
+  .pin-cells i::after { transition: none; }
+}
+
+/* Setting a PIN in a sheet: a title, the field, one line under it, the actions. */
+.pin-sheet { display: grid; gap: 16px; padding: 4px 6px 8px; text-align: center; }
+.pin-sheet h2 { font-size: 1.0625rem; font-weight: 640; letter-spacing: -0.01em; }
+.pin-sheet p { font-size: var(--text-meta); color: var(--muted); line-height: 1.45; max-width: 34ch; justify-self: center; }
+.pin-sheet .pin-error { color: var(--warn); min-height: 1.45em; }
+.pin-sheet-actions { display: flex; justify-content: center; gap: 8px; }
+
+/* On the lock screen: a wrong PIN or a wait reads in the warning colour. */
+.pair-hint.is-missed { color: var(--warn); }
+.pair-stage .pin { margin-top: 8px; }

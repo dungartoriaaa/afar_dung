@@ -1,0 +1,20 @@
+name: Idea
+description: Suggest a change or something new.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Afar keeps a narrow scope on purpose. Describe the problem first; the answer may be a smaller change than the one you have in mind.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you were trying to do from the phone or the computer, and what got in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+    validations:
+      required: true

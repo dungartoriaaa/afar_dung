@@ -1,0 +1,14 @@
+# The phone app as static files on Cloudflare (Workers static assets, which
+# replaced Pages for new projects). Its own *.workers.dev address keeps its
+# origin apart from the relay's; each phone's keys live under that origin, so
+# the name stays fixed once phones pair (docs/deploy.md).
+name = "afar-app"
+compatibility_date = "2026-11-17"
+
+[assets]
+directory = "./dist"
+# The app routes in the browser (/settings, /s/<id>); every path serves index.html.
+not_found_handling = "single-page-application"
+
+[observability]
+enabled = false

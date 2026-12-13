@@ -1,0 +1,44 @@
+/* An app's built-in browser: a calm card at the top, with the way out. */
+.inapp {
+  display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; align-items: start;
+  margin: 0 0 14px; padding: 14px; border-radius: var(--radius-row);
+  background: var(--warn-soft); box-shadow: 0 0 0 0.5px var(--hair-2);
+  text-align: left;
+}
+.inapp-icon {
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--surface); color: var(--warn);
+}
+/* Plain http on a private network: worth knowing, nothing to fix right now. */
+.inapp.calm { background: var(--fill); }
+.inapp.calm .inapp-icon { color: var(--ink-2); }
+.home-notice { padding: 8px 12px 0; }
+.home-notice .inapp { margin: 0; }
+.home-notice:empty { display: none; }
+.inapp-text { display: grid; gap: 4px; min-width: 0; }
+.inapp-text b { font-weight: 600; font-size: var(--text-ui); color: var(--ink); }
+.inapp-text p { font-size: var(--text-meta); color: var(--ink-2); line-height: 1.45; }
+.inapp-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.inapp-open, .inapp-copy {
+  height: 36px; padding: 0 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.8125rem; font-weight: 560; text-decoration: none;
+  transition: transform 0.12s var(--ease);
+}
+.inapp-open { background: var(--accent); color: var(--accent-ink); }
+.inapp-copy { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 0.5px var(--hair-2); }
+.inapp-open:active, .inapp-copy:active { transform: scale(0.97); }
+
+/* Adding to the Home Screen: numbered taps, each with the icon it names. */
+.install-sheet { display: grid; gap: 16px; padding: 4px 6px 8px; }
+.install-sheet h2 { font-size: 1.0625rem; font-weight: 640; letter-spacing: -0.01em; text-align: center; }
+.install-steps { list-style: none; display: grid; gap: 10px; }
+.install-steps li {
+  display: grid; grid-template-columns: 22px 30px 1fr; align-items: center; gap: 10px;
+  font-size: var(--text-ui); color: var(--ink); line-height: 1.4;
+}
+.install-n { font-size: 0.8125rem; font-weight: 600; color: var(--muted); text-align: center; }
+.install-icon {
+  width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+  background: var(--fill); color: var(--ink-2);
+}
+.install-sheet .cta { justify-self: stretch; }

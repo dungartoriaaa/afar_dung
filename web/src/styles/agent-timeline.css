@@ -1,0 +1,22 @@
+/* An opened agent as a short conversation: its words, thinking and messages between its steps. */
+.agent-timeline { display: flex; flex-direction: column; gap: 2px; }
+/* Its words read as Claude's do in the thread, a little smaller in a sheet. */
+.agent-prose { margin: 6px 0; font-size: 0.90625rem; }
+.agent-prose .agent-more { margin: 4px 0 0; }
+
+/* A fold of steps sits tight, as the steps around it do. */
+.agent-fold { margin: 2px 0; }
+.agent-fold .fold-body { gap: 0; padding: 2px 0 4px; }
+
+/* A message the main session sent while it worked: a bubble on the right, with who and when above it. */
+.agent-msg { align-self: flex-end; max-width: 86%; display: grid; justify-items: end; gap: 3px; margin: 8px 0 6px; }
+.agent-msg-from { display: inline-flex; align-items: center; gap: 4px; font-size: 0.71875rem; font-weight: 560; color: var(--accent-text); padding-right: 6px; }
+.agent-msg-from .tabular { font-weight: 450; color: var(--muted); }
+.agent-msg-body { font-size: 0.875rem; }
+.agent-msg-more { margin: 2px 0 0; }
+
+/* A command read by its description shows its own line when the step opens. */
+.step-body pre.step-command {
+  margin: 2px 0 4px; padding: 6px 8px; border-radius: 8px; background: var(--fill);
+  font: 0.75rem/1.45 var(--mono); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere;
+}

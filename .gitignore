@@ -1,0 +1,18 @@
+node_modules/
+dist/
+# store zips from extension/scripts/pack.mjs
+extension/release/
+.wrangler/
+.dev.vars
+*.log
+.DS_Store
+plugin/.claude-plugin/types/
+coverage/
+target/
+*.tsbuildinfo
+# raw worker transcripts may hold local paths; the reports are the record
+# go build output in net/ (the release names its files itself)
+net/net
+net/net.exe
+net/afar-net
+net/afar-net.exe

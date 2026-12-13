@@ -1,0 +1,19 @@
+# The repository root is the build context.
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!relay/
+!relay/package.json
+!relay/wrangler.toml
+!relay/src/
+!relay/src/**
+!relay/deploy/
+!relay/deploy/**
+!packages/
+!packages/protocol/
+!packages/protocol/**
+!web/
+!web/**
+**/node_modules
+**/dist

@@ -1,0 +1,447 @@
+/* The desktop layout (screens/Desktop.tsx), 1024 px and up: a sidebar of sessions,
+   the open one in a centred reading column, and a side panel beside it. Tokens
+   only; light and dark follow them. Motion is transform and opacity only. */
+
+.desk {
+  --column: 760px;
+  --side-w: clamp(248px, 20vw, 288px);
+  /* The sidebar's paper: the page's, a shade toward the ink. */
+  --side-bg: color-mix(in oklab, var(--bg), var(--ink) 3.5%);
+  flex: 1; min-height: 0; display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr);
+  background: var(--bg);
+}
+.desk.side-hidden { grid-template-columns: minmax(0, 1fr); }
+
+/* The main column is a size container: every screen in it centres its column in the
+   space left beside the sidebar, not across the window (tokens.css --side). */
+.desk-main {
+  position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column;
+  container-type: inline-size;
+  --side: max(0px, calc((100cqw - var(--column)) / 2));
+}
+.desk-main > .screen, .desk-main > .thread-split { flex: 1; min-height: 0; }
+.desk .thread-split.has-panel .thread { --side: max(0px, calc((100cqw - var(--panel-w) - var(--column)) / 2)); }
+
+/* Tooltips on the desktop's icon buttons open below, toward the window's middle. */
+.desk-reveal { position: absolute; top: 9px; left: 10px; z-index: 6; }
+.desk-reveal[data-tip]::after { left: 0; transform: translate(0, -4px); }
+@media (hover: hover) { .desk-reveal[data-tip]:hover::after { transform: translate(0, 0); } }
+.icon.flip { transform: scaleX(-1); }
+
+/* Sidebar: a quiet list, as desktop chat apps draw theirs. A toolbar, New session and search, then the
+   sessions under their project folders, plain rows; the computer and Settings at the foot. One radius (8px). */
+.desk-side {
+  min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 4px;
+  padding: calc(var(--safe-top) + 8px) 8px 8px;
+  background: var(--side-bg); box-shadow: inset -0.5px 0 0 var(--hair-2);
+  animation: side-in 0.22s var(--ease) both;
+}
+@keyframes side-in { from { opacity: 0; transform: translateX(-10px); } }
+.desk-side .ib { width: 30px; height: 30px; border-radius: 8px; color: var(--muted); }
+@media (hover: hover) { .desk-side .ib:hover { color: var(--ink); } }
+
+.side-toolbar { display: flex; align-items: center; gap: 2px; height: 36px; margin-bottom: 4px; }
+.side-toolbar-space { flex: 1; }
+/* Afar's own mark and name, quiet beside the toolbar's arrows, as the phone's icon draws it. */
+.side-brand {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding-right: 4px; user-select: none;
+  font-size: 0.8125rem; letter-spacing: -0.01em; color: var(--ink-2);
+}
+.side-brand b { font-weight: 620; }
+.side-toolbar .ib[data-tip]::after { left: 0; transform: translate(0, -4px); }
+.side-toolbar .ib:last-child[data-tip]::after { left: auto; right: 0; }
+@media (hover: hover) { .side-toolbar .ib[data-tip]:hover::after { transform: translate(0, 0); } }
+
+/* ink-2, not muted: on the filled keycap muted falls under 4.5:1 in the light theme. */
+.desk kbd {
+  font: 500 0.65625rem/1 var(--ui); color: var(--ink-2); padding: 3px 5px; border-radius: 5px;
+  background: var(--fill); letter-spacing: 0.02em; white-space: nowrap;
+}
+
+.side-new, .side-search { display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 8px; border-radius: 8px; }
+.side-new { color: var(--ink); font-weight: 500; transition: background-color 0.14s var(--ease); }
+.side-new > .icon { color: var(--ink-2); }
+.side-new-label { flex: 1; text-align: left; }
+.side-new kbd { opacity: 0; transition: opacity 0.14s; }
+@media (hover: hover) { .side-new:hover { background: var(--fill); } .side-new:hover kbd { opacity: 1; } }
+.side-new:focus-visible kbd { opacity: 1; }
+.side-new:active { background: var(--fill-2); }
+
+.side-search { color: var(--muted); transition: box-shadow 0.16s var(--ease), background-color 0.16s; }
+@media (hover: hover) { .side-search:hover { background: var(--fill); } }
+.side-search:focus-within { background: var(--surface); box-shadow: 0 0 0 1px var(--accent); }
+.side-search input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font-size: 0.8125rem; color: var(--ink); }
+.side-search input::placeholder { color: var(--muted); }
+.side-search input::-webkit-search-cancel-button { display: none; }
+
+.side-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 6px -8px 0; padding: 0 8px 8px; scrollbar-width: thin; }
+/* A project folder: its icon and name, a caret to fold it, and its sessions indented under the name. */
+.side-project + .side-project { margin-top: 12px; }
+.side-project-head {
+  width: 100%; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 8px; border-radius: 8px;
+  font-size: 0.78125rem; font-weight: 600; color: var(--ink-2); text-align: left; transition: background-color 0.12s var(--ease);
+}
+.side-project-head span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-folder { flex: none; color: var(--muted); }
+.side-caret { flex: none; color: var(--muted); transition: transform 0.18s var(--ease); }
+.side-project-head[aria-expanded="false"] .side-caret { transform: rotate(-90deg); }
+@media (hover: hover) { .side-project-head:hover { background: var(--fill); color: var(--ink); } }
+.side-project-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.side-row {
+  display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 4px 0 30px; border-radius: 8px;
+  color: var(--ink-2); text-decoration: none; font-size: 0.84375rem;
+  transition: background-color 0.12s var(--ease), color 0.12s var(--ease);
+}
+@media (hover: hover) { .side-row:hover { background: var(--fill); color: var(--ink); } }
+.side-row:active { background: var(--fill-2); }
+.side-row[aria-current="page"] { position: relative; background: var(--fill-2); color: var(--ink); font-weight: 500; }
+.side-row[aria-current="page"]::before {
+  content: ""; position: absolute; left: 14px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--accent);
+}
+.side-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.side-row.closed { color: var(--muted); }
+.side-row.unread { color: var(--ink); font-weight: 600; }
+/* The title takes the row and is cut once, at its end. */
+.side-row-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The row's one mark, in a column as wide as the "..." that takes its place on hover, so every row lines up. */
+.side-trail { flex: none; min-width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+/* Where a live session runs, as on the phone's rows: a quiet small word at the end, cut before the title is. */
+.side-env {
+  max-width: 96px; padding: 0 4px; font-size: 0.6875rem; font-weight: 400; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* Three marks that never look alike: needs you (amber, ringed), working (a teal dot in a breathing halo), changed unseen (a small accent dot). */
+.side-unread { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.side-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.side-dot.waiting { background: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+.side-spin { margin: 0; }
+
+.side-more {
+  width: 100%; display: flex; align-items: center; gap: 8px; height: 30px; margin-top: 6px; padding: 0 8px; border-radius: 8px;
+  font-size: 0.78125rem; color: var(--muted);
+}
+@media (hover: hover) { .side-more:hover { background: var(--fill); color: var(--ink); } }
+.side-note { display: flex; align-items: center; gap: 8px; padding: 8px; font-size: 0.75rem; color: var(--muted); }
+.side-empty { display: grid; justify-items: start; gap: 6px; padding: 18px 8px; animation: h-in 0.25s var(--ease) both; }
+/* The phone's empty state, smaller: a soft tile, the title, then what to do. */
+.side-empty-icon {
+  width: 36px; height: 36px; margin-bottom: 4px; display: grid; place-items: center; border-radius: 11px;
+  background: var(--fill); color: var(--ink-2);
+}
+.side-empty b { font-size: 0.8125rem; font-weight: 600; }
+.side-empty p { font-size: 0.78125rem; line-height: 1.45; color: var(--muted); }
+.side-skel { display: grid; gap: 2px; padding-top: 10px; }
+.side-skel-row { display: grid; padding: 11px 8px; }
+
+/* The account row: the computer shown and its link, opening the computers; Settings beside it. */
+.side-foot { display: flex; align-items: center; gap: 4px; padding-top: 8px; box-shadow: inset 0 0.5px 0 var(--hair); }
+.side-account {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 5px 8px 5px 4px; border-radius: 8px; text-align: left;
+  transition: background-color 0.14s var(--ease);
+}
+@media (hover: hover) { .side-account:hover { background: var(--fill); } }
+.side-computer-icon {
+  width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px;
+  background: var(--fill-2); color: var(--ink-2);
+}
+.side-computer-text { min-width: 0; display: grid; gap: 1px; line-height: 1.2; }
+.side-computer-text b { font-size: 0.8125rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-computer-text .conn { font-size: 0.6875rem; }
+.side-foot .ib[data-tip]::after { top: auto; bottom: calc(100% + 4px); left: auto; right: 0; transform: translate(0, 4px); }
+@media (hover: hover) { .side-foot .ib[data-tip]:hover::after { transform: translate(0, 0); } }
+.side-foot .ib[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); }
+.side-foot { position: relative; }
+.side-account[aria-expanded="true"] { background: var(--fill-2); }
+
+/* The account menu, over the sidebar's foot as Claude Desktop opens its own: computers, usage, Add a device, Settings. */
+.account-menu {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 20; display: grid; gap: 1px;
+  padding: 6px; border-radius: 12px; background: var(--raise);
+  box-shadow: 0 0 0 0.5px var(--hair-2), 0 12px 32px -12px light-dark(rgb(40 36 30 / 0.28), rgb(0 0 0 / 0.75));
+  animation: menu-in 0.14s var(--ease) both;
+}
+.account-menu-title { padding: 6px 8px 4px; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.account-menu-item {
+  width: 100%; display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 5px 8px; border-radius: 8px;
+  text-align: left; color: var(--ink-2);
+}
+.account-menu-item > .icon { color: var(--muted); }
+.account-menu-item:hover, .account-menu-item:focus-visible { background: var(--fill); color: var(--ink); outline: none; }
+.account-menu-text { flex: 1; min-width: 0; display: grid; gap: 1px; line-height: 1.25; }
+.account-menu-text b { font-size: 0.8125rem; font-weight: 500; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-text .conn { font-size: 0.6875rem; }
+.account-check { color: var(--accent-text); }
+.account-usage .meters { padding: 4px 8px 6px; }
+.account-usage:empty { display: none; }
+.account-menu-rule { border: 0; height: 0.5px; background: var(--hair-2); margin: 4px 2px; }
+
+/* How to add a device: three ways, each with its icon. */
+.add-device { list-style: none; display: grid; gap: 14px; padding: 4px 6px 12px; }
+.add-device li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
+.add-device p { font-size: var(--text-ui); line-height: 1.5; color: var(--ink-2); padding-top: 4px; }
+.add-device-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: var(--fill); color: var(--ink-2); }
+
+/* With the sidebar hidden, headers leave room for the button that brings it back. */
+.desk.side-hidden .thread-bar, .desk.side-hidden .bar { padding-left: 54px; }
+
+/* The thread's header: one slim line, the title at the left, model and mode, then the actions. */
+.desk .thread-bar, .desk .thread-bar.has-files {
+  display: flex; align-items: center; gap: 8px; min-height: 52px;
+  margin-inline: calc(-1 * var(--side)); padding: 8px 12px 8px 18px;
+  box-shadow: inset 0 -0.5px 0 var(--hair);
+}
+.desk .bar-back { display: none; }
+.desk .thread-title {
+  flex: 0 1 auto; min-width: 0; justify-items: start; text-align: left; padding: 4px 8px; margin-left: -8px; border-radius: 9px;
+}
+@media (hover: hover) { .desk .thread-title:hover { background: var(--fill); } }
+.desk .thread-title b { font-size: 0.90625rem; }
+.desk .bar-end { margin-left: auto; gap: 4px; }
+.desk .bar-circle { position: relative; width: 34px; height: 34px; border-radius: 9px; background: none; color: var(--ink-2); }
+@media (hover: hover) { .desk .bar-circle:hover { background: var(--fill); color: var(--ink); } }
+.desk .bar-circle.is-on { background: var(--accent-soft); color: var(--accent-text); }
+.desk .bar-circle[data-tip]::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 8;
+  opacity: 0; transform: translateY(-4px); pointer-events: none; white-space: nowrap;
+  font-size: 0.6875rem; font-weight: 500; padding: 4px 7px; border-radius: 7px; background: var(--ink); color: var(--bg);
+  transition: opacity 0.15s, transform 0.15s var(--ease);
+}
+@media (hover: hover) { .desk .bar-circle[data-tip]:hover::after { opacity: 1; transform: translateY(0); transition-delay: 0.35s; } }
+.desk .bar-circle:focus-visible[data-tip]::after { opacity: 1; transform: translateY(0); }
+
+/* The transcript: a calm reading column with room around it, starting at the top as desktop chats do
+   (the phone's starts at the bottom, by the thumb); a long one still follows its end (Thread.tsx). */
+/* The foot keeps room for the work pill floating over it (below), shown or not, so it never covers the last row. */
+.desk .thread-inner { justify-content: flex-start; gap: 12px; padding: 20px 24px calc(16px + var(--work-pill-room)); }
+.desk .thread-page { gap: 12px; }
+.desk .thread-row:empty { margin-top: -12px; }
+.desk .prose { font-size: 0.96875rem; }
+.desk .composer { margin-inline: 16px; margin-bottom: 6px; border-radius: 16px; box-shadow: 0 0 0 1px var(--hair-2), 0 2px 8px -4px light-dark(rgb(40 36 30 / 0.12), rgb(0 0 0 / 0.5)); }
+.desk .composer textarea { font-size: 0.9375rem; }
+
+/* A waiting decision at the end of the transcript: the one card that asks for the person. */
+.desk-decision { position: relative; display: grid; scroll-margin-bottom: 16px; }
+.desk-decision .dock {
+  margin: 4px 0 0; padding: 12px 12px 10px; border-radius: 16px; max-height: none; overflow: visible;
+  box-shadow: 0 0 0 1px var(--hair-2);
+}
+.desk-decision-keys { justify-self: end; padding: 4px 12px 0; font-size: 0.71875rem; color: var(--muted); }
+.desk .choice:focus-visible, .desk .q-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 12px; }
+
+/* Settings and a new session's empty thread keep their header at the column's edge. */
+.desk .bar { min-height: 52px; }
+
+/* Side panel. */
+.desk .thread-split { position: relative; }
+.desk-panel {
+  position: relative; flex: none; width: var(--panel-w); min-width: 0; min-height: 0; display: flex; flex-direction: column;
+  background: var(--surface); box-shadow: inset 0.5px 0 0 var(--hair-2);
+  animation: pane-in 0.24s var(--ease) both;
+}
+.desk-edge {
+  position: absolute; top: 0; bottom: 0; left: -4px; width: 8px; z-index: 4; cursor: col-resize; touch-action: none;
+}
+.desk-edge::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; border-radius: 2px;
+  background: var(--accent); opacity: 0; transition: opacity 0.15s var(--ease);
+}
+@media (hover: hover) { .desk-edge:hover::after { opacity: 0.7; transition-delay: 0.15s; } }
+.desk-edge:focus-visible { outline: none; }
+.desk-edge:focus-visible::after, .is-resizing .desk-edge::after { opacity: 1; }
+.is-resizing, .is-resizing * { cursor: col-resize !important; user-select: none !important; }
+
+.desk-panel-head {
+  flex: none; display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 8px 10px 8px 12px;
+  box-shadow: inset 0 -0.5px 0 var(--hair);
+}
+.desk-tabs { flex: 1; min-width: 0; display: flex; gap: 2px; }
+.desk-tab {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px;
+  font-size: 0.8125rem; font-weight: 540; color: var(--muted); transition: background-color 0.14s var(--ease), color 0.14s;
+}
+@media (hover: hover) { .desk-tab:hover { background: var(--fill); color: var(--ink); } }
+.desk-tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-text); }
+.desk-panel-head .ib { width: 32px; height: 32px; border-radius: 8px; }
+.desk-panel-head .ib[data-tip]::after { left: auto; right: 0; transform: translate(0, -4px); }
+@media (hover: hover) { .desk-panel-head .ib[data-tip]:hover::after { transform: translate(0, 0); } }
+.desk-panel-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.desk-panel .files-panel, .desk-panel .file-preview { height: auto; flex: 1; }
+/* The panel's tab names the files: the search and the hidden-files switch share one row. */
+.desk-panel .files-title, .desk-panel .files-close { display: none; }
+.desk-panel .files-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); }
+.desk-panel .files-panel > .files-head { grid-area: 1 / 2; padding: 0 8px 0 0; align-self: center; }
+.desk-panel .files-panel > .files-search { grid-area: 1 / 1; }
+.desk-panel .files-panel > .files-scroll { grid-column: 1 / -1; }
+.desk-info { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 10px 18px; }
+.desk-info .sheet-title { padding: 0 8px 12px; }
+
+/* A new session, the desktop's home: the composer in the middle of the window. */
+.desk-start { overflow-y: auto; }
+.desk-start-inner {
+  width: min(100% - 48px, 680px); margin: auto; display: grid; justify-items: center; gap: 20px; padding: 40px 0 10vh;
+  animation: h-in 0.3s var(--ease) both;
+}
+.desk-start h1 {
+  font: 450 1.6875rem/1.2 var(--read); letter-spacing: -0.015em; text-align: center; color: var(--ink);
+}
+.desk-start .start-dock { position: static; width: 100%; padding: 0; background: none; }
+/* A two-row card: the words above, the folder and send below. */
+.desk-start .start-pill { flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px; border-radius: 20px; }
+.desk-start .start-field { order: -1; flex: 1 0 100%; }
+.desk-start .start-field textarea { min-height: 60px; padding: 7px 8px; font-size: 0.96875rem; }
+.desk-start .start-placeholder { inset: 0 0 auto; height: 35px; padding: 0 8px; font-size: 0.96875rem; }
+.desk-start .start-plus { width: 36px; height: 36px; }
+.desk-start .start-send { width: 36px; height: 36px; margin-left: auto; }
+.desk-start-needs { width: 100%; display: grid; gap: 6px; margin-top: 8px; }
+.desk-start-needs h2 { padding: 0 6px; font-size: 0.75rem; font-weight: 600; color: var(--warn); }
+.desk-need {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 10px 14px 10px 10px; border-radius: 14px; text-align: left;
+  background: var(--surface); box-shadow: 0 0 0 0.5px var(--hair-2);
+  transition: transform 0.14s var(--ease), box-shadow 0.16s var(--ease);
+}
+@media (hover: hover) { .desk-need:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent); } }
+.desk-need:active { transform: scale(0.99); }
+.desk-need-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: var(--warn-soft); color: var(--warn); }
+.desk-need-text { min-width: 0; display: grid; gap: 2px; }
+.desk-need-text b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk-need-text span { font-size: 0.78125rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk-need-time { font-size: 0.71875rem; color: var(--muted); }
+
+/* The first load of a screen: the transcript's shape. */
+.desk-skel-bar { height: 52px; display: flex; align-items: center; padding: 0 20px; box-shadow: inset 0 -0.5px 0 var(--hair); }
+.desk-skel-bar .skel { width: 180px; }
+.desk-skel .thread-skel { width: min(100% - 48px, var(--column)); margin: auto auto 120px; }
+
+/* The composer's field grows with its text by itself (Composer.tsx skips measuring it here). */
+@supports (field-sizing: content) {
+  .desk .composer textarea { field-sizing: content; max-height: 40dvh; }
+}
+
+/* The header's "..." beside the title opens the Environment panel. */
+.desk .bar-more { margin-left: -4px; }
+.desk .bar-more[data-tip]::after { right: auto; left: 0; }
+
+/* The person's messages in a light grey bubble; Claude's replies stay plain text. */
+.desk .bubble { background: var(--bubble); }
+
+/* The compact line under the composer, as Claude Desktop's: the link as a dot (its words on hover; in full on a phone) at the left,
+   the model with its effort and the permission mode at the right, each a menu. */
+.status-line {
+  display: flex; align-items: center; gap: 2px; min-height: 28px; margin: -2px 16px 8px; padding: 0 2px;
+  font-size: 0.78125rem; color: var(--muted);
+}
+.status-space { flex: 1; }
+.status-hint { min-width: 0; margin-right: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; }
+.status-conn { position: relative; flex: none; display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 7px; cursor: default; }
+.status-conn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.status-conn .conn i { width: 7px; height: 7px; }
+.status-line.is-desk .status-conn .conn-text {
+  position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 8; max-width: none; overflow: visible;
+  padding: 5px 8px; border-radius: 7px; background: var(--ink); color: var(--bg); font-size: 0.71875rem; font-weight: 500;
+  opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity 0.15s, transform 0.15s var(--ease);
+}
+/* Not behind (hover: hover): a touch laptop reports none, and its mouse still hovers. */
+.is-desk .status-conn:hover .conn-text { opacity: 1; transform: none; transition-delay: 0.2s; }
+.is-desk .status-conn:focus-visible .conn-text { opacity: 1; transform: none; }
+/* Another tab holds the link: its words and Use here stay in the line, to be clicked. */
+.is-desk .status-conn .conn.elsewhere .conn-text { position: static; margin-left: 6px; padding: 0; background: none; color: inherit; opacity: 1; transform: none; pointer-events: auto; }
+.status-item {
+  display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; border-radius: 7px;
+  color: var(--ink-2); font-size: 0.8125rem; white-space: nowrap; transition: background-color 0.12s var(--ease);
+}
+.status-sub { color: var(--muted); }
+@media (hover: hover) { button.status-item:not(:disabled):hover { background: var(--fill); color: var(--ink); } }
+button.status-item[aria-expanded="true"] { background: var(--fill-2); color: var(--ink); }
+button.status-item:disabled { opacity: 0.5; cursor: default; }
+.status-caret { opacity: 0.6; margin-left: -1px; }
+/* Under the new session's composer, along its width. */
+.desk-start .status-line { width: 100%; margin: -12px 0 0; padding: 0 4px; }
+.status-anchor { position: relative; }
+
+/* A setting's menu, over the line and right-aligned with its button: choices with a note and a number, a check on the current one. */
+.choice-menu {
+  position: absolute; bottom: calc(100% + 6px); right: 0; z-index: 20; width: 340px; max-height: 70dvh; overflow-y: auto;
+  padding: 5px; border-radius: 12px; background: var(--raise); text-align: left;
+  box-shadow: 0 0 0 0.5px var(--hair-2), 0 12px 32px -12px light-dark(rgb(40 36 30 / 0.28), rgb(0 0 0 / 0.75));
+  animation: menu-in 0.14s var(--ease) both;
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(4px); } }
+.choice-menu-title { padding: 6px 10px 4px; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.choice-menu-item {
+  width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 7px 10px; border-radius: 8px; text-align: left; color: var(--ink);
+}
+.choice-menu-item:hover, .choice-menu-item:focus-visible { background: var(--fill); outline: none; }
+.choice-menu-item[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.choice-menu-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.choice-menu-text b { font-size: 0.84375rem; font-weight: 450; }
+.choice-menu-text small { font-size: 0.75rem; line-height: 1.35; color: var(--muted); }
+.choice-menu-end { flex: none; min-width: 16px; padding-top: 1px; text-align: right; font-size: 0.75rem; color: var(--muted); }
+.choice-menu-item[aria-checked="true"] .choice-menu-end { color: var(--accent-text); }
+.choice-menu-rule { border: 0; height: 0.5px; margin: 5px 6px; background: var(--hair-2); }
+/* The model menu: Claude Desktop's slim list, then Effort (its levels open below it) and Fast mode. */
+.model-menu { width: 248px; }
+.model-menu .choice-menu-item { align-items: center; min-height: 30px; padding: 5px 10px; }
+.choice-menu-value { font-size: 0.78125rem; color: var(--muted); }
+.choice-menu-caret { color: var(--muted); transition: transform 0.16s var(--ease); }
+.choice-menu-sub[aria-expanded="true"] .choice-menu-caret { transform: rotate(90deg); }
+.choice-menu-nest { display: grid; padding-left: 10px; animation: menu-in 0.12s var(--ease) both; }
+.choice-menu-switch { cursor: pointer; }
+.choice-menu-toggle {
+  position: relative; flex: none; width: 30px; height: 18px; border-radius: 999px; background: var(--fill-2);
+  transition: background-color 0.16s var(--ease);
+}
+.choice-menu-toggle i {
+  position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--raise);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); transition: transform 0.18s var(--spring);
+}
+.choice-menu-toggle.is-on { background: var(--accent); }
+.choice-menu-toggle.is-on i { transform: translateX(12px); }
+
+/* Background work: one centred pill over the composer, floating over the thread's foot (no room of its own in the
+   layout); the jump button stands above it while both show. */
+.desk { --work-pill-room: 34px; }
+.work-pill-wrap { position: relative; height: 0; z-index: 3; }
+.work-pill {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  height: 26px; padding: 0 12px; border-radius: 8px; font-size: 0.78125rem; font-weight: 500;
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--bg); color: var(--accent-text); transition: filter 0.14s;
+}
+@media (hover: hover) { .work-pill:hover { filter: brightness(0.97); } }
+.thread:has(.work-pill) .new-pill { bottom: calc(10px + var(--work-pill-room)); }
+
+/* The Environment panel: stacked sections under small grey headers. */
+.env { display: grid; gap: 18px; padding: 4px 2px; }
+.env-section { display: grid; gap: 2px; }
+.env-section h3 { display: flex; align-items: center; gap: 6px; padding: 0 8px 4px; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.env-count { font-size: 0.6875rem; padding: 0 5px; border-radius: 5px; background: var(--fill); }
+.env-row { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 4px 8px; border-radius: 8px; color: var(--ink-2); text-align: left; width: 100%; }
+.env-row > .icon { color: var(--muted); }
+.env-button:hover { background: var(--fill); color: var(--ink); }
+.env-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.env-text b { font-size: 0.8125rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.env-text small { font-size: 0.71875rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.env-time { font-size: 0.71875rem; color: var(--muted); }
+.env-more { justify-self: start; height: 28px; padding: 0 8px; border-radius: 8px; font-size: 0.78125rem; color: var(--muted); }
+.env-more:hover { background: var(--fill); color: var(--ink); }
+.env .meters { padding: 0 8px; }
+
+/* The Environment tab's checklist and the files the session changed, each opening its diff in the Changes tab. */
+.env-tasks { list-style: none; display: grid; gap: 2px; padding: 0 8px; }
+.env-task { display: flex; align-items: flex-start; gap: 10px; padding: 4px 0; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-2); }
+.env-task > .icon, .env-task > .hspin, .env-task-open { flex: none; margin-top: 2px; }
+.env-task > .icon { color: var(--accent-text); }
+.env-task > .hspin { width: 14px; height: 14px; }
+.env-task-open { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--hair-2); }
+.env-task.completed span { color: var(--muted); }
+.env-task.in_progress span { color: var(--ink); font-weight: 540; }
+.env-diff { flex: none; font: 0.71875rem var(--mono); }
+.env-diff .plus { color: var(--accent-text); }
+.env-diff .minus { color: var(--danger); }
+.desk-changes { padding: 10px 12px 18px; }
+.desk-changes .viewer-head { padding-right: 0; }
+.desk-changes .step-note { display: flex; align-items: center; gap: 8px; }
+.desk-changes .step-note .hspin { width: 12px; height: 12px; }
+.side-search-row { display: flex; align-items: center; gap: 4px; }
+.side-search-row > .side-search { flex: 1; min-width: 0; }

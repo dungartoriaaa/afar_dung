@@ -1,0 +1,21 @@
+{
+  "name": "afar",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.8",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev:web": "pnpm --filter @afar/web dev",
+    "dev:relay": "pnpm --filter @afar/relay dev",
+    "build:plugin": "pnpm --filter @afar/plugin build",
+    "deploy:relay": "pnpm --filter @afar/relay exec wrangler deploy",
+    "deploy:shared-relay": "pnpm --filter @afar/relay exec wrangler deploy --var ROOM_DAILY_BUDGET:30000",
+    "deploy:own-relay": "node relay/scripts/deploy-own.mjs",
+    "deploy:web": "pnpm --filter @afar/web build && pnpm --filter @afar/relay exec wrangler deploy --config ../web/wrangler.toml"
+  }
+}

@@ -1,0 +1,124 @@
+/* The pairing scanner: the camera full screen, one framed square to aim at.
+   Nothing that holds the video fades, moves or masks, and nothing over it
+   blurs it or spreads a page-sized shadow: iOS has left a camera black under
+   such layers. Its siblings fade in instead, the black backdrop first. */
+.scan {
+  --size: min(68vw, 280px);
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center;
+  color: #fff; overflow: hidden;
+}
+.scan-backdrop { position: absolute; inset: 0; background: #000; }
+.scan-backdrop, .scan-shade, .scan-frame, .scan-hint, .scan-bar { animation: scan-in 0.22s var(--ease) both; }
+@keyframes scan-in { from { opacity: 0; } }
+.scan-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* The dimmed camera around the frame: a veil with the frame's rounded square
+   cut out (radius 28 at the full 280), growing with the frame as it comes on. */
+.scan-shade {
+  --cut: calc(var(--size) * 0.94);
+  --hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect width='100' height='100' rx='10'/%3E%3C/svg%3E");
+  position: absolute; inset: 0; pointer-events: none; background: rgb(0 0 0 / 0.52);
+  -webkit-mask: var(--hole) center / var(--cut) var(--cut) no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: var(--hole) center / var(--cut) var(--cut) no-repeat, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: -webkit-mask-size 0.45s var(--spring), mask-size 0.45s var(--spring);
+}
+.scan-shade.is-on { --cut: var(--size); }
+
+.scan-frame {
+  --corner: 46px;
+  position: relative; width: var(--size); height: var(--size); border-radius: 28px;
+  outline: 1px solid rgb(255 255 255 / 0.16); outline-offset: -1px;
+  transform: scale(0.94);
+  transition: transform 0.45s var(--spring);
+}
+/* Four corner guides, as a camera's code scanner draws them: the frame's own
+   rounded border, masked to where both a side's ends meet. */
+.scan-frame::before {
+  content: ""; position: absolute; inset: -1px; border-radius: 29px;
+  border: 3.5px solid rgb(255 255 255 / 0.5);
+  --ends-x: linear-gradient(to right, #000 var(--corner), transparent 0 calc(100% - var(--corner)), #000 0);
+  --ends-y: linear-gradient(to bottom, #000 var(--corner), transparent 0 calc(100% - var(--corner)), #000 0);
+  -webkit-mask: var(--ends-x), var(--ends-y);
+  -webkit-mask-composite: source-in;
+  mask: var(--ends-x), var(--ends-y);
+  mask-composite: intersect;
+  transition: border-color 0.25s var(--ease);
+}
+.scan-frame.is-on { transform: none; }
+.scan-frame.is-on::before { border-color: #fff; }
+.scan-frame.is-wrong::before { border-color: var(--warn); }
+
+.scan-hint {
+  position: absolute; left: 28px; right: 28px; top: calc(50% + min(34vw, 140px) + 20px);
+  text-align: center; font-size: 0.875rem; font-weight: 500; line-height: 1.4;
+  color: rgb(255 255 255 / 0.92); text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
+}
+
+/* When the phone would not start the camera by itself: one tap starts it. */
+.scan-start {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px;
+  border-radius: 999px; background: #fff; color: #111; font-size: 0.9375rem; font-weight: 600;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.35);
+  transition: transform 0.12s var(--ease);
+}
+.scan-start:active { transform: translate(-50%, -50%) scale(0.97); }
+.scan-start:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* The bar over the camera: close, and what this view is. */
+.scan-bar {
+  position: absolute; top: calc(var(--safe-top) + 10px); left: 14px; right: 14px; z-index: 1;
+  display: grid; grid-template-columns: 40px 1fr 40px; align-items: center;
+}
+.scan-title {
+  grid-column: 2; text-align: center; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em;
+  color: #fff; text-shadow: 0 1px 10px rgb(0 0 0 / 0.5);
+}
+.scan-close {
+  width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+  background: rgb(255 255 255 / 0.2); color: #fff;
+  transition: transform 0.12s var(--ease), background 0.15s;
+}
+.scan-close:active { transform: scale(0.92); }
+.scan-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Over a problem the bar sits on the app's own background. */
+.scan.has-problem .scan-title { color: var(--ink); text-shadow: none; }
+.scan.has-problem .scan-close { background: var(--fill); color: var(--ink); }
+.scan.has-problem .scan-close:focus-visible { outline-color: var(--accent); }
+
+/* The camera stayed black after opening it again: another way to pair, at the bottom. */
+.scan-help {
+  position: absolute; left: 16px; right: 16px; bottom: calc(var(--safe-bottom) + 16px);
+  display: grid; gap: 12px; max-width: 420px; margin: 0 auto; padding: 16px;
+  border-radius: 20px; background: rgb(28 28 30 / 0.94); box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12);
+  font-size: 0.875rem; line-height: 1.45; text-align: center; color: rgb(255 255 255 / 0.92);
+  animation: rise 0.3s var(--spring) both;
+}
+.scan-help .pair-link { animation: none; }
+.scan-help .np-input { background: rgb(255 255 255 / 0.12); color: #fff; }
+.scan-help .np-input::placeholder { color: rgb(255 255 255 / 0.5); }
+.scan-help .np-go:disabled { background: rgb(255 255 255 / 0.12); color: rgb(255 255 255 / 0.4); }
+.scan-help-close {
+  justify-self: center; min-height: 44px; padding: 0 24px; border-radius: 999px;
+  background: #fff; color: #111; font-size: 0.9375rem; font-weight: 600;
+  transition: transform 0.12s var(--ease);
+}
+.scan-help-close:active { transform: scale(0.97); }
+.scan-help-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.scan-problem {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px;
+  padding: 24px 32px calc(var(--safe-bottom) + 24px); text-align: center;
+  background: var(--bg); color: var(--ink-2); font-size: 0.875rem; line-height: 1.45;
+}
+.scan-problem p { max-width: 300px; }
+.scan-problem-icon {
+  width: 60px; height: 60px; border-radius: 20px; display: grid; place-items: center;
+  background: var(--surface); box-shadow: 0 0 0 0.5px var(--hair-2); color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-backdrop, .scan-shade, .scan-frame, .scan-frame::before, .scan-hint, .scan-bar, .scan-help { animation: none; transition: none; }
+}

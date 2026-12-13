@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afar brand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f6f3; --ink: #1c1b19; --ink-2: #4a4844; --muted: #77746d;
+  --hair: rgb(28 27 25 / .1); --night: #141413; --night-ink: #eceae5;
+  --teal: #0e7c6f; --teal-night: #43c6b1;
+  --ui: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--ui); -webkit-font-smoothing: antialiased; }
+main { max-width: 1120px; margin: 0 auto; padding: 56px 24px 96px; display: grid; gap: 72px; }
+h2 { font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+p { margin: 0; max-width: 62ch; color: var(--ink-2); text-wrap: pretty; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.tile { border-radius: 22px; padding: 28px; min-height: 220px; display: grid; place-items: center; position: relative; }
+.tile.light { background: #fff; box-shadow: 0 0 0 1px var(--hair); }
+.tile.dark { background: var(--night); }
+.tile .cap { position: absolute; left: 18px; bottom: 14px; font: 11px var(--mono); color: var(--muted); }
+.tile.dark .cap { color: #8f8c85; }
+
+/* The mark, drawn with CSS custom properties so every tile shares one source. */
+.mark { --bowl: var(--ink); --stem: var(--teal); }
+.dark .mark, .mark.on-dark { --bowl: var(--night-ink); --stem: var(--teal-night); }
+.mark circle { stroke: var(--bowl); }
+.mark rect { fill: var(--stem); }
+
+.lockup { display: flex; align-items: center; gap: 14px; }
+.lockup .word { font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+.dark .lockup .word { color: var(--night-ink); }
+
+.hero { display: grid; gap: 28px; }
+.hero .lockup .word { font-size: 84px; }
+.hero .lockup svg { width: 92px; height: 92px; }
+.hero p { font-size: 17px; }
+
+.construct { position: relative; width: 320px; height: 320px; }
+.construct svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.construct .guides line, .construct .guides circle { stroke: #d24d3a; stroke-width: .3; fill: none; stroke-dasharray: 1.2 1.2; }
+.construct .guides text { font: 3px var(--mono); fill: #d24d3a; }
+
+.icons { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+.icons figure { margin: 0; display: grid; justify-items: center; gap: 8px; font: 11px var(--mono); color: var(--muted); }
+.icons img { display: block; border-radius: 22.5%; box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 10px 24px -14px rgb(0 0 0 / .45); }
+
+.motion { display: flex; gap: 40px; align-items: center; }
+.orbit-mark { width: 120px; height: 120px; }
+.orbit-mark .stem-orbit { transform-origin: 35px 50px; animation: orbit 1.6s cubic-bezier(.45,.05,.35,1) infinite; }
+@keyframes orbit {
+  0%, 18% { transform: rotate(0deg); }
+  82%, 100% { transform: rotate(360deg); }
+}
+.small-orbit { width: 18px; height: 18px; }
+.small-orbit .stem-orbit { transform-origin: 35px 50px; animation: orbit 1.6s cubic-bezier(.45,.05,.35,1) infinite; }
+
+.swatches { display: flex; gap: 12px; flex-wrap: wrap; }
+.sw { width: 150px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--hair); background: #fff; }
+.sw i { display: block; height: 72px; }
+.sw div { padding: 8px 10px; font: 11px var(--mono); color: var(--ink-2); }
+.sw b { display: block; font: 600 12px var(--ui); color: var(--ink); }
+
+.donts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.dont { border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--hair); padding: 16px; display: grid; gap: 10px; }
+.dont .art { height: 90px; display: grid; place-items: center; border-radius: 10px; background: var(--bg); }
+.dont b { font-weight: 600; font-size: 13px; }
+.dont span { font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="m" viewBox="0 0 100 100">
+      <circle cx="35" cy="50" r="23" fill="none" stroke-width="11" style="stroke: var(--bowl)"/>
+      <rect x="65.1" y="21.5" width="11" height="57" rx="5.5" style="fill: var(--stem)"/>
+    </symbol>
+  </defs>
+</svg>
+<main>
+  <section class="hero">
+    <div class="lockup">
+      <svg class="mark" viewBox="0 0 100 100"><use href="#m"/></svg>
+      <span class="word">afar</span>
+    </div>
+    <p>A single-storey <b>a</b>. From across the room it is one letter; look closer and the stem stands a hairline apart from the bowl. Away from the desk, still part of the work. Two shapes, one accent, nothing that says "AI".</p>
+  </section>
+
+  <section>
+    <h2>Construction</h2>
+    <div class="grid2">
+      <div class="tile light">
+        <div class="construct">
+          <svg class="mark" viewBox="0 0 100 100"><use href="#m"/></svg>
+          <svg class="guides" viewBox="0 0 100 100">
+            <line x1="0" y1="21.5" x2="100" y2="21.5"/><line x1="0" y1="78.5" x2="100" y2="78.5"/>
+            <line x1="35" y1="10" x2="35" y2="90"/><line x1="63.5" y1="10" x2="63.5" y2="90"/><line x1="65.1" y1="10" x2="65.1" y2="90"/>
+            <circle cx="35" cy="50" r="28.5"/><circle cx="35" cy="50" r="17.5"/>
+            <text x="2" y="20.5">x-height = 57</text>
+            <text x="58" y="94">hairline gap 1.6</text>
+            <text x="2" y="98">stroke 11 · stem 11 · rounded ends</text>
+          </svg>
+        </div>
+        <span class="cap">100-unit grid</span>
+      </div>
+      <div class="tile dark">
+        <svg class="mark" viewBox="0 0 100 100" width="200" height="200"><use href="#m"/></svg>
+        <span class="cap">reversed</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>App icon</h2>
+    <div class="icons">
+      <figure><img src="brand/afar-app-icon.svg" width="180" height="180" alt="Afar app icon, dark"><figcaption>180 · home screen</figcaption></figure>
+      <figure><img src="brand/afar-app-icon-light.svg" width="180" height="180" alt="Afar app icon, light"><figcaption>180 · light</figcaption></figure>
+      <figure><img src="brand/afar-app-icon.svg" width="60" height="60" alt=""><figcaption>60</figcaption></figure>
+      <figure><img src="brand/afar-app-icon.svg" width="40" height="40" alt=""><figcaption>40</figcaption></figure>
+      <figure><img src="brand/afar-app-icon.svg" width="29" height="29" alt=""><figcaption>29 · settings</figcaption></figure>
+      <figure><img src="brand/afar-favicon.svg" width="32" height="32" alt="" style="border-radius:0;box-shadow:none"><figcaption>32 · tab</figcaption></figure>
+      <figure><img src="brand/afar-favicon.svg" width="16" height="16" alt="" style="border-radius:0;box-shadow:none"><figcaption>16</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lockups</h2>
+    <div class="grid2">
+      <div class="tile light">
+        <div class="lockup"><svg class="mark" viewBox="0 0 100 100" width="44" height="44"><use href="#m"/></svg><span class="word" style="font-size:40px">afar</span></div>
+        <span class="cap">README, site header</span>
+      </div>
+      <div class="tile dark">
+        <div class="lockup"><svg class="mark" viewBox="0 0 100 100" width="44" height="44"><use href="#m"/></svg><span class="word" style="font-size:40px">afar</span></div>
+        <span class="cap">dark</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The mark moves</h2>
+    <div class="motion">
+      <svg class="mark orbit-mark" viewBox="0 0 100 100">
+        <circle cx="35" cy="50" r="23" fill="none" stroke-width="11"/>
+        <g class="stem-orbit"><rect x="65.1" y="21.5" width="11" height="57" rx="5.5"/></g>
+      </svg>
+      <p>While Claude works, the stem travels once around the bowl and comes home: the same shape as the logo, so the loading state is the brand, not a generic spinner. At 18 px it replaces the orbit glyph in the app <svg class="mark small-orbit" viewBox="0 0 100 100" style="vertical-align:-3px"><circle cx="35" cy="50" r="23" fill="none" stroke-width="11"/><g class="stem-orbit"><rect x="65.1" y="21.5" width="11" height="57" rx="5.5"/></g></svg>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Colour</h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#1c1b19"></i><div><b>Ink</b>#1C1B19</div></div>
+      <div class="sw"><i style="background:#f7f6f3"></i><div><b>Paper</b>#F7F6F3</div></div>
+      <div class="sw"><i style="background:#141413"></i><div><b>Night</b>#141413</div></div>
+      <div class="sw"><i style="background:#0e7c6f"></i><div><b>Teal</b>#0E7C6F</div></div>
+      <div class="sw"><i style="background:#43c6b1"></i><div><b>Teal, night</b>#43C6B1</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Never</h2>
+    <div class="donts">
+      <div class="dont"><div class="art" style="font-size:34px">✦</div><b>No sparkles, stars or glows</b><span>The universal "AI feature" sign. Afar is a remote, not a model.</span></div>
+      <div class="dont"><div class="art"><span style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#7b5cff,#2ad4ff)"></span></div><b>No gradients</b><span>One flat accent. Purple-to-cyan is the default of a thousand AI apps.</span></div>
+      <div class="dont"><div class="art" style="font-size:30px">🤖 🧠</div><b>No robots, brains, chips or nodes</b><span>Nothing anthropomorphic, nothing neural.</span></div>
+      <div class="dont"><div class="art"><svg class="mark" viewBox="0 0 100 100" width="64" height="64" style="transform:skewX(-14deg)"><use href="#m"/></svg></div><b>No stretching, skewing or recolouring</b><span>The hairline is the idea; never widen or close it above 32 px.</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

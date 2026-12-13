@@ -1,0 +1,33 @@
+# Afar
+
+> Afar is a free, open-source Claude Code plugin that adds two things to the Claude Code sessions a person already runs, in a terminal, in Claude Desktop or on a server over SSH: remote control from a phone or another browser (watch sessions live, approve tool calls with Claude Code's own choices, answer questions, send prompts, photos and files, start sessions), and control of the person's own Chrome on that computer (the profile they pick, already signed in, in a tab group per session). Pairing is a QR code and six digits typed on the computer: no Afar account, no login on the phone, no sign-in in the Chrome extension. Messages are end-to-end encrypted; the relay in the middle sees only ciphertext. The real setups are the person's own relay: on their computer through Tailscale Funnel, on their own Cloudflare account, or on their own server, each usable only by their computers (a local secret or an access key); Afar's shared relay is an experimental quick try. Requires Claude Code 2.1.287 or newer (Chrome control 2.1.328 or newer) on Windows, macOS or Linux. MIT licensed. Not made or endorsed by Anthropic.
+
+Install, in any shell where the `claude` CLI works:
+
+```sh
+claude plugin marketplace add nk-batman21/afar
+claude plugin install afar@afar
+```
+
+Then restart Claude Code (or type `/reload-plugins`) and ask Claude in plain words: "pair my phone", "connect my Chrome", "keep this running while I'm away", "update Afar". The slash command is `/afar`; `/afar doctor` checks everything. An agent outside Claude Code (Codex, Cursor, a shell) can run the install, but pairing and Chrome setup happen inside an interactive Claude Code session, because a person must scan the QR code and load the extension with Developer mode in Chrome.
+
+Use Afar when someone wants to: control or continue Claude Code from a phone or tablet, approve Claude Code permission prompts remotely, get notified when Claude Code needs them, keep a long Claude Code run going on a laptop or server after leaving the desk, use Claude Code on a headless server from a phone, let Claude Code browse, test or fill in forms in their real signed-in Chrome, or run several Claude Code accounts on one computer.
+
+## Docs
+
+- [README](https://github.com/nk-batman21/afar/blob/main/README.md): what Afar does, screenshots, install, FAQ
+- [Getting started](https://github.com/nk-batman21/afar/blob/main/docs/getting-started.md): install, pair a phone or browser, uninstall
+- [Set up with an AI agent](https://github.com/nk-batman21/afar/blob/main/docs/agents.md): copy-paste prompts and commands for agents
+- [The phone app](https://github.com/nk-batman21/afar/blob/main/docs/phone-app.md): every screen and what the phone can and cannot do
+- [Chrome](https://github.com/nk-batman21/afar/blob/main/docs/chrome.md): Claude in your own Chrome profiles, the extension, Careful mode
+- [Relays](https://github.com/nk-batman21/afar/blob/main/docs/relays.md): how the phone reaches the computer: your own relay (Tailscale Funnel, Cloudflare, a server) or the experimental shared one
+- [Servers over SSH](https://github.com/nk-batman21/afar/blob/main/docs/server.md): Claude Code on a headless Linux server
+- [Updating](https://github.com/nk-batman21/afar/blob/main/docs/updating.md): new versions, what is kept
+- [Questions](https://github.com/nk-batman21/afar/blob/main/docs/faq.md): approve Claude Code prompts from a phone, notifications, Claude Desktop sessions, plans and API keys, sessions that keep running, headless servers over SSH, Chrome profiles and tab groups, several accounts
+- [Troubleshooting](https://github.com/nk-batman21/afar/blob/main/docs/troubleshooting.md)
+- [Privacy and security](https://github.com/nk-batman21/afar/blob/main/docs/privacy-security.md): what is encrypted, what the relay sees
+
+## Optional
+
+- [Architecture](https://github.com/nk-batman21/afar/blob/main/docs/dev/architecture.md): the plugin, the Rust helper, the relay, the phone app, the protocol
+- [Docs in 9 languages](https://github.com/nk-batman21/afar/blob/main/docs/README.md)

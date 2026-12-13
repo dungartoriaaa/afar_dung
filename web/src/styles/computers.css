@@ -1,0 +1,54 @@
+/* Several paired computers (ui/AllComputers.tsx, ui/desktop/ComputerSwitcher.tsx). */
+.cs-counts { color: var(--muted); font-size: 0.75rem; }
+.cs-counts.needs { color: var(--warn); }
+
+.cs-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 10px;
+  background: none; color: var(--ink-2); text-align: left; font: inherit; cursor: pointer;
+}
+@media (hover: hover) { .cs-row:hover { background: var(--fill); color: var(--ink); } }
+.cs-row:active, .cs-row[aria-current="page"] { background: var(--fill-2); color: var(--ink); }
+.cs-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cs-row-text { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 1px; }
+.cs-row-text b, .cs-row-text span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-row-text b { font-weight: 500; font-size: 0.875rem; color: var(--ink); }
+.cs-row-text > span { font-size: 0.75rem; color: var(--muted); }
+.cs-tag { color: var(--ink-2); font-weight: 500; }
+
+.cs-all { display: flex; flex-direction: column; gap: 2px; padding: 4px 8px 12px; }
+.cs-empty { color: var(--muted); font-size: 0.8125rem; padding: 12px 10px; }
+.cs-needs { display: flex; flex-direction: column; gap: 2px; margin: 4px 8px 8px; padding: 6px 0; border-radius: 12px; background: var(--warn-soft); }
+.cs-needs-title { margin: 0; padding: 2px 10px 4px; font-size: 0.75rem; font-weight: 600; color: var(--warn); }
+
+/* The desktop sidebar's switcher, at its top, as desktop chat apps switch workspaces. */
+.cs-switch { position: relative; padding: 2px 8px 6px; }
+.cs-switch-button {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 10px; border: 0; border-radius: 10px;
+  background: none; color: var(--ink); font: inherit; font-weight: 600; font-size: 0.875rem; cursor: pointer;
+}
+@media (hover: hover) { .cs-switch-button:hover { background: var(--fill); } }
+.cs-switch-button[aria-expanded="true"] { background: var(--fill-2); }
+.cs-switch-button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cs-switch-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
+.cs-badge {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--warn); color: var(--surface);
+  font-size: 0.6875rem; font-weight: 600; line-height: 18px; text-align: center;
+}
+.cs-menu {
+  position: absolute; z-index: 30; top: 100%; left: 8px; right: 8px; display: flex; flex-direction: column; gap: 2px; padding: 6px;
+  border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--hair), 0 12px 32px rgb(0 0 0 / 0.18);
+}
+.cs-menu-item {
+  display: flex; align-items: center; gap: 10px; padding: 7px 8px; border: 0; border-radius: 8px; background: none;
+  color: var(--ink-2); font: inherit; text-align: left; cursor: pointer;
+}
+.cs-menu-item:hover, .cs-menu-item:focus-visible { background: var(--fill); color: var(--ink); outline: none; }
+.cs-menu-item[aria-checked="true"] { color: var(--ink); }
+.cs-menu-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cs-menu-text b { font-weight: 500; font-size: 0.84375rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-menu kbd { font: inherit; font-size: 0.6875rem; color: var(--muted); }
+.cs-menu hr { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid var(--hair); }
+
+/* The phone's chips: a computer's waiting count beside its name. */
+.chip .cs-badge { margin-left: 2px; }
+.cs-line { display: inline-flex; align-items: center; gap: 6px; }

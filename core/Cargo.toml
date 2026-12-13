@@ -1,0 +1,46 @@
+[package]
+name = "afar-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+base64 = "0.22"
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+getrandom = "0.3"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+# Already built for rustls; the home relay hashes tokens with it (src/relay/wire.rs).
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+subtle = "2"
+tokio = { version = "1", features = ["rt", "time", "net", "sync", "io-util", "io-std", "macros", "signal"] }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-native-roots"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["process"] }
+
+# The direct link (src/direct): str0m with each OS's own crypto where it has
+# one, so Windows and macOS builds carry no second crypto library. Linux takes
+# str0m's pure-Rust backend: the musl builds cross-compile with cargo-zigbuild,
+# and it needs no C toolchain there.
+[target.'cfg(windows)'.dependencies]
+str0m = { version = "0.26", default-features = false, features = ["wincrypto"] }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+str0m = { version = "0.26", default-features = false, features = ["apple-crypto"] }
+
+[target.'cfg(not(any(windows, target_vendor = "apple")))'.dependencies]
+str0m = { version = "0.26", default-features = false, features = ["rust-crypto"] }
+
+[dev-dependencies]
+rcgen = "0.13"
+tempfile = "3"
+tokio = { version = "1", features = ["process", "test-util"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }

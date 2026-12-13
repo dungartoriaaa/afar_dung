@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Afar dashboard</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side" aria-label="Sections">
+    <div class="brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(8.5 0)"><circle class="mark-ring" cx="35" cy="50" r="22"/><rect class="mark-bar" x="63.5" y="21.5" width="13" height="57" rx="6.5"/></g></svg>Afar</div>
+    <a href="#overview">Overview</a>
+    <a href="#phones">Phones</a>
+    <a href="#relay">Relay</a>
+    <a href="#accounts">Accounts</a>
+    <a href="#sessions">Sessions</a>
+    <a href="#chrome">Chrome</a>
+    <a href="#log">Log</a>
+    <p class="side-note">Runs on this computer only. Stops when you close this page or after 15 idle minutes.</p>
+  </nav>
+  <main>
+    <p class="banner" id="banner" hidden></p>
+    <section id="overview"><h2>Overview</h2><dl class="facts" id="overview-facts"><div class="skeleton"></div></dl></section>
+    <section id="phones">
+      <div class="head"><h2>Phones</h2><button type="button" class="btn" id="pair-start">Pair a phone</button></div>
+      <div id="pair"></div>
+      <ul class="rows" id="phone-rows"><li class="skeleton"></li></ul>
+    </section>
+    <section id="relay">
+      <div class="head"><h2>Relay</h2>
+        <div class="actions"><button type="button" class="btn" id="relay-change">Change relay</button>
+        <button type="button" class="btn quiet" id="relay-off">Turn off relay here</button></div></div>
+      <div id="relay-ask"></div>
+      <div id="relay-setup"></div>
+      <div id="relay-ways"></div>
+      <dl class="facts" id="relay-facts"><div class="skeleton"></div></dl>
+    </section>
+    <section id="accounts">
+      <div class="head"><div>
+        <h2>Accounts</h2>
+        <p class="lede">The Claude sign-ins on this computer. A session takes its account when it starts, so accounts change here, not inside Claude Code.</p>
+      </div></div>
+      <div id="accounts-ask"></div>
+      <div class="prefer" id="prefer" hidden>
+        <div class="prefer-text"><p class="prefer-label" id="prefer-label">New sessions use</p>
+          <p class="hint">For sessions you start from a phone in a terminal. Sessions running now stay where they are.</p></div>
+        <span class="select"><select id="prefer-select" aria-labelledby="prefer-label"></select></span>
+      </div>
+      <div id="prefer-ask"></div>
+      <div class="cards" id="account-cards"><div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div></div>
+      <div class="mover" id="mover">
+        <div class="mover-head">
+          <div><p class="panel-title">Move sessions</p>
+            <p class="hint">Each one is copied to the account you pick and resumed there in a new terminal, three at a time. The original transcript always stays.</p></div>
+          <span class="select"><select id="mover-project" aria-label="Filter by project"></select></span>
+        </div>
+        <label class="mover-all"><input type="checkbox" id="mover-all"><span id="mover-all-label">Select all</span></label>
+        <ul class="mover-list" id="mover-list"><li class="skeleton"></li></ul>
+        <div id="mover-ask"></div>
+        <div class="mover-foot">
+          <label class="mover-to" for="mover-target">Move to</label>
+          <span class="select"><select id="mover-target"></select></span>
+          <label class="check"><input type="checkbox" id="mover-stop">Stop the old session after it moves</label>
+          <button type="button" class="btn" id="mover-go" disabled>Move</button>
+        </div>
+      </div>
+    </section>
+    <section id="sessions"><h2>Sessions</h2><ul class="rows" id="session-rows"><li class="skeleton"></li></ul></section>
+    <section id="chrome"><h2>Chrome</h2>
+      <dl class="facts" id="chrome-facts"><div class="skeleton"></div></dl>
+      <ul class="rows" id="chrome-profiles"></ul>
+      <p class="hint" id="chrome-hint"></p>
+    </section>
+    <section id="log"><h2>Log</h2><ol class="log" id="log-lines"></ol></section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

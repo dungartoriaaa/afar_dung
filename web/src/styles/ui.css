@@ -1,0 +1,111 @@
+/* Shared controls. Craft rules: icons over text, every control has hover,
+   press and motion, one primary action per view and it carries an icon. */
+
+.icon { display: inline-grid; place-items: center; width: var(--icon); height: var(--icon); flex: none; }
+.icon svg { width: 100%; height: 100%; display: block; }
+
+/* Icon button with a tooltip from aria-label. */
+.ib {
+  width: 40px; height: 40px; flex: none; position: relative;
+  display: grid; place-items: center;
+  border-radius: var(--radius-control); color: var(--ink-2);
+  transition: background-color 0.18s var(--ease), transform 0.12s var(--ease), color 0.18s;
+}
+/* The hit area reaches 44 px; ::after carries the tooltip. */
+.ib::before { content: ""; position: absolute; inset: -2px; }
+@media (hover: hover) { .ib:hover { background: var(--fill); color: var(--ink); } }
+.ib:active { transform: scale(0.92); }
+.ib[data-tip]::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 4px); left: 50%;
+  transform: translate(-50%, -4px); opacity: 0; pointer-events: none; white-space: nowrap;
+  font-size: 0.6875rem; font-weight: 500; padding: 4px 7px; border-radius: 7px;
+  background: var(--ink); color: var(--bg); z-index: 5;
+  transition: opacity 0.15s, transform 0.15s var(--ease);
+}
+@media (hover: hover) {
+  .ib[data-tip]:hover::after { opacity: 1; transform: translate(-50%, 0); }
+}
+/* Header buttons at the screen's edges open their tips inward, so a tip never reaches past the screen. */
+.bar-side:not(.end) .ib[data-tip]::after { left: 0; transform: translate(0, -4px); }
+.bar-side.end .ib[data-tip]::after { left: auto; right: 0; transform: translate(0, -4px); }
+@media (hover: hover) {
+  .bar-side .ib[data-tip]:hover::after { transform: translate(0, 0); }
+}
+
+/* The one primary action of a view. */
+.cta {
+  height: 46px; padding: 0 18px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 600; font-size: 0.875rem;
+  transition: transform 0.12s var(--ease), filter 0.18s;
+}
+@media (hover: hover) { .cta:hover { filter: brightness(1.06); } }
+.cta:active { transform: scale(0.97); }
+
+/* A quiet secondary action next to a primary one. */
+.ghost {
+  position: relative; height: 40px; padding: 0 14px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  color: var(--ink-2); font-weight: 500;
+  transition: background-color 0.18s var(--ease), transform 0.12s var(--ease);
+}
+/* The hit area reaches 44 px without changing the look. */
+.ghost::before { content: ""; position: absolute; inset: -2px 0; }
+@media (hover: hover) { .ghost:hover { background: var(--fill); color: var(--ink); } }
+.ghost:active { transform: scale(0.96); }
+
+/* Live dot that pings. */
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  animation: ping 2s var(--ease) infinite;
+}
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 6px transparent; }
+}
+
+/* A session at work: a teal dot in a soft halo that slowly breathes, never a turning spinner that reads as stuck.
+   The halo keeps it apart from the plain unread dot, and still says it with reduced motion (its label says Working).
+   Only its opacity moves, which the compositor draws: a list of them costs the page nothing. */
+.work-dot {
+  display: inline-block; flex: none; width: 7px; height: 7px; margin: 0 4px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+  animation: work-breathe 2.4s ease-in-out infinite;
+}
+@keyframes work-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .work-dot { animation: none; } }
+
+/* The mark and its working state (design/brand.html). */
+.mark { display: inline-block; flex: none; overflow: visible; }
+.mark-bowl { fill: none; stroke: var(--ink); }
+.mark-stem { fill: var(--accent); }
+.mark.working .mark-bowl { stroke: color-mix(in srgb, var(--ink) 28%, transparent); }
+.mark-orbit { transform-box: view-box; transform-origin: 43.7px 50px; animation: mark-orbit 1.6s cubic-bezier(0.45, 0.05, 0.35, 1) infinite; }
+@keyframes mark-orbit {
+  0%, 18% { transform: rotate(0deg); }
+  82%, 100% { transform: rotate(360deg); }
+}
+
+/* Skeleton shimmer in the shape of what will load. */
+.skel {
+  height: 10px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--fill) 25%, var(--fill-2) 50%, var(--fill) 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Connection line under a title. */
+.conn { display: inline-flex; align-items: center; gap: 5px; font-size: 0.71875rem; color: var(--muted); }
+.conn i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.conn-action { margin-left: 2px; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--ink); font: inherit; font-weight: 600; }
+.conn.live { color: var(--accent-text); }
+.conn.live i { background: var(--accent); animation: ping 2s var(--ease) infinite; }
+.conn.reconnecting i { background: var(--warn); animation: blink 1.2s var(--ease) infinite; }
+.conn.offline i, .conn.unreachable i { background: var(--danger); }
+/* The computer no longer knows this device: a hollow ring, unlike a link that is only down. */
+.conn.gone i { background: none; box-shadow: inset 0 0 0 1.5px var(--danger); }
+.conn { min-width: 0; max-width: 100%; white-space: nowrap; }
+.conn i { flex: none; }
+.conn-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@keyframes blink { 50% { opacity: 0.3; } }
