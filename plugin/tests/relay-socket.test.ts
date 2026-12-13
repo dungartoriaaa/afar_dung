@@ -2,7 +2,6 @@ import type { EngineInterface, HttpInit, On } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 import { HERE_RECORD } from '../src/bridge/http'
 import { hubHelper, socketHub, type SocketState } from '../src/bridge/socket'
-import { NO_HELPER } from '../src/browser/core-download'
 import { acceptAtSetup, ACCEPTED_KEY } from '../src/browser/helper-trust'
 import { createIdentity } from '../src/identity/index'
 import { isLive, relayLink } from '../src/mirror/link'
@@ -314,10 +313,13 @@ test('on a relay here another session looks for the lease each second, and reads
   await other.close()
 })
 
+// The stand-in computer reports no OS, so the pinned release has no build for it.
+const NO_BUILD = 'Afar has no Chrome helper built for this computer. Set AFAR_CORE_BIN to the full path of an afar-core built for it.'
+
 test('the hub runs only the accepted helper build and asks nothing; until then phones keep the relay', async () => {
   // Never accepted: never started, and with no pinned release installed the hub reads the room by poll, as with no helper at all.
   for (const f of [await fixture({ accepted: false }), await fixture({ bytes: 'MZ rebuilt since it was accepted' })]) {
-    expect(await hubHelper(f.host)).toEqual({ problem: NO_HELPER })
+    expect(await hubHelper(f.host)).toEqual({ problem: NO_BUILD })
     await f.phone('phone')
     const t = f.transport()
     expect(await t.poll('hub', 3000, async () => {})).toBe(true)
@@ -339,7 +341,7 @@ test('the hub runs only the accepted helper build and asks nothing; until then p
 test('the server setup\'s --core-bin is the yes for the path the host\'s AFAR_CORE_BIN names, and only that one', async () => {
   const f = await fixture({ accepted: false })
   expect(await acceptAtSetup(f.host, '/tmp/other-afar-core')).toMatchObject({ error: 'not-named' })
-  expect(await hubHelper(f.host)).toEqual({ problem: NO_HELPER })
+  expect(await hubHelper(f.host)).toEqual({ problem: NO_BUILD })
   expect(await acceptAtSetup(f.host, CORE)).toEqual({ text: `Afar runs its helper from ${CORE} now.`, isNew: true })
   expect(await f.host.store.get(ACCEPTED_KEY)).toEqual({ path: CORE, sha256: await sha256Hex(btoa(BUILD)) })
   expect(await hubHelper(f.host)).toEqual({ binary: CORE })

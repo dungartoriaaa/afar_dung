@@ -17,10 +17,10 @@ umask 077
 # The afar-core release this script installs, with each Linux build's SHA-256.
 # Empty until the first core-v* release (docs/deploy.md, "Releasing afar-core"):
 # until then it takes a binary you built, with --binary.
-PIN_VERSION=""
-PIN_BASE_URL=""
-PIN_SHA256_X86_64=""
-PIN_SHA256_AARCH64=""
+PIN_VERSION="0.1.0"
+PIN_BASE_URL="https://github.com/nk-batman21/afar/releases/download/core-v0.1.0/"
+PIN_SHA256_X86_64="ef59b377e10a7654aaba4f009770bfb4b1632708b898ec52da1169020b2eb98e"
+PIN_SHA256_AARCH64="3f34b391536fc2dfe12ad6b7ff0df974c53e3c6c38d5431ca7ccefb51031bf1e"
 
 BIN=/usr/local/bin/afar-core
 CONFIG_DIR=/etc/afar-relay

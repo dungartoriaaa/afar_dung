@@ -124,8 +124,8 @@ test('afar_status on a computer with nothing set up names each missing step with
   const report = (await call('afar_status')).result!
   expect(report).toContain('Phones: No phone paired yet.')
   expect(report).toContain('Keep reachable: off.')
-  // No helper can start here: status says the phones go through the relay, and why.
-  expect(report).toContain("Direct: not possible here, so everything goes through the relay: Afar's helper (afar-core) is not on this computer yet.")
+  // The release pins a helper for the direct link, so status says it is on (none can start: route.test.ts).
+  expect(report).toContain('Direct: on. Phones link straight to this computer')
   expect(report).toContain("Chrome: not connected. Afar's Chrome helper is not set up on this computer. Fix: run /afar chrome connect.")
   const steps = report.slice(report.indexOf('Not set up yet:')).split('\n- ')
   expect(steps).toHaveLength(4)
@@ -277,7 +277,7 @@ test('a helper AFAR_CORE_BIN names is still asked about by its path before it ev
 test('a browser_connect that cannot get the helper comes back as a refusal, with nothing run and nothing asked', async () => {
   // No helper named and none released yet: what the command would say.
   const bare = await session({ answers: [] })
-  expect((await bare.call('browser_connect')).deny).toContain('Set AFAR_CORE_BIN to its full path')
+  expect((await bare.call('browser_connect')).deny).toContain('Set AFAR_CORE_BIN to the full path of an afar-core built for it')
   expect(bare.computer.ran).toEqual([])
   expect(bare.computer.asked).toEqual([])
 })

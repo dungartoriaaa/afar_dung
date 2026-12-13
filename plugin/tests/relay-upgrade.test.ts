@@ -1,6 +1,7 @@
 import type { EngineInterface } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 
+import { CORE_RELEASE } from '../src/browser/core-release'
 import { mirroredQuestion, type PhoneMay } from '../src/mirror/asks'
 import { HERE_KEY } from '../src/own-relay/home'
 import { netAgent, netUnit } from '../src/own-relay/net-service'
@@ -317,7 +318,7 @@ test("the built-in node's copy is brought up beside the relay's, on the relay's 
       return { binary: '/data/bin/afar-net' }
     },
   })
-  expect(line).toBe('Updated the relay on this computer to afar-net.')
+  expect(line).toBe(`Updated the relay on this computer to afar-net ${CORE_RELEASE.version}.`)
   expect(c.copies).toEqual([['/data/bin/afar-net', NET]])
   expect(c.files.get(NET_UNIT_FILE)).toBe(netUnit(linux))
   expect(restarts(c)).toEqual(['afar-net.service'])

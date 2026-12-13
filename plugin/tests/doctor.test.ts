@@ -148,9 +148,9 @@ test('a helper AFAR_CORE_BIN names at a path not accepted is a note saying why a
 
 test('a missing helper is a fix once something the person turned on needs it: Chrome connected before, or the relay here', async () => {
   const chrome = computerFor({ relay: { afar: 1 }, hosts: [fakeHost(6101, 'Work', { isExtensionGone: true })] })
-  expect(lineOf(doctorReport(await doctorChecks(chrome.$, { now: NOW })), 'Helper')).toBe('[fix] Helper: afar-core has no release ' +
-    'pinned in this Afar build, and Chrome control needs it. Fix: set AFAR_CORE_BIN to the full path of an afar-core build, or update Afar.')
-  // A pinned release with no build for this computer follows the same rule.
+  expect(lineOf(doctorReport(await doctorChecks(chrome.$, { now: NOW })), 'Helper')).toBe('[fix] Helper: afar-core has no build ' +
+    'for this computer, and Chrome control needs it. Fix: set AFAR_CORE_BIN to an afar-core built for it.')
+  // A pinned release of another version follows the same rule.
   const pin = { version: '1.2.3', baseUrl: 'https://example.com/', sha256: {} }
   expect(lineOf(doctorReport(await doctorChecks(chrome.$, { now: NOW, pin })), 'Helper'))
     .toContain('[fix] Helper: afar-core has no build for this computer, and Chrome control needs it.')
