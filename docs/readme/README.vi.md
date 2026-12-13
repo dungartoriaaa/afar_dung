@@ -20,7 +20,7 @@ Không cần đăng nhập trên điện thoại hay đăng nhập lại trong C
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="../../docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="../../docs/media/screens/hero.webp" type="image/webp">
   <img src="../../docs/media/screens/hero.png" width="100%" alt="Afar trên trình duyệt máy tính và trên điện thoại cùng hiển thị một phiên Claude Code trên DEV-LAPTOP. Hai trong bốn việc đã xong, file src/cart.ts vừa được sửa. Với lệnh npm run migrate:dev, câu hỏi “Chạy lệnh này?” có ba lựa chọn: Có, Có và không hỏi lại, Không.">
 </picture>
@@ -45,7 +45,7 @@ Không cần đăng nhập trên điện thoại hay đăng nhập lại trong C
 Bạn có thể bắt đầu một việc mất nhiều thời gian ở máy tính rồi ra ngoài và tiếp tục xử lý trên điện thoại. Điện thoại hiển thị trực tiếp những gì bạn thấy trong terminal. Khi Claude Code hỏi, bạn có thể trả lời với đúng các lựa chọn như trên máy tính.
 
 <p align="center">
-  <img src="../../docs/media/hero-wide.webp" width="100%" alt="Đoạn minh họa lặp lại: Claude làm việc trên máy tính, còn điện thoại hiển thị trực tiếp cùng một phiên. Khi một lệnh chờ duyệt, người dùng duyệt lệnh ngay trên điện thoại.">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="Đoạn minh họa lặp lại: Claude làm việc trên máy tính, còn điện thoại hiển thị trực tiếp cùng một phiên. Khi một lệnh chờ duyệt, người dùng duyệt lệnh ngay trên điện thoại.">
 </p>
 
 <table>

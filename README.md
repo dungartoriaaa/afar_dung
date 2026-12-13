@@ -20,7 +20,7 @@ No new logins on your phone or in Chrome. End-to-end encrypted, free and open so
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="docs/media/screens/hero.webp" type="image/webp">
   <img src="docs/media/screens/hero.png" width="100%" alt="Afar in a desktop browser and on a phone, both showing the same Claude Code session on DEV-LAPTOP: a checklist two of four done, an edited src/cart.ts, and the question Run this command? for npm run migrate:dev, with Yes, Yes and don't ask again, and No.">
 </picture>
@@ -45,7 +45,7 @@ No new logins on your phone or in Chrome. End-to-end encrypted, free and open so
 Start a long task at your desk, leave, and keep it moving from your phone. The phone shows what the terminal shows, live, and answers what Claude Code asks with the same choices.
 
 <p align="center">
-  <img src="docs/media/hero-wide.webp" width="100%" alt="A short loop: Claude keeps working on the computer while the phone shows the same session streaming, then a command waits and is approved on the phone.">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="A short loop: Claude keeps working on the computer while the phone shows the same session streaming, then a command waits and is approved on the phone.">
 </p>
 
 <table>

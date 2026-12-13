@@ -20,7 +20,7 @@ No tienes que iniciar sesión en el teléfono ni volver a hacerlo en Chrome. Gra
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="../../docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="../../docs/media/screens/hero.webp" type="image/webp">
   <img src="../../docs/media/screens/hero.png" width="100%" alt="Afar en un navegador de escritorio y en un teléfono. Ambos muestran la misma sesión de Claude Code en DEV-LAPTOP, con dos de cuatro tareas completadas, una edición en src/cart.ts y la pregunta ¿Ejecutar este comando? para npm run migrate:dev, con las opciones Sí, Sí y no volver a preguntar, y No.">
 </picture>
@@ -45,7 +45,7 @@ No tienes que iniciar sesión en el teléfono ni volver a hacerlo en Chrome. Gra
 Empieza una tarea larga frente a la computadora y, cuando te vayas, sigue desde el teléfono. En el teléfono ves en tiempo real lo mismo que en la terminal y puedes responder a Claude Code con las mismas opciones.
 
 <p align="center">
-  <img src="../../docs/media/hero-wide.webp" width="100%" alt="Animación breve en bucle. Claude sigue trabajando en la computadora mientras el teléfono muestra la misma sesión en vivo. Un comando queda pendiente y se aprueba desde el teléfono.">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="Animación breve en bucle. Claude sigue trabajando en la computadora mientras el teléfono muestra la misma sesión en vivo. Un comando queda pendiente y se aprueba desde el teléfono.">
 </p>
 
 <table>

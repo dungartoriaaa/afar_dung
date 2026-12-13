@@ -20,7 +20,7 @@ Keine zusätzliche Anmeldung auf dem Handy oder in Chrome. Ende-zu-Ende-verschl�
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="../../docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="../../docs/media/screens/hero.webp" type="image/webp">
   <img src="../../docs/media/screens/hero.png" width="100%" alt="Afar im Desktop-Browser und auf dem Handy. Beide zeigen dieselbe Sitzung von Claude Code auf DEV-LAPTOP mit zwei von vier erledigten Punkten auf der Checkliste, der bearbeiteten Datei src/cart.ts und der Frage „Befehl ausführen?“ zu npm run migrate:dev. Zur Wahl stehen Ja, Ja und nicht erneut fragen sowie Nein.">
 </picture>
@@ -45,7 +45,7 @@ Keine zusätzliche Anmeldung auf dem Handy oder in Chrome. Ende-zu-Ende-verschl�
 Starte am Schreibtisch eine längere Aufgabe und steuere sie unterwegs vom Handy aus weiter. Auf dem Handy siehst du live, was im Terminal passiert, und kannst Rückfragen von Claude Code mit denselben Optionen beantworten.
 
 <p align="center">
-  <img src="../../docs/media/hero-wide.webp" width="100%" alt="Kurze Animation: Claude arbeitet am Computer weiter, während auf dem Handy dieselbe Sitzung live mitläuft. Ein Befehl wartet auf Freigabe und wird am Handy bestätigt.">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="Kurze Animation: Claude arbeitet am Computer weiter, während auf dem Handy dieselbe Sitzung live mitläuft. Ein Befehl wartet auf Freigabe und wird am Handy bestätigt.">
 </p>
 
 <table>

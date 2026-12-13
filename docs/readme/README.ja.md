@@ -20,7 +20,7 @@
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="../../docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="../../docs/media/screens/hero.webp" type="image/webp">
   <img src="../../docs/media/screens/hero.png" width="100%" alt="デスクトップのブラウザーとスマホに表示された Afar。どちらも DEV-LAPTOP 上の同じ Claude Code セッションを表示している。チェックリストは 4 項目中 2 項目が完了し、src/cart.ts は編集済み。npm run migrate:dev の「このコマンドを実行しますか？」には「はい」「はい、次回から確認しない」「いいえ」の選択肢がある。">
 </picture>
@@ -45,7 +45,7 @@
 デスクで時間のかかる作業を始めたら、席を離れてもスマホから続きを指示できます。スマホにはターミナルと同じ内容がリアルタイムで表示され、Claude Code からの確認にも同じ選択肢で答えられます。
 
 <p align="center">
-  <img src="../../docs/media/hero-wide.webp" width="100%" alt="短いループ動画。コンピューターで Claude が作業を続ける間、スマホには同じセッションがリアルタイムで表示される。コマンドの実行が承認待ちになり、スマホで承認する。">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="短いループ動画。コンピューターで Claude が作業を続ける間、スマホには同じセッションがリアルタイムで表示される。コマンドの実行が承認待ちになり、スマホで承認する。">
 </p>
 
 <table>

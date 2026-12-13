@@ -20,7 +20,7 @@ Sem login no celular e sem novo login no Chrome. Gratuito e de código aberto, c
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="../../docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="../../docs/media/screens/hero.webp" type="image/webp">
   <img src="../../docs/media/screens/hero.png" width="100%" alt="O Afar no navegador do computador e no celular, ambos na mesma sessão do Claude Code em DEV-LAPTOP. Na tela, dois de quatro itens da lista de tarefas estão concluídos, o arquivo src/cart.ts foi alterado e a pergunta Executar este comando? aparece para npm run migrate:dev, com as opções Sim, Sim e não perguntar de novo e Não.">
 </picture>
@@ -45,7 +45,7 @@ Sem login no celular e sem novo login no Chrome. Gratuito e de código aberto, c
 Comece uma tarefa longa no computador e continue acompanhando pelo celular quando sair. O celular mostra em tempo real o que aparece no terminal e oferece as mesmas opções para responder às perguntas do Claude Code.
 
 <p align="center">
-  <img src="../../docs/media/hero-wide.webp" width="100%" alt="Animação curta em que o Claude continua trabalhando no computador enquanto o celular mostra a mesma sessão ao vivo. Um comando fica esperando aprovação e é aprovado no celular.">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="Animação curta em que o Claude continua trabalhando no computador enquanto o celular mostra a mesma sessão ao vivo. Um comando fica esperando aprovação e é aprovado no celular.">
 </p>
 
 <table>

@@ -20,7 +20,7 @@
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="../../docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="../../docs/media/screens/hero.webp" type="image/webp">
   <img src="../../docs/media/screens/hero.png" width="100%" alt="데스크톱 브라우저와 휴대폰에서 연 Afar. 양쪽 모두 DEV-LAPTOP의 같은 Claude Code 세션을 보여 준다. 네 항목 중 두 개를 마친 체크리스트와 수정된 src/cart.ts가 보인다. npm run migrate:dev에 대한 ‘이 명령어를 실행할까요?’라는 질문에는 ‘예’, ‘예, 다시 묻지 않기’, ‘아니요’가 있다.">
 </picture>
@@ -45,7 +45,7 @@
 책상에서 오래 걸리는 작업을 시작하고 자리를 뜬 뒤에도 휴대폰으로 다음 지시를 보낼 수 있습니다. 터미널에 뜨는 내용이 휴대폰에도 실시간으로 표시되고, Claude Code가 물어보면 터미널과 같은 선택지로 답할 수 있습니다.
 
 <p align="center">
-  <img src="../../docs/media/hero-wide.webp" width="100%" alt="짧은 반복 영상. 컴퓨터에서 Claude가 작업하는 동안 휴대폰에 같은 세션의 진행 상황이 실시간으로 표시된다. 명령어가 승인을 기다리면 휴대폰에서 승인한다.">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="짧은 반복 영상. 컴퓨터에서 Claude가 작업하는 동안 휴대폰에 같은 세션의 진행 상황이 실시간으로 표시된다. 명령어가 승인을 기다리면 휴대폰에서 승인한다.">
 </p>
 
 <table>

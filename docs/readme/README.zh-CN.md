@@ -20,7 +20,7 @@
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="../../docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="../../docs/media/screens/hero.webp" type="image/webp">
   <img src="../../docs/media/screens/hero.png" width="100%" alt="桌面浏览器和手机上的 Afar 显示 DEV-LAPTOP 上的同一个 Claude Code 会话。任务清单已完成 2 项，共 4 项，src/cart.ts 已修改，npm run migrate:dev 正在等待审批。提示为“运行此命令？”，可选“是”“是，以后不再询问”或“否”。">
 </picture>
@@ -45,7 +45,7 @@
 在电脑前启动一项耗时任务，离开后还能用手机跟进。手机会实时显示终端里的内容，也能用 Claude Code 原有的选项回答它的问题。
 
 <p align="center">
-  <img src="../../docs/media/hero-wide.webp" width="100%" alt="一段循环动画：Claude 继续在电脑上工作，手机同步显示同一会话的实时输出，随后一条命令等待审批，并在手机上获准运行。">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="一段循环动画：Claude 继续在电脑上工作，手机同步显示同一会话的实时输出，随后一条命令等待审批，并在手机上获准运行。">
 </p>
 
 <table>

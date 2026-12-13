@@ -20,7 +20,7 @@ Pas besoin de vous identifier sur le téléphone ni de vous reconnecter dans Chr
 <br>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="../../docs/media/hero-tall.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-tall.webp">
   <source srcset="../../docs/media/screens/hero.webp" type="image/webp">
   <img src="../../docs/media/screens/hero.png" width="100%" alt="Afar dans un navigateur de bureau et sur un téléphone. Les deux affichent la même session Claude Code sur DEV-LAPTOP avec deux tâches cochées sur quatre, une modification de src/cart.ts et la question « Exécuter cette commande ? » pour npm run migrate:dev. Les choix sont « Oui », « Oui, et ne plus demander » et « Non ».">
 </picture>
@@ -45,7 +45,7 @@ Pas besoin de vous identifier sur le téléphone ni de vous reconnecter dans Chr
 Lancez une tâche longue sur votre ordinateur et poursuivez-la depuis votre téléphone quand vous vous absentez. Le téléphone affiche en direct ce que montre le terminal. Quand Claude Code pose une question, vous retrouvez les mêmes choix.
 
 <p align="center">
-  <img src="../../docs/media/hero-wide.webp" width="100%" alt="Courte animation en boucle. Claude poursuit son travail sur l’ordinateur tandis que la même session défile sur le téléphone. Une commande se met en attente et reçoit l’autorisation depuis le téléphone.">
+  <img src="https://raw.githubusercontent.com/nk-batman21/afar/media/hero-wide.webp" width="100%" alt="Courte animation en boucle. Claude poursuit son travail sur l’ordinateur tandis que la même session défile sur le téléphone. Une commande se met en attente et reçoit l’autorisation depuis le téléphone.">
 </p>
 
 <table>
