@@ -84,6 +84,9 @@ async function makeRoom($: EngineInterface, to: string, room: string): Promise<C
     if (created.room !== room) return { problem: `The relay at ${to} is older than this Afar. Update it, then try again.` }
   } catch (error) {
     if (error instanceof RelayError && error.code === 'relay-busy') return { problem: `The relay at ${to} is full today.` }
+    if (error instanceof RelayError && error.code === 'room-limit') {
+      return { problem: `The relay at ${to} took as many computers from this network as it does in an hour. Try again in an hour.` }
+    }
     // The kept key goes, so the next /afar relay asks for it again.
     if (error instanceof RelayError && error.code === 'relay-key') {
       await forgetRelayKey($, to)

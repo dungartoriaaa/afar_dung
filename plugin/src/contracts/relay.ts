@@ -11,11 +11,12 @@ export type RoomCredentials = {
 /**
  * Failures the UI tells apart; anything else is reported as unreachable.
  * `relay-key`: the relay asks for its access key to create a room, and got none or a wrong one.
+ * `room-limit`: this network made as many new rooms as the relay lets one address make in an hour.
  * `ticket-cap`: the room already holds as many open pairing tickets as the relay takes (3).
  * `ticket-refused`: the relay refused a ticket as asked, as one from before pairing links refuses a 10-minute one.
  */
-export type RelayErrorCode = 'relay-busy' | 'relay-unreachable' | 'ticket-expired' | 'ticket-used' | 'relay-key' | 'ticket-cap' |
-  'ticket-refused'
+export type RelayErrorCode = 'relay-busy' | 'relay-unreachable' | 'ticket-expired' | 'ticket-used' | 'relay-key' | 'room-limit' |
+  'ticket-cap' | 'ticket-refused'
 
 export class RelayError extends Error {
   constructor(readonly code: RelayErrorCode) {

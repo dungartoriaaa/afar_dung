@@ -157,6 +157,7 @@ test('only that refusal gets the shorter ticket: a full room, a busy relay or a 
     ['relay-busy', 'relay-busy', 'The relay is busy right now'],
     ['relay-unreachable', 'relay-unreachable', "Afar couldn't reach the relay"],
     ['relay-key', 'relay-key', 'asks for its access key'],
+    ['room-limit', 'room-limit', 'Too many computers were set up from this network this hour'],
   ] as const) {
     const f = await linkPairing({ hello: 'none', refuse: new RelayError(code) })
     const answer = await openLink(f.make)

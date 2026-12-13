@@ -57,6 +57,7 @@ export const FAILURES: Record<PairFailure, string> = {
   cancelled: 'Pairing was cancelled.',
   'relay-unreachable': "Can't reach the relay. Check your connection.",
   'relay-busy': 'The relay is full today. Try again after 00:00 UTC, or set up your own free relay: /afar relay',
+  'room-limit': 'Too many computers were set up from this network this hour. Try again in an hour, or set up your own free relay: /afar relay',
   'relay-key': 'This relay asks for its access key and did not get the right one. Type /afar relay, choose Other, type its address, then the key.',
   'ticket-cap': 'Three pairing codes or links are already open for this computer. Use one, or wait up to 10 minutes for them to end.',
 }

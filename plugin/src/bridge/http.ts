@@ -64,6 +64,8 @@ function jsonRequest($: EngineInterface, base: string, routed: boolean) {
       if (response.status === 401 && (data?.error === 'relay-key-required' || data?.error === 'relay-key-wrong')) {
         throw new RelayError('relay-key')
       }
+      // Only a new room: the other 429s pass with the next try.
+      if (response.status === 429 && data?.error === 'rate-limited' && path === '/v1/rooms') throw new RelayError('room-limit')
       if (response.status === 409 && data?.error === 'ticket-used') throw new RelayError('ticket-used')
       if (response.status === 409 && data?.error === 'ticket-cap') throw new RelayError('ticket-cap')
       if (response.status === 400 && data?.error === 'invalid-request' && /^\/v1\/rooms\/[^/]+\/tickets$/.test(path)) {

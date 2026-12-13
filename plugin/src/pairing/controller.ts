@@ -282,6 +282,7 @@ function failureOf(error: unknown): PairFailure {
   if (error instanceof RelayError) {
     if (error.code === 'relay-busy') return 'relay-busy'
     if (error.code === 'relay-key') return 'relay-key'
+    if (error.code === 'room-limit') return 'room-limit'
     if (error.code === 'ticket-expired') return 'expired'
     if (error.code === 'ticket-used') return 'cancelled'
     if (error.code === 'ticket-cap') return 'ticket-cap'

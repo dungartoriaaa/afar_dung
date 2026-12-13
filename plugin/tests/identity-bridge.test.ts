@@ -221,6 +221,9 @@ test('maps relay failures to stable codes and can retry a failed first use', asy
     return undefined
   }
   expect(await failure(relay.ensureRoom())).toBe('relay-busy')
+  status = 429
+  error = 'rate-limited'
+  expect(await failure(relay.ensureRoom())).toBe('room-limit')
   status = 200
   await relay.ensureRoom()
   status = 409
