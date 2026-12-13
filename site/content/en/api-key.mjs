@@ -39,7 +39,7 @@ export default {
       type: "prose",
       title: "What has been tested",
       list: [
-        "**Your own base URL:** tried on 14 December 2026 with Claude Code 2.1.346 on Linux, with `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` set and a model that is not Claude. Afar installs, and `/afar` opens and shows the QR code.",
+        "**Your own base URL:** tried on 14 December 2026 with Claude Code 2.1.346 on Linux. `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` pointed at a test server standing in for a provider, with a model name that is not Claude's. Afar installed, a phone paired, a prompt sent from the phone was answered, and a command waiting for approval showed up on the phone.",
         `**Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry:** not tested yet. Afar never talks to the model's provider, so it should work the same way. If it does not, please [open an issue](${ISSUES}).`,
         "**Chrome:** Afar's link to your Chrome has no account either. It needs Claude Code 2.1.328 or newer and the Afar Browser Link extension ([how it works](page:chrome)).",
       ],

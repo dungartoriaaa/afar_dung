@@ -39,7 +39,7 @@ export default {
       type: "prose",
       title: "Đã thử những gì",
       list: [
-        "**Base URL riêng:** thử ngày 14/12/2026 với Claude Code 2.1.346 trên Linux, đặt `ANTHROPIC_BASE_URL` và `ANTHROPIC_AUTH_TOKEN`, dùng một model không phải Claude. Cài được Afar, gõ `/afar` thì mở bảng và hiện mã QR.",
+        "**Base URL riêng:** thử ngày 14/12/2026 với Claude Code 2.1.346 trên Linux. `ANTHROPIC_BASE_URL` và `ANTHROPIC_AUTH_TOKEN` trỏ tới một máy chủ thử nghiệm đóng vai nhà cung cấp, với tên model không phải Claude. Cài được Afar, ghép được điện thoại, prompt gửi từ điện thoại có câu trả lời, và lệnh chờ duyệt hiện lên điện thoại.",
         `**Amazon Bedrock, Agent Platform của Google Cloud và Microsoft Foundry:** chưa thử. Afar không nói chuyện với nhà cung cấp model, nên nhiều khả năng cũng chạy như vậy. Nếu không chạy, hãy [báo lỗi cho chúng tôi](${ISSUES}).`,
         "**Chrome:** kết nối Chrome của Afar cũng không có tài khoản. Cần Claude Code 2.1.328 trở lên và tiện ích Afar Browser Link ([cách hoạt động](page:chrome)).",
       ],
