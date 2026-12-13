@@ -111,6 +111,13 @@ test('Claude Desktop starts its sessions as not interactive, and the person ther
   expect(calls).toEqual(['openPairing'])
 })
 
+test('a paired phone comes with the offer to keep this computer reachable, unless it already is', async () => {
+  const { call } = await session({ view: { step: 'done', phone: 'iPhone' } })
+  const said = (await call('afar_pair_phone')).result!
+  expect(said).toContain('iPhone is paired with this computer.')
+  expect(said).toContain('call afar_keep_on if they say yes')
+})
+
 test("a deny rule in Claude Code's settings refuses a tool before it asks or changes anything", async () => {
   const { call, calls, computer } = await session({ verdict: { decision: 'deny', reason: 'Denied by rule mcp__afar__afar_keep_on.' } })
   expect((await call('afar_keep_on')).deny).toBe('Denied by rule mcp__afar__afar_keep_on.')

@@ -61,7 +61,7 @@ Claude Desktop: keep the app open. A session that is asleep there wakes up when 
 
 ## Keep the computer reachable
 
-The phone reaches the computer while Claude Code is open there. To keep it reachable with every Claude Code window closed, type `/afar keep-on`. It adds a login item for your user (no administrator rights) that starts a background Claude Code when you log in; it starts no turns and makes no model calls. `/afar keep-off` removes it. A computer that sleeps pauses Claude Code too.
+The phone reaches the computer while Claude Code is open there. To keep it reachable with every Claude Code window closed, choose **Turn on** when Afar asks after pairing, or type `/afar keep-on` later. It adds a login item for your user (no administrator rights) that starts a background Claude Code when you log in; it starts no turns and makes no model calls. `/afar keep-off` removes it. A computer that sleeps pauses Claude Code too.
 
 ## If something is off
 

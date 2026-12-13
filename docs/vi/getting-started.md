@@ -61,7 +61,7 @@ Nếu dùng Claude Desktop, hãy giữ app mở. Khi bạn gửi tin nhắn từ
 
 ## Giữ kết nối khi đóng cửa sổ Claude Code
 
-Điện thoại kết nối được khi Claude Code đang mở trên máy tính. Để điện thoại vẫn kết nối được sau khi bạn đóng hết cửa sổ Claude Code, gõ `/afar keep-on`. Afar thêm một mục khởi động khi bạn đăng nhập, không cần quyền quản trị. Mục này chạy Claude Code dưới nền nhưng không bắt đầu lượt mới hay gọi model. Để gỡ, gõ `/afar keep-off`. Khi máy tính ngủ, Claude Code cũng tạm dừng.
+Điện thoại kết nối được khi Claude Code đang mở trên máy tính. Để điện thoại vẫn kết nối được sau khi bạn đóng hết cửa sổ Claude Code, chọn **Turn on** khi Afar hỏi ngay sau lúc ghép, hoặc gõ `/afar keep-on` lúc khác. Afar thêm một mục khởi động khi bạn đăng nhập, không cần quyền quản trị. Mục này chạy Claude Code dưới nền nhưng không bắt đầu lượt mới hay gọi model. Để gỡ, gõ `/afar keep-off`. Khi máy tính ngủ, Claude Code cũng tạm dừng.
 
 ## Khi gặp trục trặc
 

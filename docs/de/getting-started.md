@@ -61,7 +61,7 @@ Lass Claude Desktop geöffnet, wenn du es nutzt. Eine ruhende Sitzung wird wiede
 
 ## Computer erreichbar halten
 
-Solange Claude Code auf dem Computer geöffnet ist, kannst du ihn vom Handy aus erreichen. Soll er auch dann erreichbar bleiben, wenn alle Claude-Code-Fenster geschlossen sind, gib `/afar keep-on` ein. Afar richtet dafür einen Autostart für dein Benutzerkonto ein. Du brauchst keine Administratorrechte. Bei der Anmeldung startet Claude Code im Hintergrund, ohne einen Durchgang zu beginnen oder ein Modell aufzurufen. `/afar keep-off` entfernt den Eintrag. Wenn der Computer schläft, pausiert auch Claude Code.
+Solange Claude Code auf dem Computer geöffnet ist, kannst du ihn vom Handy aus erreichen. Soll er auch dann erreichbar bleiben, wenn alle Claude-Code-Fenster geschlossen sind, wähle **Turn on**, wenn Afar nach dem Koppeln fragt, oder gib später `/afar keep-on` ein. Afar richtet dafür einen Autostart für dein Benutzerkonto ein. Du brauchst keine Administratorrechte. Bei der Anmeldung startet Claude Code im Hintergrund, ohne einen Durchgang zu beginnen oder ein Modell aufzurufen. `/afar keep-off` entfernt den Eintrag. Wenn der Computer schläft, pausiert auch Claude Code.
 
 ## Wenn etwas nicht funktioniert
 

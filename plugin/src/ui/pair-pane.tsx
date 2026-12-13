@@ -1,6 +1,7 @@
 import type { ElementTable, RenderElement, UiPressArgument } from 'claude-code'
 
 import type { KeepView, PairCopy, PairFailure, PairView, PrivacyView, RelayView } from '../../types'
+import { KeepOffer } from './devices-pane'
 import { lookFor, type Look } from './look'
 import { PrivacyRows } from './privacy-rows'
 import { qrFits, type Room } from './qr'
@@ -164,17 +165,17 @@ export function PairPane(props: {
         </Box>
       )
 
-    case 'done':
+    case 'done': {
+      const { relay, keep, actions: setUp } = props.setup ?? {}
       return (
         <Box flexDirection="column" gap={1}>
           <Text {...look.success}>{view.phone} added.</Text>
           <Text {...look.dim}>You can close this. Your phone now lists this computer's sessions.</Text>
-          {props.setup?.relay.kind === 'shared' && (
-            <SetupRows els={els} look={look} relay={props.setup.relay} keep={props.setup.keep} actions={props.setup.actions}
-              surface={props.surface} />
-          )}
+          {keep && setUp?.keep && <KeepOffer els={els} keep={keep} actions={setUp.keep} look={look} />}
+          {setUp && relay?.kind === 'shared' && <SetupRows els={els} look={look} relay={relay} actions={setUp} surface={props.surface} />}
         </Box>
       )
+    }
 
     case 'failed':
       return (

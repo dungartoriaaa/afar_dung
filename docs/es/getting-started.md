@@ -61,7 +61,7 @@ Si usas Claude Desktop, deja abierta la app. Las sesiones en reposo se reactivan
 
 ## Mantén la computadora accesible
 
-El teléfono puede conectarse mientras Claude Code esté abierto en la computadora. Para poder conectarte incluso con todas las ventanas de Claude Code cerradas, escribe `/afar keep-on`. Afar añade un elemento de inicio para tu usuario, sin permisos de administrador. Al iniciar sesión, se abre una instancia de Claude Code en segundo plano, sin iniciar turnos ni hacer llamadas al modelo. Puedes quitar ese elemento de inicio con `/afar keep-off`. Si la computadora se suspende, Claude Code también se pausa.
+El teléfono puede conectarse mientras Claude Code esté abierto en la computadora. Para poder conectarte incluso con todas las ventanas de Claude Code cerradas, elige **Turn on** cuando Afar lo pregunte después de vincular el teléfono, o escribe `/afar keep-on` más tarde. Afar añade un elemento de inicio para tu usuario, sin permisos de administrador. Al iniciar sesión, se abre una instancia de Claude Code en segundo plano, sin iniciar turnos ni hacer llamadas al modelo. Puedes quitar ese elemento de inicio con `/afar keep-off`. Si la computadora se suspende, Claude Code también se pausa.
 
 ## Si algo falla
 

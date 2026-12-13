@@ -61,7 +61,7 @@ Avec Claude Desktop, laissez l’application ouverte. Si une session est en veil
 
 ## Garder l’ordinateur joignable
 
-Le téléphone peut joindre l’ordinateur tant que Claude Code y est ouvert. Pour que l’ordinateur reste joignable même après la fermeture de toutes les fenêtres de Claude Code, tapez `/afar keep-on`. Afar ajoute un élément qui lance Claude Code en arrière-plan à l’ouverture de votre session utilisateur, sans droits d’administration. Il ne lance aucun tour et n’appelle aucun modèle. Pour le retirer, tapez `/afar keep-off`. Si l’ordinateur se met en veille, Claude Code se met aussi en pause.
+Le téléphone peut joindre l’ordinateur tant que Claude Code y est ouvert. Pour que l’ordinateur reste joignable même après la fermeture de toutes les fenêtres de Claude Code, choisissez **Turn on** quand Afar le demande après l’association, ou tapez `/afar keep-on` plus tard. Afar ajoute un élément qui lance Claude Code en arrière-plan à l’ouverture de votre session utilisateur, sans droits d’administration. Il ne lance aucun tour et n’appelle aucun modèle. Pour le retirer, tapez `/afar keep-off`. Si l’ordinateur se met en veille, Claude Code se met aussi en pause.
 
 ## En cas de problème
 

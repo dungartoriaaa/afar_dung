@@ -61,7 +61,7 @@ claude plugin install afar@afar
 
 ## 关闭窗口后仍可连接电脑
 
-只要电脑上开着 Claude Code，手机就能连接。若希望关闭所有 Claude Code 窗口后仍可连接，输入 `/afar keep-on`。它会为当前用户添加登录项，无需管理员权限。登录时该项会在后台启动 Claude Code，但不会发起对话或调用模型。输入 `/afar keep-off` 可移除登录项。电脑睡眠时，Claude Code 也会暂停。
+只要电脑上开着 Claude Code，手机就能连接。若希望关闭所有 Claude Code 窗口后仍可连接，在配对后 Afar 询问时选择 **Turn on**，或之后输入 `/afar keep-on`。它会为当前用户添加登录项，无需管理员权限。登录时该项会在后台启动 Claude Code，但不会发起对话或调用模型。输入 `/afar keep-off` 可移除登录项。电脑睡眠时，Claude Code 也会暂停。
 
 ## 遇到问题
 

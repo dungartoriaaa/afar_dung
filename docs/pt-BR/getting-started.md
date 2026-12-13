@@ -61,7 +61,7 @@ Se você usa o Claude Desktop, deixe o app aberto. Para reativar uma sessão em 
 
 ## Mantenha o computador acessível
 
-O celular consegue acessar o computador enquanto o Claude Code estiver aberto nele. Para manter o acesso mesmo com todas as janelas do Claude Code fechadas, digite `/afar keep-on`. O comando adiciona um item de início de sessão para o seu usuário, sem exigir privilégios de administrador. Quando você faz login, ele abre o Claude Code em segundo plano, sem iniciar turnos nem chamar modelos. Para remover esse item, use `/afar keep-off`. Se o computador entrar em repouso, o Claude Code também pausa.
+O celular consegue acessar o computador enquanto o Claude Code estiver aberto nele. Para manter o acesso mesmo com todas as janelas do Claude Code fechadas, escolha **Turn on** quando o Afar perguntar depois do pareamento ou digite `/afar keep-on` mais tarde. O comando adiciona um item de início de sessão para o seu usuário, sem exigir privilégios de administrador. Quando você faz login, ele abre o Claude Code em segundo plano, sem iniciar turnos nem chamar modelos. Para remover esse item, use `/afar keep-off`. Se o computador entrar em repouso, o Claude Code também pausa.
 
 ## Se algo não funcionar
 

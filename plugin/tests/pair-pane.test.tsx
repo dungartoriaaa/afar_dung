@@ -2,6 +2,7 @@ import type { EngineInterface } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 
 import { CHOICES, firstWays } from '../src/own-relay/flow'
+import { KEEP_OFFER } from '../src/ui/devices-pane'
 import { ANOTHER_WAY, FIRST_QUESTION, HOME_NEEDS, QUICK_FOR_NOW, QUICK_INSTEAD, SWITCH_LATER, WAYS } from '../src/ui/first-pane'
 import { LINK_COPIED, LINK_HEADING, LINK_SELECT, qrPlace, QR_NEEDS_ROOM, QR_NEEDS_WINDOW, SCAN_HEADING } from '../src/ui/pair-pane'
 import { openPane } from '../src/ui/open-pane'
@@ -40,7 +41,7 @@ type TestBodyFn = Extract<Parameters<typeof test>[1], (...args: never[]) => unkn
 type On = Parameters<TestBodyFn>[1]
 
 type Seed = {
-  pair?: object; tab?: string; phones?: object[]; ask?: object; note?: object; relay?: object; first?: object; privacy?: object; copied?: object
+  pair?: object; tab?: string; phones?: object[]; ask?: object; note?: object; relay?: object; first?: object; privacy?: object; copied?: object; keep?: object
 }
 
 function seed(on: On, pair: object, more: Omit<Seed, 'pair'> = {}) {
@@ -57,6 +58,7 @@ function seed(on: On, pair: object, more: Omit<Seed, 'pair'> = {}) {
     if (key === 'first' && 'first' in state) return { value: { value: { shape: 'first-1', value: state.first }, version: 1 } }
     if (key === 'privacy' && 'privacy' in state) return { value: { value: { shape: 'privacy-1', value: state.privacy }, version: 1 } }
     if (key === 'pairCopy' && 'copied' in state) return { value: { value: { shape: 'pair-copy-1', value: state.copied }, version: 1 } }
+    if (key === 'keep' && 'keep' in state) return { value: { value: { shape: 'keep-1', value: state.keep }, version: 1 } }
     if (key === 'clock') return { value: { value: NOW, version: 1 } }
     return { value: { value: undefined, version: 1 } }
   })
@@ -325,6 +327,28 @@ test('after pairing on the shared relay, the Relay row offers a relay of your ow
   expect(await ui.find({ type: 'Text', text: 'Shared, experimental' })).toBeTruthy()
   expect((await ui.find({ key: 'relay-own' }))?.props).toMatchObject({ variant: 'primary' })
   expect(await ui.find({ key: 'relay-change' })).toBeFalsy()
+  await ui.unmount()
+})
+
+test('once a phone is paired the pane asks whether to keep this computer reachable, on any relay, with a key of its own', PANE_TIMEOUT, async ($, on) => {
+seed(on, { step: 'done', phone: 'iPhone' }, { phones: PHONES, keep: { step: 'idle', isOn: false, isRunning: false },
+    relay: { kind: 'own', host: 'afar.example.dev', level: 'ok' } })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Text', text: KEEP_OFFER })).toBeTruthy()
+  const yes = await ui.find({ key: 'keep-offer' })
+  expect(yes?.props).toMatchObject({ variant: 'primary', hotkey: 'y' })
+  // An Enter left over from typing the code must not turn it on.
+  expect(yes?.props.autoFocus).toBeFalsy()
+  expect(await ui.find({ key: 'keep-on' })).toBeFalsy()
+  await ui.unmount()
+})
+
+test('a computer already kept reachable is not asked again after pairing', PANE_TIMEOUT, async ($, on) => {
+  seed(on, { step: 'done', phone: 'iPhone' }, { phones: PHONES, keep: { step: 'idle', isOn: true, isRunning: true } })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Text', text: KEEP_OFFER })).toBeFalsy()
+  expect(await ui.find({ key: 'keep-offer' })).toBeFalsy()
+  expect(await ui.find({ type: 'Text', text: 'On · your devices reach this computer whenever it is on' })).toBeTruthy()
   await ui.unmount()
 })
 

@@ -64,6 +64,10 @@ export const KEEP_OFF_QUESTION = 'Afar will remove the background Claude Code it
   'computer only while a Claude Code session is open. Turn it off?'
 const BY_TASK = 'In Claude Desktop it registered through a one-time scheduled task that removes itself.'
 
+/** Said once a phone is paired and keep-on is off: nobody should find out from a phone that shows no computer. */
+const OFFER_KEEP = ' The phone reaches this computer only while a Claude Code session is open here. Offer to keep it reachable ' +
+  'with every session closed, and call afar_keep_on if they say yes.'
+
 /** Said after keep-on is on: Afar keeps nobody's computer awake. */
 const STAY_AWAKE = ' Tell the person to keep the computer awake and plugged in: Afar does not stop sleep, and a sleeping ' +
   'computer cannot be reached.'
@@ -91,7 +95,7 @@ export async function serveSetupTool($: EngineInterface, name: SetupToolName, de
 /** Runs one tool that needs the person; each is a function of its own, as the engine follows `$` only into those. */
 function runTool($: EngineInterface, name: Exclude<SetupToolName, 'afar_status' | 'afar_doctor'>, pane: SetupPane): Promise<Reply> {
   switch (name) {
-    case 'afar_pair_phone': return pairPhone(pane)
+    case 'afar_pair_phone': return pairPhone($, pane)
     case 'afar_keep_on': return turnKeepOn($, pane)
     case 'afar_keep_off': return turnKeepOff($, pane)
     case 'browser_connect': return connectChrome($)
@@ -127,7 +131,7 @@ function relayFirst(isSettingUp: boolean): Reply {
 }
 
 /** The pane on Pair; what Claude reads names the step, never the link in the QR or the code the phone shows. */
-async function pairPhone(pane: SetupPane): Promise<Reply> {
+async function pairPhone($: EngineInterface, pane: SetupPane): Promise<Reply> {
   const view = await pane.openPairing()
   if (view.step === 'choose-relay') return relayFirst(view.isSettingUp)
   if (view.step === 'failed') return { deny: `Afar could not show a pairing code: ${FAILURES[view.reason]}` }
@@ -135,7 +139,10 @@ async function pairPhone(pane: SetupPane): Promise<Reply> {
     return { result: `A phone (${view.phone}) has scanned the QR code. Ask the person to type the 6-digit code it shows into the ` +
       'Afar pane on this computer (where the pane has no field, /afar code followed by the digits). Do not ask them to tell you the code.' }
   }
-  if (view.step === 'done') return { result: `${view.phone} is paired with this computer.` }
+  if (view.step === 'done') {
+    const isKept = (await keepView($)).isOn
+    return { result: `${view.phone} is paired with this computer.` + (isKept ? '' : OFFER_KEEP) }
+  }
   const shown = view.step === 'scan'
     ? `The Afar pane on this computer shows a QR code for pairing, good for about ${minutesLeft(view.expiresAt)}.`
     : 'The Afar pane on this computer is open on its Pair tab and is still making the QR code.'

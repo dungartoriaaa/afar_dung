@@ -135,6 +135,27 @@ export function KeepRow(props: { els: ElementTable; keep: KeepView; actions: Kee
   )
 }
 
+export const KEEP_OFFER = 'Keep it reachable when Claude Code is closed?'
+
+/**
+ * The same choice right after a phone is paired, as one question with its yes:
+ * without it the phone loses this computer when the last session closes. The
+ * yes has its own key and no focus, so an Enter left over from typing the code
+ * never turns it on.
+ */
+export function KeepOffer(props: { els: ElementTable; keep: KeepView; actions: KeepActions; look: Look }): RenderElement {
+  const { els, keep, actions, look } = props
+  const { Box, Text, Button } = els
+  if (keep.isOn || keep.step === 'working' || keep.note) return <KeepRow {...props} />
+  return (
+    <Box flexDirection="column" gap={1}>
+      <Text {...look.strong}>{KEEP_OFFER}</Text>
+      <Text {...look.dim}>{KEEP_ASK}</Text>
+      <Button key="keep-offer" hotkey="y" variant="primary" onPress={actions.onConfirm}>Turn on</Button>
+    </Box>
+  )
+}
+
 /** When the phone was added, and how, for one paired by a link with no code typed here. */
 function added(phone: PairedPhone): string {
   return (phone.isByLink ? 'paired by link ' : 'added ') + day(phone.addedAt)
