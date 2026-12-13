@@ -54,6 +54,7 @@ import { LimitNotice } from "../ui/thread/LimitNotice";
 import { OpeningNotice } from "../ui/thread/OpeningNotice";
 import { ThreadRows } from "../ui/thread/ThreadRows";
 import { threadScroll, type RowLocator } from "../ui/thread/thread-scroll";
+import { stopReading } from "../ui/thread/read-aloud";
 import { OpenRowsContext, openRows } from "../ui/thread/open-rows";
 import { newMessages } from "../model/thread-place";
 import { ThreadTitle } from "../ui/thread/ThreadTitle";
@@ -116,6 +117,7 @@ export function Thread(props: { sessionId: string }) {
     remote.conversations().conversations.find(c => c.sessionId === props.sessionId)?.usedAt ?? 0);
   createEffect(() => markSeenIn(seenRoom, props.sessionId, lookedAt()));
   onCleanup(() => markSeenIn(seenRoom, props.sessionId, untrack(lookedAt)));
+  onCleanup(stopReading);
   // And on the person's other devices: the computer keeps how far it was seen, by its own clock.
   createEffect(() => {
     const at = session()?.activeAt;

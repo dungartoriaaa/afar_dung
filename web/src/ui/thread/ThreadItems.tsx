@@ -8,6 +8,7 @@ import { WorkingMark } from "../Mark";
 import { Icon } from "../Icon";
 import { SendMark } from "./SendMark";
 import { copyText } from "./copy-text";
+import { canReadAloud, readAloud, reading, stopReading, voiceless } from "./read-aloud";
 import { ChangesCard } from "./ChangesCard";
 import { SentFilesCard } from "./SentFilesCard";
 import { TaskCard } from "./TaskCard";
@@ -560,11 +561,12 @@ function Fold(props: { item: FoldItem; computer: string }) {
   );
 }
 
-/** After a turn's last words: copy them, and the time they came when this phone saw it. */
+/** After a turn's last words: copy them, hear them, and the time they came when this phone saw it. */
 function TurnEnd(props: { item: TurnEndItem }) {
   const [isCopied, setCopied] = createSignal(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(timer));
+  const isReading = () => reading() === props.item.id;
   const copy = () => {
     void copyText(props.item.text).then(isDone => {
       if (!isDone) return;
@@ -578,6 +580,17 @@ function TurnEnd(props: { item: TurnEndItem }) {
       <button type="button" class="turn-copy" aria-label={isCopied() ? t("thread.copied") : t("thread.copy")} onClick={copy}>
         <Icon name={isCopied() ? "check" : "copy"} size={15} />
       </button>
+      <Show when={canReadAloud()}>
+        <button
+          type="button" class="turn-copy" classList={{ on: isReading() }} aria-label={isReading() ? t("thread.stopReading") : t("thread.readAloud")}
+          onClick={() => isReading() ? stopReading() : readAloud(props.item.id, props.item.text)}
+        >
+          <Icon name={isReading() ? "stopCircle" : "speakerHigh"} size={15} />
+        </button>
+      </Show>
+      <Show when={voiceless() === props.item.id}>
+        <span class="turn-time" role="status">{t("thread.noVoice")}</span>
+      </Show>
       <Show when={props.item.isTimed}>
         <span class="turn-time tabular">{clockTime(props.item.at)}</span>
       </Show>

@@ -59,6 +59,7 @@ import camera from "@phosphor-icons/core/assets/regular/camera.svg?raw";
 import cameraSlash from "@phosphor-icons/core/assets/regular/camera-slash.svg?raw";
 import robot from "@phosphor-icons/core/assets/regular/robot.svg?raw";
 import shieldCheck from "@phosphor-icons/core/assets/regular/shield-check.svg?raw";
+import speakerHigh from "@phosphor-icons/core/assets/regular/speaker-high.svg?raw";
 import stopFill from "@phosphor-icons/core/assets/fill/stop-fill.svg?raw";
 import stopCircle from "@phosphor-icons/core/assets/regular/stop-circle.svg?raw";
 import arrowsInLine from "@phosphor-icons/core/assets/regular/arrows-in-line-vertical.svg?raw";
@@ -150,6 +151,7 @@ export const icons = {
   cameraSlash,
   shieldCheck,
   sidebar,
+  speakerHigh,
   stopCircle,
   stopFill,
   sun,

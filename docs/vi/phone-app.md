@@ -27,6 +27,7 @@ Câu trả lời hiện dần khi Claude viết. Mỗi lần gọi công cụ đ
 
 - **Tin nhắn cũ** được tải khi bạn cuộn lên, tối đa 100 tin mỗi lần, cả trong phiên đang chạy lẫn cuộc trò chuyện đã đóng. Vị trí đang đọc được giữ nguyên.
 - **Tải lại cuộc trò chuyện** bằng cách cuộn đến cuối, sau đó kéo dài lên trên qua tin mới nhất. Thao tác kéo ngắn gần ô soạn tin không tải lại.
+- **Nghe câu trả lời.** Chạm vào biểu tượng loa dưới câu trả lời để nghe đọc bằng đúng ngôn ngữ của nó, chạm lần nữa để dừng. Phần đọc bỏ qua các khối mã và chỉ dùng giọng có sẵn trên điện thoại, nên nội dung không gửi đi đâu.
 - **Lỗi và yêu cầu bị từ chối.** Nếu một lượt kết thúc do lỗi API, app hiển thị dòng báo lỗi màu đỏ của Claude Code với loại lỗi, mã trạng thái HTTP, chi tiết và gợi ý nếu lỗi có thể tự hết. Nếu yêu cầu bị từ chối, app hiển thị lý do và loại từ chối. Thông báo cũng dùng nguyên văn nội dung đó. Các dòng này chỉ xuất hiện khi bạn đang theo dõi phiên. Nếu mở lại cuộc trò chuyện sau đó, chúng sẽ không hiện.
 - **Đóng bảng** bằng cách vuốt xuống từ tay nắm, tiêu đề hoặc vùng không cuộn được, như trên iOS.
 

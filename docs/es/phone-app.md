@@ -27,6 +27,7 @@ Las respuestas aparecen a medida que Claude escribe. Puedes tocar el paso de una
 
 - **Mensajes anteriores.** Desplázate hacia arriba para cargarlos en grupos de hasta 100. Funciona tanto en las sesiones activas como en las conversaciones cerradas y se conserva tu posición de lectura.
 - **Recargar la conversación.** Desde el final del hilo, haz un gesto largo hacia arriba, más allá del último mensaje. Un gesto corto cerca del cuadro de mensaje no recarga nada.
+- **Escuchar una respuesta.** Toca el altavoz que hay debajo de una respuesta para oírla en su idioma y vuelve a tocarlo para parar. Se salta los bloques de código y solo usa las voces guardadas en el teléfono, así que el texto no sale de él.
 - **Errores y rechazos.** Si un turno termina con un error de la API, verás la línea roja de Claude Code con el tipo de error, el estado HTTP y los detalles que da Claude Code. Si el problema puede resolverse solo, verás también una indicación. Si se rechaza una solicitud, aparecen la explicación y la categoría del rechazo. La notificación usa el mismo texto. Estas líneas solo se ven en vivo y no aparecen al cargar la conversación más tarde.
 - **Cerrar un panel.** Desliza el dedo hacia abajo desde el tirador, el título o cualquier zona del panel que no se desplace, igual que en iOS.
 

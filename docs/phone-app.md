@@ -27,6 +27,7 @@ Replies stream in as Claude writes them. Each tool step shows what it did; tap o
 
 - **Older messages** load as you scroll up, up to 100 at a time, for live sessions and closed conversations alike. Your reading position stays where it was.
 - **Reload the thread** with a long pull up past the newest message, from a thread already resting at its end. A short drag near the message box does nothing.
+- **Hear an answer.** Tap the speaker under an answer to have it read aloud in its own language, and tap again to stop. It skips code blocks and uses only voices stored on the phone, so the text goes nowhere else.
 - **Errors and refusals.** A turn that ends on an API error shows Claude Code's red error line: the kind of error, its HTTP status and the details Claude Code gives, with a hint when the error may clear on its own. A refused request shows the refusal's explanation and category. The same words go in the notification. These lines show only while you follow the session: a thread loaded again later does not show them.
 - **Sheets** close with a swipe down from their grabber, title or any part that does not scroll, as on iOS.
 

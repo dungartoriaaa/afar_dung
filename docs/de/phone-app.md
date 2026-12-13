@@ -27,6 +27,7 @@ Du siehst Claudes Antworten schon beim Schreiben. Jeder Tool-Schritt zeigt, was 
 
 - **Ältere Nachrichten** werden beim Hochscrollen nachgeladen, bis zu 100 auf einmal. Das gilt auch für geschlossene Unterhaltungen. Deine Leseposition bleibt erhalten.
 - **Unterhaltung neu laden:** Scrolle bis zur neuesten Nachricht. Ziehe von dort aus weit nach oben, über das Ende hinaus. Eine kurze Bewegung am Eingabefeld löst kein Neuladen aus.
+- **Antwort anhören:** Tippe auf den Lautsprecher unter einer Antwort, um sie in ihrer Sprache vorlesen zu lassen, und noch einmal, um zu stoppen. Codeblöcke werden ausgelassen. Afar nutzt nur Stimmen, die auf dem Handy gespeichert sind, der Text wird also nirgendwohin gesendet.
 - **Fehler und abgelehnte Anfragen.** Endet ein Durchgang mit einem API-Fehler, erscheint die rote Fehlerzeile von Claude Code mit Fehlerart, HTTP-Status und den von Claude Code gelieferten Details. Wenn sich das Problem von selbst lösen könnte, steht ein Hinweis dabei. Bei einer abgelehnten Anfrage siehst du Begründung und Kategorie. Dieselbe Meldung erscheint in der Benachrichtigung. Die Fehlerzeilen siehst du nur live. Sie werden nicht erneut angezeigt, wenn du die Unterhaltung später lädst.
 - **Eingeblendete Ansichten** schließt du wie unter iOS mit einem Wisch nach unten. Setze am Griff, am Titel oder an einer Stelle an, die nicht scrollt.
 

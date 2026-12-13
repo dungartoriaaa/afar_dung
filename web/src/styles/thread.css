@@ -252,6 +252,9 @@ button.sent-photo:active { transform: scale(0.97); }
 @media (pointer: coarse) { .turn-copy::before { content: ""; position: absolute; inset: -6px; } }
 @media (hover: hover) { .turn-copy:hover { background: var(--fill); color: var(--ink-2); } }
 .turn-copy:active { transform: scale(0.9); }
+/* Two in a row: far enough apart that their 44 px tap areas do not overlap. */
+.turn-copy + .turn-copy { margin-left: 8px; }
+.turn-copy.on { color: var(--accent); }
 .turn-time { font-size: 0.75rem; }
 @keyframes row-open { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) {

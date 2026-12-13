@@ -27,6 +27,7 @@ As respostas aparecem à medida que o Claude escreve. Cada etapa mostra o que a 
 
 - **Mensagens antigas.** Role para cima para carregar até 100 por vez, tanto em sessões ao vivo quanto em conversas encerradas. O app mantém sua posição de leitura.
 - **Recarregar a conversa.** Quando chegar ao fim da conversa e a rolagem parar, faça um gesto longo para cima, ultrapassando a mensagem mais recente. Um gesto curto perto da caixa de mensagem não recarrega a conversa.
+- **Ouvir uma resposta.** Toque no alto-falante abaixo da resposta para ouvi-la no idioma dela e toque de novo para parar. A leitura pula os blocos de código e usa apenas vozes salvas no celular, então o texto não vai para nenhum outro lugar.
 - **Erros e recusas.** Quando um turno termina com um erro de API, aparece a linha vermelha do Claude Code com o tipo de erro, o status HTTP e os detalhes disponíveis. Quando o erro pode ser temporário, o app avisa. Se o Claude Code recusar um pedido, a sessão mostra a categoria e o motivo. A notificação traz o mesmo texto. Essas indicações só aparecem enquanto você acompanha a sessão ao vivo. Se você abrir a conversa mais tarde, elas não estarão lá.
 - **Fechar painéis.** Como no iOS, deslize para baixo a partir da alça, do título ou de uma área sem rolagem.
 

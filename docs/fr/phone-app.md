@@ -27,6 +27,7 @@ Les réponses s’affichent à mesure que Claude les écrit. Chaque appel d’ou
 
 - **Messages précédents.** Remontez dans le fil pour charger jusqu’à 100 messages à la fois, même dans une conversation fermée. Vous gardez votre position de lecture.
 - **Recharger le fil.** Une fois au dernier message, faites glisser le fil assez loin vers le haut. Un bref mouvement près de la zone de saisie ne déclenche rien.
+- **Écouter une réponse.** Touchez le haut-parleur sous une réponse pour l’entendre dans sa langue, puis touchez-le à nouveau pour arrêter. La lecture ignore les blocs de code et n’utilise que les voix enregistrées sur le téléphone : le texte n’est envoyé nulle part.
 - **Erreurs et refus.** Si le tour se termine par une erreur d’API, l’app affiche en rouge la ligne d’erreur de Claude Code avec le type d’erreur, le statut HTTP et les précisions fournies. Une indication apparaît si l’erreur peut se résoudre d’elle-même. Si Claude refuse une demande, l’app en affiche le motif et la catégorie. La notification reprend le même texte. Ces lignes sont visibles en direct uniquement. Elles n’apparaissent plus si vous rechargez le fil ultérieurement.
 - **Panneaux.** Comme sur iOS, faites glisser la poignée, le titre ou une zone fixe vers le bas pour fermer un panneau.
 
