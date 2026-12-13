@@ -16,7 +16,7 @@ import { mediaControls } from "./media";
 import type { RemoteClient, SessionView } from "./client";
 import type { PairedComputer } from "./device-store";
 import { DirectLink, type LinkKind, type RtcOut } from "./direct";
-import { isDirectOn, isTurnOn } from "./direct-prefs";
+import { isDirectOn, isTurnOn, lastLink } from "./direct-prefs";
 import { LinkState, leaseBlock } from "./link-state";
 import { forgetComputer, vapidKeyName } from "./forget";
 import { revokeSelf } from "./self-revoke";
@@ -494,7 +494,7 @@ export function createLiveClient(pairing: PairedComputer, snapshot: Snapshot | u
     },
     kind: setLinkKind,
     refused: why => setDirectOff(why),
-  }, { isEnabled: isDirectOn, turnServers: () => turnServers(paired) });
+  }, { isEnabled: isDirectOn, turnServers: () => turnServers(paired), lastLink: lastLink(room) });
   socket.start();
   direct.start();
   let isMoving = false;

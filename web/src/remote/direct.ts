@@ -69,6 +69,8 @@ export interface DirectOptions {
   turnServers(): Promise<RTCIceServer[]>;
   createPeer?(config: RTCConfiguration): RTCPeerConnection;
   now?(): number;
+  /** The link this phone last offered, kept past the page: a page ended without a goodbye is said goodbye for by the next. */
+  lastLink?: { read(): string | null; keep(linkId: string | null): void };
 }
 
 export class DirectLink {
@@ -130,7 +132,20 @@ export class DirectLink {
   /** The relay socket is up (ready) or down; offers travel through it. */
   relay(isReady: boolean): void {
     this.isRelayReady = isReady;
-    if (isReady) this.maybeDial();
+    if (!isReady) return;
+    this.endLeftover();
+    this.maybeDial();
+  }
+
+  /**
+   * The system ended the last page with its link open: the computer would go
+   * on answering there, unheard, until it finds the link silent.
+   */
+  private endLeftover() {
+    const left = this.options.lastLink?.read();
+    if (!left || left === this.linkId) return;
+    this.options.lastLink?.keep(null);
+    this.handlers.signal({ type: "rtc.bye", linkId: left, reason: "gone" });
   }
 
   /** The computer said something: it is awake, so an offer will be read. */
@@ -295,6 +310,7 @@ export class DirectLink {
     this.hasOffered = true;
     this.isRestarting = false;
     this.lateCandidates = [];
+    this.options.lastLink?.keep(linkId);
     this.handlers.signal({ type: "rtc.offer", linkId, sdp: pc.localDescription.sdp });
   }
 

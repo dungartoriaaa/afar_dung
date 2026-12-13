@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BLOCK_SIZE, type Envelope, type Marks } from "@afar/protocol";
 
-import { BACK_HEARD_MS, CONNECT_MS, DirectLink, GATHER_MS, HEARD_MS, REFUSED_MS, UNACCEPTED_MS, isReachable, type DirectHandlers, type LinkKind, type Outbound, type RtcOut } from "./direct";
+import { BACK_HEARD_MS, CONNECT_MS, DirectLink, GATHER_MS, HEARD_MS, REFUSED_MS, UNACCEPTED_MS, isReachable, type DirectHandlers, type DirectOptions, type LinkKind, type Outbound, type RtcOut } from "./direct";
 
 // A browser with just enough WebRTC for the link manager: a peer connection
 // that offers at once, and a channel the test opens, feeds and closes.
@@ -88,7 +88,7 @@ const B = 9 * BLOCK_SIZE;
 const envelope = (seq: number, ct = "sealed"): Outbound => ({ v: 1, room: "room", from: "phone", to: "computer", seq, iv: "iv", ct });
 const fromComputer = (seq: number): Envelope => ({ v: 1, room: "room", from: "computer", to: "phone", seq, iv: "iv", ct: "x" });
 
-function setup(isEnabled = () => true, turnServers: () => Promise<RTCIceServer[]> = async () => []) {
+function setup(isEnabled = () => true, turnServers: () => Promise<RTCIceServer[]> = async () => [], lastLink?: DirectOptions["lastLink"]) {
   const signals: RtcOut[] = [];
   const relayed: { seqs: number[]; isDurable: boolean }[] = [];
   const received: Envelope[] = [];
@@ -109,6 +109,7 @@ function setup(isEnabled = () => true, turnServers: () => Promise<RTCIceServer[]
     isEnabled,
     turnServers,
     createPeer: config => new FakePeer(config) as unknown as RTCPeerConnection,
+    lastLink,
   });
   links.push(link);
   return { link, signals, relayed, received, kinds, kept, dropped, setMarks: (m: Marks) => void (marks = m) };
@@ -159,6 +160,23 @@ describe("DirectLink", () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(t.signals).toMatchObject([{ type: "rtc.offer", sdp: expect.stringContaining("v=0") }]);
     expect(FakePeer.all[0]!.config.iceServers).toEqual([{ urls: ["stun:stun.cloudflare.com:3478", "stun:stun.l.google.com:19302"] }]);
+  });
+
+  it("says goodbye for a page that ended with its link open, once, and never to its own link", async () => {
+    let kept: string | null = null;
+    const lastLink = { read: () => kept, keep: (linkId: string | null) => void (kept = linkId) };
+    const first = await opened(setup(undefined, undefined, lastLink));
+    expect(kept).toBe(first.linkId);
+    // Its own relay comes back while the link is open: nothing to say.
+    first.link.relay(false);
+    first.link.relay(true);
+    expect(first.signals.some(s => s.type === "rtc.bye")).toBe(false);
+
+    const next = setup(undefined, undefined, lastLink);
+    next.link.start();
+    next.link.relay(true);
+    next.link.relay(true);
+    expect(next.signals).toEqual([{ type: "rtc.bye", linkId: first.linkId, reason: "gone" }]);
   });
 
   it("does not dial when the person turned direct off, and closes a link when they do", async () => {

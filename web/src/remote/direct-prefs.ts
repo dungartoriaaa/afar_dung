@@ -1,7 +1,8 @@
 import { createSignal } from "solid-js";
 
 // The direct link's two switches (docs/direct-link.md), for every computer this
-// phone pairs with. Small and read when a link starts, so localStorage.
+// phone pairs with, and the last link offered to each computer. Small and read
+// when a link starts, so localStorage.
 
 const DIRECT_KEY = "afar:direct";
 const TURN_KEY = "afar:turn";
@@ -38,3 +39,11 @@ export function setTurnOn(isOn: boolean): void {
   write(TURN_KEY, isOn ? "on" : null);
   setTurn(isOn);
 }
+
+const lastLinkKey = (room: string) => `afar:offered-link:${room}`;
+
+/** The link this phone last offered a computer (DirectOptions `lastLink`). */
+export const lastLink = (room: string) => ({
+  read: () => read(lastLinkKey(room)),
+  keep: (linkId: string | null) => write(lastLinkKey(room), linkId),
+});

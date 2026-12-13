@@ -1,5 +1,6 @@
 import { threadCache } from "./cache";
 import { deviceStore, type PairedComputer } from "./device-store";
+import { lastLink } from "./direct-prefs";
 import { forgetLinkPaired } from "./link-paired";
 import { LinkState } from "./link-state";
 import { Outbox } from "./outbox";
@@ -39,6 +40,7 @@ export function forgetLink(room: string): void {
   forgetRelayNotice(room);
   forgetLinkPaired(room);
   dropMove(room);
+  lastLink(room).keep(null);
 }
 
 /** Unpairs this phone from every computer it knows; true once none is left. */
