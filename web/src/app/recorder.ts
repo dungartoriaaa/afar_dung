@@ -8,6 +8,9 @@ import { RECORDING_MOST_MS, SAMPLE_RATE } from "../model/recording";
 export const canRecord = (): boolean =>
   typeof navigator.mediaDevices?.getUserMedia === "function" && typeof MediaRecorder !== "undefined" && typeof OfflineAudioContext !== "undefined";
 
+/** The longest the microphone stays open after a recording ended. */
+const LET_GO_MS = 500;
+
 export interface Recording {
   /** How loud it is now, 0 to 1. */
   level(): number;
@@ -43,9 +46,11 @@ export async function record(): Promise<Recording> {
   });
   const stop = () => {
     clearTimeout(limit);
-    if (recorder.state !== "inactive") recorder.stop();
-    letGo();
     meter.close();
+    if (recorder.state === "inactive") return letGo();
+    recorder.stop();
+    // The microphone goes once the browser has closed the file, as Safari takes a moment to; never later than this.
+    setTimeout(letGo, LET_GO_MS);
   };
   const limit = setTimeout(stop, RECORDING_MOST_MS);
   return {
