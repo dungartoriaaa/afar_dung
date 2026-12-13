@@ -8,6 +8,7 @@ export default {
   skip: "본문으로 건너뛰기",
   actions: { install: "설치하기", github: "GitHub에서 보기" },
   code: { copy: "복사", copied: "복사됨" },
+  viewer: { label: "이미지", enlarge: "확대", close: "닫기" },
   nav: {
     label: "페이지",
     language: "언어",

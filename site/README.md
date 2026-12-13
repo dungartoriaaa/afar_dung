@@ -15,7 +15,7 @@ A push to `main` that touches the site publishes it ([site.yml](../.github/workf
 | --- | --- |
 | `content/<lang>/` | The copy: one file per page, `ui.mjs` for shared words, `pictures.mjs` for pictures and their descriptions |
 | `src/` | The page shell, the sections a page is made of, and the readers for docs and pictures |
-| `client/` | The two small scripts in the pages: copy buttons, and the choice of language |
+| `client/` | The small scripts in the pages: copy buttons, the choice of language, and the viewer that opens a picture whole |
 | `styles/site.css` | All styles, with the phone app's colours |
 | `media/` | The preview picture and a smaller copy of the Chrome picture |
 | `verification.json` | The codes Google Search Console and Bing Webmaster Tools give to prove the site is ours. Empty means no tag |

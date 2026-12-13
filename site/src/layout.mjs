@@ -105,11 +105,22 @@ function footer(ctx) {
   );
 }
 
+/** Where client/viewer.js shows a picture whole. */
+function viewer(ctx) {
+  const { label, enlarge, close } = ctx.ui.viewer;
+  return join(
+    `<dialog class="viewer" aria-label="${escapeHtml(label)}"><div class="stage" tabindex="-1" autofocus></div><div class="bar">`,
+    `<button type="button" class="enlarge" aria-pressed="false" aria-label="${escapeHtml(enlarge)}">${icon("magnifying-glass-plus")}${icon("magnifying-glass-minus")}</button>`,
+    `<button type="button" class="close" aria-label="${escapeHtml(close)}">${icon("x")}</button>`,
+    "</div></dialog>",
+  );
+}
+
 export function layout(ctx, page, body) {
   return join(
     `<!doctype html>\n<html lang="${ctx.lang}"><head>`, head(ctx, page), "</head><body>",
     `<a class="skip" href="#main">${escapeHtml(ctx.ui.skip)}</a>`,
-    header(ctx, page), `<main id="main">${body}</main>`, footer(ctx),
+    header(ctx, page), `<main id="main">${body}</main>`, footer(ctx), viewer(ctx),
     `<script type="module">${ctx.script}</script>`,
     "</body></html>\n",
   );

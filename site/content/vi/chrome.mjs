@@ -92,7 +92,7 @@ export default {
         { docs: "Làm sao chọn profile Chrome cho Claude dùng?" },
         { docs: "Nhiều phiên Claude có dùng Chrome cùng lúc mà không lẫn tab không?" },
         { docs: "Afar có dùng được với Microsoft Edge hay Brave không?" },
-        { q: "Làm sao ngăn Claude thực hiện thao tác rủi ro trong trình duyệt?", a: "Claude được dặn để mật khẩu, mã dùng một lần và số thẻ cho bạn tự điền. Bật **Chế độ cẩn thận** cho profile để chính Afar cũng chặn các trường này, và hỏi trước khi Claude mở trang web mới hoặc nhấn nút thanh toán, gửi hay xóa. Trong cửa sổ bật lên của tiện ích có nút dừng Claude ngay trên trình duyệt đó." },
+        { docs: "Làm sao ngăn Claude thực hiện thao tác rủi ro trong trình duyệt?" },
       ],
     },
     { type: "guides" },

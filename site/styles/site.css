@@ -484,6 +484,114 @@ code {
   width: 100%;
 }
 
+/* Every picture opens whole. The wide ones, whose text is small on a phone, say so in a corner there. */
+.picture {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+}
+
+.picture:focus-visible {
+  outline-offset: -2px;
+}
+
+.picture > .icon {
+  display: none;
+}
+
+@media (hover: none) {
+  .picture > .icon {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: block;
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--hair-2);
+  }
+}
+
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr);
+}
+
+.viewer::backdrop {
+  background: var(--bg);
+}
+
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.bar {
+  display: flex;
+  order: -1;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 4px;
+}
+
+.bar button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.enlarge[aria-pressed="false"] .icon + .icon,
+.enlarge[aria-pressed="true"] .icon:first-child {
+  display: none;
+}
+
+/* Automatic margins keep a small picture centred and every edge of a large one within reach. */
+.stage {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: 0;
+}
+
+.stage img {
+  flex: none;
+  max-width: none;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--hair-2);
+  cursor: zoom-in;
+}
+
+/* A phone on its side has no height to spare: the buttons stand beside the picture. */
+@media (max-height: 480px) {
+  .viewer[open] {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 56px;
+  }
+
+  .bar {
+    order: 0;
+    flex-direction: column-reverse;
+  }
+}
+
 /* A picture with light screens only steps back a little on a dark page. */
 @media (prefers-color-scheme: dark) {
   .wide img:not(source ~ img),
@@ -524,7 +632,8 @@ code {
   line-height: 1.12;
 }
 
-/* The computer runs off the page; the phone stands in front of it. */
+/* On a wide screen the computer runs off the page and the phone stands in front of it.
+   Where the two share less room, each is shown whole (see Smaller screens). */
 .desk {
   position: relative;
   height: clamp(500px, 46vw, 590px);
@@ -1044,6 +1153,28 @@ h2 + .intro,
 /* Smaller screens */
 
 @media (max-width: 1160px) {
+  .hero-desk .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(20px, 4vw, 48px);
+    height: auto;
+  }
+
+  .desk .window,
+  .desk .phone {
+    position: static;
+    width: auto;
+  }
+
+  .desk .phone {
+    order: -1;
+  }
+
   .site-header .links {
     display: none;
   }
@@ -1073,19 +1204,6 @@ h2 + .intro,
   .steps {
     gap: 24px;
     margin-top: 40px;
-  }
-
-  .desk {
-    height: 480px;
-  }
-
-  .desk .window {
-    left: 24%;
-    width: 760px;
-  }
-
-  .desk .phone {
-    width: 215px;
   }
 
   .nodes li {
@@ -1179,6 +1297,15 @@ h2 + .intro,
     display: none;
   }
 
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desk .phone {
+    justify-self: center;
+    width: 230px;
+  }
+
   .code {
     display: block;
   }
@@ -1203,13 +1330,6 @@ h2 + .intro,
 
   .shell .phone {
     margin-top: 96px;
-  }
-
-  /* The popup and the phone are what the picture is about; the page behind them can go. */
-  .wide img:not(source ~ img) {
-    aspect-ratio: 1.12;
-    object-fit: cover;
-    object-position: right;
   }
 
   .pair,

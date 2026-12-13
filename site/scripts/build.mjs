@@ -73,7 +73,7 @@ export async function build(dist) {
     touchIcon: assets.copy("assets", join(ROOT, "web/public/apple-touch-icon.png")),
     social: { ...social, url: ORIGIN + social.url },
     css: [...sans, ...mono].map(font => font.css).join("") + minifyCss(readText(SITE, "styles/site.css")),
-    script: minifyJs(readText(SITE, "client/page.js")),
+    script: ["page.js", "viewer.js"].map(name => minifyJs(readText(SITE, "client", name))).join("\n"),
     languageScript: minifyJs(readText(SITE, "client/language.js")),
     verification: JSON.parse(readText(SITE, "verification.json")),
   };

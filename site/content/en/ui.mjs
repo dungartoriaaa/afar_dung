@@ -8,6 +8,7 @@ export default {
   skip: "Skip to content",
   actions: { install: "Install", github: "View on GitHub" },
   code: { copy: "Copy", copied: "Copied" },
+  viewer: { label: "Picture", enlarge: "Enlarge", close: "Close" },
   nav: {
     label: "Pages",
     language: "Language",

@@ -8,6 +8,7 @@ export default {
   skip: "Đến nội dung chính",
   actions: { install: "Cài đặt", github: "Xem trên GitHub" },
   code: { copy: "Sao chép", copied: "Đã chép" },
+  viewer: { label: "Ảnh", enlarge: "Phóng to", close: "Đóng" },
   nav: {
     label: "Các trang",
     language: "Ngôn ngữ",

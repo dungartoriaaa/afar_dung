@@ -8,6 +8,7 @@ export default {
   skip: "跳到正文",
   actions: { install: "安装", github: "在 GitHub 上查看" },
   code: { copy: "复制", copied: "已复制" },
+  viewer: { label: "图片", enlarge: "放大", close: "关闭" },
   nav: {
     label: "页面",
     language: "语言",

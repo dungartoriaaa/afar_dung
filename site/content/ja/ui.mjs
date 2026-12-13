@@ -8,6 +8,7 @@ export default {
   skip: "本文へ移動",
   actions: { install: "インストール", github: "GitHub で見る" },
   code: { copy: "コピー", copied: "コピーしました" },
+  viewer: { label: "画像", enlarge: "拡大", close: "閉じる" },
   nav: {
     label: "ページ",
     language: "言語",

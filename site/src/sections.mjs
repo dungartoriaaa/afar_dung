@@ -19,19 +19,21 @@ function code(ctx, source, { canCopy = true } = {}) {
   );
 }
 
-/** A picture that follows the browser's light or dark theme when it has both, with its own crop for phones when it has one. */
-function picture(ctx, name, { eager = false, sizes } = {}) {
+/** A picture that follows the browser's light or dark theme when it has both, with its own crop for phones when it has one. A tap opens it whole (client/viewer.js); a wide one says so on touch screens. */
+function picture(ctx, name, { eager = false, isWide = false, sizes } = {}) {
   const { light, dark, large, narrow, narrowDark, alt } = ctx.picture(name);
+  const whole = large ?? light;
   const source = (image, media) => image && `<source media="${media}" srcset="${image.url}" width="${image.width}" height="${image.height}">`;
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
   const srcset = large ? ` srcset="${light.url} ${light.width}w, ${large.url} ${large.width}w" sizes="${sizes}"` : "";
   return join(
+    `<a class="picture" href="${whole.url}"${dark ? ` data-dark="${dark.url}"` : ""} data-width="${whole.width}" data-height="${whole.height}">`,
     "<picture>",
     source(narrowDark, "(max-width: 480px) and (prefers-color-scheme: dark)"),
     source(narrow, "(max-width: 480px)"),
     source(dark, "(prefers-color-scheme: dark)"),
     `<img src="${light.url}"${srcset} width="${light.width}" height="${light.height}" alt="${escapeHtml(alt)}" ${load} decoding="async">`,
-    "</picture>",
+    "</picture>", isWide && icon("arrows-out"), "</a>",
   );
 }
 
@@ -49,7 +51,7 @@ function pageTitle(ctx, title) {
 
 /** The pictures beside a page's title. */
 const VISUALS = {
-  desk: (ctx, { desktop, phone: name }) => join('<div class="desk"><div class="window">', picture(ctx, desktop, { eager: true }), "</div>", phone(ctx, name, { eager: true }), "</div>"),
+  desk: (ctx, { desktop, phone: name }) => join('<div class="desk"><div class="window">', picture(ctx, desktop, { eager: true, isWide: true }), "</div>", phone(ctx, name, { eager: true }), "</div>"),
   pair: (ctx, { phones }) => join('<div class="pair">', phones.map((name, i) => phone(ctx, name, { eager: i === 0 })), "</div>"),
   shell: (ctx, { command, phone: name }) => join('<div class="shell">', code(ctx, command, { canCopy: false }), phone(ctx, name, { eager: true }), "</div>"),
 };
@@ -66,7 +68,7 @@ function hero(ctx, s) {
     `<a class="button quiet" href="${ctx.repo}">${icon("github-logo")}${escapeHtml(github)}</a>`,
     "</p></div>",
     s.visual.kind === "wide"
-      ? `<figure class="wide">${picture(ctx, s.visual.name, { eager: true, sizes: "(min-width: 1240px) 1160px, 94vw" })}</figure>`
+      ? `<figure class="wide">${picture(ctx, s.visual.name, { eager: true, isWide: true, sizes: "(min-width: 1240px) 1160px, 94vw" })}</figure>`
       : VISUALS[s.visual.kind](ctx, s.visual),
     "</div></section>",
   );
@@ -105,7 +107,7 @@ function showcase(ctx, s) {
   return join(
     '<section class="showcase"><div class="wrap">',
     `<div class="intro"><h2>${escapeHtml(s.title)}</h2>${paragraphs(ctx, s.body)}</div>`,
-    `<figure class="wide">${picture(ctx, s.picture, { sizes: "(min-width: 1240px) 1160px, 94vw" })}</figure>`,
+    `<figure class="wide">${picture(ctx, s.picture, { isWide: true, sizes: "(min-width: 1240px) 1160px, 94vw" })}</figure>`,
     `<ul class="points">${s.points.map(p => `<li>${icon(p.icon)}<div><h3>${escapeHtml(p.title)}</h3><p>${text(ctx, p.body)}</p></div></li>`).join("")}</ul>`,
     s.more && `<p class="more">${text(ctx, s.more)}</p>`,
     "</div></section>",

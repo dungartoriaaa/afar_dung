@@ -61,7 +61,7 @@ test("each page names itself, its other languages and its picture", () => {
 
 test("links, pictures, fonts and anchors lead somewhere", () => {
   for (const { path, html } of [...pages, { path: "/404.html", html: readFileSync(fileOf("/404.html"), "utf8") }]) {
-    const targets = [...all(html, /(?:href|src)="([^"]+)"/g), ...all(html, /srcset="([^"]+)"/g).flatMap(set => set.split(", ").map(entry => entry.split(" ")[0])), ...all(html, /url\(([^)]+)\)/g)];
+    const targets = [...all(html, /(?:href|src)="([^"]+)"/g), ...all(html, /data-dark="([^"]+)"/g), ...all(html, /srcset="([^"]+)"/g).flatMap(set => set.split(", ").map(entry => entry.split(" ")[0])), ...all(html, /url\(([^)"]+)\)/g)];
     for (const target of targets) {
       const [address, hash] = target.replace(ORIGIN + BASE, BASE).split("#");
       if (address.startsWith("http")) continue;
@@ -96,6 +96,14 @@ test("pictures have a size and words for people who cannot see them", () => {
       assert.match(image, / width="\d+" height="\d+" /, path);
       assert.ok(/alt="([^"]{20,})"/.test(image), `${path}: ${image}`);
     }
+  }
+});
+
+test("every picture opens whole, with and without the script", () => {
+  for (const { path, html } of pages) {
+    const body = one(html, /<main id="main">([\s\S]*)<\/main>/g);
+    assert.equal(all(body, /<a class="picture" href="([^"]+)"[^>]*><picture>/g).length, all(body, /(<img )/g).length, path);
+    assert.equal(all(html, /(<dialog class="viewer")/g).length, 1, path);
   }
 });
 

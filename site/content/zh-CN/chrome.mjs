@@ -92,7 +92,7 @@ export default {
         { docs: "怎么指定 Claude 使用哪个 Chrome 个人资料？" },
         { docs: "多个 Claude 会话同时用 Chrome，标签页会混在一起吗？" },
         { docs: "Afar 支持 Microsoft Edge 或 Brave 吗？" },
-        { q: "怎么阻止 Claude 在浏览器里执行有风险的操作？", a: "Afar 要求 Claude 把密码、一次性验证码和卡号留给你自己填写。为个人资料开启**谨慎模式**后，Afar 自身也会拒绝填写这些栏位，并在 Claude 打开新网站或点击付款、发送、删除按钮前先询问你。扩展弹窗里还有一个按钮，可以立即停止 Claude 在这个浏览器中的操作。" },
+        { docs: "怎么阻止 Claude 在浏览器里执行有风险的操作？" },
       ],
     },
     { type: "guides" },
