@@ -25,7 +25,7 @@
   <img src="../../docs/media/screens/hero.png" width="100%" alt="桌面浏览器和手机上的 Afar 显示 DEV-LAPTOP 上的同一个 Claude Code 会话。任务清单已完成 2 项，共 4 项，src/cart.ts 已修改，npm run migrate:dev 正在等待审批。提示为“运行此命令？”，可选“是”“是，以后不再询问”或“否”。">
 </picture>
 
-**[快速上手](#快速上手)** · [远程操控](#用手机远程操控) · [Chrome](#让-claude-在你的-chrome-里工作) · [隐私](#隐私与安全) · [文档](../zh-CN/README.md) · [常见问题](#常见问题)
+**[快速上手](#快速上手)** · [远程操控](#用手机远程操控) · [Chrome](#让-claude-在你的-chrome-里工作) · [隐私](#隐私与安全) · [文档](../zh-CN/README.md) · [常见问题](#常见问题) · [官网](https://nk-batman21.github.io/afar/zh-cn/)
 
 </div>
 

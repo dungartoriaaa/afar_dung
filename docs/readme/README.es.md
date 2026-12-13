@@ -25,7 +25,7 @@ No tienes que iniciar sesión en el teléfono ni volver a hacerlo en Chrome. Gra
   <img src="../../docs/media/screens/hero.png" width="100%" alt="Afar en un navegador de escritorio y en un teléfono. Ambos muestran la misma sesión de Claude Code en DEV-LAPTOP, con dos de cuatro tareas completadas, una edición en src/cart.ts y la pregunta ¿Ejecutar este comando? para npm run migrate:dev, con las opciones Sí, Sí y no volver a preguntar, y No.">
 </picture>
 
-**[Primeros pasos](#primeros-pasos)** · [Control remoto](#control-remoto-desde-tu-teléfono) · [Chrome](#claude-en-tu-propio-chrome) · [Privacidad](#privacidad-y-seguridad) · [Documentación](../es/README.md) · [Preguntas frecuentes](#preguntas-frecuentes)
+**[Primeros pasos](#primeros-pasos)** · [Control remoto](#control-remoto-desde-tu-teléfono) · [Chrome](#claude-en-tu-propio-chrome) · [Privacidad](#privacidad-y-seguridad) · [Documentación](../es/README.md) · [Preguntas frecuentes](#preguntas-frecuentes) · [Sitio web](https://nk-batman21.github.io/afar/es/)
 
 </div>
 

@@ -25,7 +25,7 @@ No new logins on your phone or in Chrome. End-to-end encrypted, free and open so
   <img src="docs/media/screens/hero.png" width="100%" alt="Afar in a desktop browser and on a phone, both showing the same Claude Code session on DEV-LAPTOP: a checklist two of four done, an edited src/cart.ts, and the question Run this command? for npm run migrate:dev, with Yes, Yes and don't ask again, and No.">
 </picture>
 
-**[Get started](#get-started)** · [Remote control](#remote-control-from-your-phone) · [Chrome](#claude-in-your-real-chrome) · [Privacy](#privacy-and-security) · [Docs](docs/README.md) · [FAQ](#faq)
+**[Get started](#get-started)** · [Remote control](#remote-control-from-your-phone) · [Chrome](#claude-in-your-real-chrome) · [Privacy](#privacy-and-security) · [Docs](docs/README.md) · [FAQ](#faq) · [Website](https://nk-batman21.github.io/afar/)
 
 </div>
 

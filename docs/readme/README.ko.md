@@ -25,7 +25,7 @@
   <img src="../../docs/media/screens/hero.png" width="100%" alt="데스크톱 브라우저와 휴대폰에서 연 Afar. 양쪽 모두 DEV-LAPTOP의 같은 Claude Code 세션을 보여 준다. 네 항목 중 두 개를 마친 체크리스트와 수정된 src/cart.ts가 보인다. npm run migrate:dev에 대한 ‘이 명령어를 실행할까요?’라는 질문에는 ‘예’, ‘예, 다시 묻지 않기’, ‘아니요’가 있다.">
 </picture>
 
-**[시작하기](#시작하기)** · [원격 제어](#휴대폰에서-원격-제어하기) · [Chrome](#평소-쓰는-chrome에서-claude-사용하기) · [개인정보 보호](#개인정보-보호와-보안) · [문서](../ko/README.md) · [자주 묻는 질문](#자주-묻는-질문)
+**[시작하기](#시작하기)** · [원격 제어](#휴대폰에서-원격-제어하기) · [Chrome](#평소-쓰는-chrome에서-claude-사용하기) · [개인정보 보호](#개인정보-보호와-보안) · [문서](../ko/README.md) · [자주 묻는 질문](#자주-묻는-질문) · [웹사이트](https://nk-batman21.github.io/afar/ko/)
 
 </div>
 

@@ -11,6 +11,7 @@ Afar has four parts that talk through one encrypted protocol.
 | [`packages/protocol/`](../../packages/protocol/README.md) | Message types and encryption shared by all of them (WebCrypto only) |
 | [`extension/`](../../extension/README.md) | Afar Browser Link, the Chrome extension behind `/afar chrome` |
 | [`net/`](../../net/) | The Tailscale side of the relay on your own computer |
+| [`site/`](../../site/README.md) | The landing pages at nk-batman21.github.io/afar, built as static files |
 | `scripts/` | Server setup (`afar-server.sh`) and the team relay installer (`afar-team-relay.sh`) |
 
 ## Read next

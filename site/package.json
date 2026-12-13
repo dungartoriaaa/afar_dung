@@ -1,0 +1,18 @@
+{
+  "name": "@afar/site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Afar's landing pages, built as static files for GitHub Pages",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "capture": "node scripts/capture-screens.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@phosphor-icons/core": "2.1.1"
+  }
+}

@@ -25,7 +25,7 @@ Pas besoin de vous identifier sur le téléphone ni de vous reconnecter dans Chr
   <img src="../../docs/media/screens/hero.png" width="100%" alt="Afar dans un navigateur de bureau et sur un téléphone. Les deux affichent la même session Claude Code sur DEV-LAPTOP avec deux tâches cochées sur quatre, une modification de src/cart.ts et la question « Exécuter cette commande ? » pour npm run migrate:dev. Les choix sont « Oui », « Oui, et ne plus demander » et « Non ».">
 </picture>
 
-**[Premiers pas](#premiers-pas)** · [Contrôle à distance](#piloter-claude-code-depuis-votre-téléphone) · [Chrome](#claude-dans-votre-propre-chrome) · [Confidentialité](#confidentialité-et-sécurité) · [Documentation](../fr/README.md) · [FAQ](#faq)
+**[Premiers pas](#premiers-pas)** · [Contrôle à distance](#piloter-claude-code-depuis-votre-téléphone) · [Chrome](#claude-dans-votre-propre-chrome) · [Confidentialité](#confidentialité-et-sécurité) · [Documentation](../fr/README.md) · [FAQ](#faq) · [Site web](https://nk-batman21.github.io/afar/fr/)
 
 </div>
 

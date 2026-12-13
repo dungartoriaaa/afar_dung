@@ -25,7 +25,7 @@ Sem login no celular e sem novo login no Chrome. Gratuito e de código aberto, c
   <img src="../../docs/media/screens/hero.png" width="100%" alt="O Afar no navegador do computador e no celular, ambos na mesma sessão do Claude Code em DEV-LAPTOP. Na tela, dois de quatro itens da lista de tarefas estão concluídos, o arquivo src/cart.ts foi alterado e a pergunta Executar este comando? aparece para npm run migrate:dev, com as opções Sim, Sim e não perguntar de novo e Não.">
 </picture>
 
-**[Primeiros passos](#primeiros-passos)** · [Controle remoto](#controle-remoto-pelo-celular) · [Chrome](#claude-no-chrome-que-você-já-usa) · [Privacidade](#privacidade-e-segurança) · [Documentação](../pt-BR/README.md) · [Perguntas frequentes](#perguntas-frequentes)
+**[Primeiros passos](#primeiros-passos)** · [Controle remoto](#controle-remoto-pelo-celular) · [Chrome](#claude-no-chrome-que-você-já-usa) · [Privacidade](#privacidade-e-segurança) · [Documentação](../pt-BR/README.md) · [Perguntas frequentes](#perguntas-frequentes) · [Site](https://nk-batman21.github.io/afar/pt-br/)
 
 </div>
 

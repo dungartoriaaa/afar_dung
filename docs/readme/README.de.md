@@ -25,7 +25,7 @@ Keine zusätzliche Anmeldung auf dem Handy oder in Chrome. Ende-zu-Ende-verschl�
   <img src="../../docs/media/screens/hero.png" width="100%" alt="Afar im Desktop-Browser und auf dem Handy. Beide zeigen dieselbe Sitzung von Claude Code auf DEV-LAPTOP mit zwei von vier erledigten Punkten auf der Checkliste, der bearbeiteten Datei src/cart.ts und der Frage „Befehl ausführen?“ zu npm run migrate:dev. Zur Wahl stehen Ja, Ja und nicht erneut fragen sowie Nein.">
 </picture>
 
-**[Erste Schritte](#erste-schritte)** · [Fernsteuerung](#fernsteuerung-vom-handy) · [Chrome](#claude-in-deinem-chrome) · [Datenschutz](#datenschutz-und-sicherheit) · [Dokumentation](../de/README.md) · [FAQ](#faq)
+**[Erste Schritte](#erste-schritte)** · [Fernsteuerung](#fernsteuerung-vom-handy) · [Chrome](#claude-in-deinem-chrome) · [Datenschutz](#datenschutz-und-sicherheit) · [Dokumentation](../de/README.md) · [FAQ](#faq) · [Website](https://nk-batman21.github.io/afar/de/)
 
 </div>
 

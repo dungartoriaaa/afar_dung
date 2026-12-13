@@ -25,7 +25,7 @@ Không cần đăng nhập trên điện thoại hay đăng nhập lại trong C
   <img src="../../docs/media/screens/hero.png" width="100%" alt="Afar trên trình duyệt máy tính và trên điện thoại cùng hiển thị một phiên Claude Code trên DEV-LAPTOP. Hai trong bốn việc đã xong, file src/cart.ts vừa được sửa. Với lệnh npm run migrate:dev, câu hỏi “Chạy lệnh này?” có ba lựa chọn: Có, Có và không hỏi lại, Không.">
 </picture>
 
-**[Bắt đầu](#bắt-đầu)** · [Điều khiển từ xa](#điều-khiển-từ-xa-bằng-điện-thoại) · [Chrome](#dùng-claude-ngay-trong-chrome-của-bạn) · [Quyền riêng tư](#quyền-riêng-tư-và-bảo-mật) · [Tài liệu](../vi/README.md) · [Hỏi đáp](#câu-hỏi-thường-gặp)
+**[Bắt đầu](#bắt-đầu)** · [Điều khiển từ xa](#điều-khiển-từ-xa-bằng-điện-thoại) · [Chrome](#dùng-claude-ngay-trong-chrome-của-bạn) · [Quyền riêng tư](#quyền-riêng-tư-và-bảo-mật) · [Tài liệu](../vi/README.md) · [Hỏi đáp](#câu-hỏi-thường-gặp) · [Trang web](https://nk-batman21.github.io/afar/vi/)
 
 </div>
 

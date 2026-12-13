@@ -16,3 +16,5 @@ net/net
 net/net.exe
 net/afar-net
 net/afar-net.exe
+# the landing pages' screens, fetched from the media branch
+site/.screens/

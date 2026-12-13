@@ -4,6 +4,7 @@ packages:
   - web
   - plugin
   - extension
+  - site
 
 allowBuilds:
   esbuild: true
