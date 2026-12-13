@@ -27,14 +27,14 @@ For a server that someone uses only from a browser, with Claude Code kept runnin
 2. Sign in to it over SSH as that person, or from your own account run `sudo -iu <their user>`. Then run one command:
 
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/nk-batman21/afar/main/scripts/afar-server.sh -o afar-server.sh && sh afar-server.sh
+   curl -fsSL https://raw.githubusercontent.com/nk-batman21/afar/v0.1.0/scripts/afar-server.sh -o afar-server.sh &&
+     echo '7b8c411227da89200df34c6b8f31e32b0349032a3a9d60d6aa0a173b6375d921  afar-server.sh' | sha256sum -c - && sh afar-server.sh
    ```
 
-   That address follows `main`, so use it only to try things out. Once Afar publishes releases, take the script from a release tag and check it against the checksum published with that release before running it, so what runs is exactly what was released (`<tag>` and `<sha256>` from the release page):
+   That takes the script from release `v0.1.0` and checks it before running it. To try the newest script instead, take it from `main`:
 
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/nk-batman21/afar/<tag>/scripts/afar-server.sh -o afar-server.sh &&
-     echo '<sha256>  afar-server.sh' | sha256sum -c - && sh afar-server.sh
+   curl -fsSL https://raw.githubusercontent.com/nk-batman21/afar/main/scripts/afar-server.sh -o afar-server.sh && sh afar-server.sh
    ```
 
    With your team's own relay, add `--relay https://relay.example.com` ([below](#many-servers-one-relay)).
