@@ -80,7 +80,7 @@ async function switchCareful($: EngineInterface, state: BrowserState, on: boolea
   state.carefuls.delete(profile.instanceId)
   return on
     ? `Careful mode is on in Chrome profile ${profileName(profile)}: Afar asks before Claude uses a new site or clicks something that pays, sends, deletes or submits.`
-    : `Careful mode is off in Chrome profile ${profileName(profile)}: Claude decides on its own. Afar still never types into password, code or card fields.`
+    : `Careful mode is off in Chrome profile ${profileName(profile)}: Claude decides on its own. It is still told never to type into password, code or card fields.`
 }
 
 /** `/afar chrome forget <site> | <kind> on <host> | all`. */

@@ -10,8 +10,8 @@ export const STORE_URL = ''
 
 /** What Chrome's install warning means, said before the person adds the extension (ux.md, Flow 6). */
 export const WARNING_NOTE = 'Chrome warns that the extension can "Read and change all your data". ' +
-  'Afar acts only while a Claude Code session uses that profile, never types into password, code or card fields, ' +
-  'never closes or moves your own tabs, and its code is open. Turn on Careful mode in its toolbar popup if you want Afar ' +
+  'Afar acts only while a Claude Code session uses that profile, Claude is told to leave password, code and card fields to you, ' +
+  'your own tabs are never moved and closed only when you ask, and its code is open. Turn on Careful mode in its toolbar popup if you want Afar ' +
   'to ask before Claude uses a new site or clicks something that pays, sends or deletes.'
 
 /**

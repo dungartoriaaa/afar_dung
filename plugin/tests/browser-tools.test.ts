@@ -346,7 +346,7 @@ test('/afar chrome status shows each profile as connected or not, and sites; con
   ].join('\n'))
   // Switched from the computer: off, Claude decides.
   expect((await hooks.command(computer.$, 'chrome careful off')).text).toBe(
-    'Careful mode is off in Chrome profile Work: Claude decides on its own. Afar still never types into password, code or card fields.')
+    'Careful mode is off in Chrome profile Work: Claude decides on its own. It is still told never to type into password, code or card fields.')
   expect(work.careful.on).toBe(false)
   // Chrome closed: the session's profile still has its row, and the cause follows.
   computer.files.set(MANIFEST, '{}')
@@ -367,7 +367,7 @@ test('/afar chrome status shows each profile as connected or not, and sites; con
   expect(withHelper.ran).toEqual([['C:\\Tools\\afar-core.exe', 'register-native-host', '--extension-id', 'gcfojioapkaibnapagkmcmnhkikojpjf']])
   expect(connected).toContain('helper is registered')
   expect(connected).toContain('Load unpacked')
-  expect(connected).toContain('never types into password, code or card fields')
+  expect(connected).toContain('Claude is told to leave password, code and card fields to you')
   // A bare name could find a program in the project folder: never run.
   const relative = fakeComputer({ version: V, env: { AFAR_CORE_BIN: 'afar-core.exe' } })
   expect((await hooks.command(relative.$, 'chrome connect')).text).toContain('Set AFAR_CORE_BIN')
