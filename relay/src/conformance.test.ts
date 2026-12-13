@@ -220,7 +220,9 @@ describe.each(targets)("$name relay", target => {
       expect(rseq).toBeGreaterThan(queued[1].rseq)
       socket.send(JSON.stringify({ t: "ack", rseq: queued[1].rseq }))
       expect(await delivered).toEqual({ rseq, envelope: third })
-      expect(await (await api(target, base + "/poll", { auth: phone })).json()).toEqual({ ...empty, messages: [{ rseq, envelope: third }] })
+      // The ack travels on the socket, so a poll on another connection may overtake it for a moment.
+      await expect.poll(async () => (await api(target, base + "/poll", { auth: phone })).json(), { timeout: 3000 })
+        .toEqual({ ...empty, messages: [{ rseq, envelope: third }] })
       expect((await api(target, base + "/send", { body: { t: "ack", rseq }, auth: phone })).status).toBe(200)
       expect(await (await api(target, base + "/poll", { auth: phone })).json()).toEqual(empty)
     } finally { socket.close() }
