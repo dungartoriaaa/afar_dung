@@ -22,6 +22,10 @@ Sim. O Afar roda nas sessões do Claude Code tanto no terminal quanto no Claude 
 
 O Afar é gratuito e não tem plano próprio. Ele não acessa os dados de login, os tokens nem as chaves de API do Claude Code. Como roda dentro do Claude Code, um prompt enviado pelo celular usa as mesmas credenciais que seriam usadas se você o digitasse no computador.
 
+### Existe alternativa ao Remote Control do Claude Code?
+
+O Afar é uma. O Remote Control exige uma assinatura do Claude, não aceita chaves de API e funciona pela sua conta do Claude, então a sessão aparece em todos os aparelhos conectados a essa conta ([documentação do Claude Code](https://code.claude.com/docs/en/remote-control)). O Afar pareia o celular com um único computador usando um QR code e um código de 6 dígitos, sem login do Claude no celular. As mensagens têm criptografia de ponta a ponta e passam por um relay que você mesmo pode hospedar. Dá para usar os dois.
+
 ### Posso abrir uma sessão, enviar fotos ou usar comandos de barra pelo celular?
 
 Sim. Em **Nova sessão**, você escolhe a pasta, o modelo e o modo de permissão. O botão de mais permite anexar uma foto ou um arquivo. Digite `/` para ver os comandos nativos que funcionam no celular, além dos comandos e das skills que você ou o projeto definiram. Veja [O app no celular](phone-app.md).
@@ -55,6 +59,10 @@ Não. O computador só faz conexões de saída para um relay que encaminha as me
 ### Como fazer o Claude Code usar o Chrome em que já estou logado?
 
 Peça ao Claude “conecte meu Chrome” ou digite `/afar chrome connect`. Ative o **Modo do desenvolvedor** e carregue a extensão Afar Browser Link uma vez em cada perfil que pretende usar. O Claude passa a trabalhar nos sites em que você já fez login naquele perfil. Você não precisa entrar de novo nem criar uma conta na extensão. Veja [Chrome](chrome.md).
+
+### Existe alternativa ao Claude in Chrome que não peça outro login?
+
+Sim, o controle do Chrome pelo Afar. O Claude in Chrome exige um plano do Claude, e a extensão entra com a mesma conta do claude.ai usada no Claude Code ([documentação do Claude Code](https://code.claude.com/docs/en/chrome)). A extensão do Afar não tem conta: ela só se comunica com o Claude Code no mesmo computador e usa o perfil do Chrome que você indicar. Requer o Claude Code 2.1.328 ou mais recente.
 
 ### Como escolher o perfil do Chrome que o Claude vai usar?
 

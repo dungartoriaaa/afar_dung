@@ -22,6 +22,10 @@ Ja. Afar läuft in den Sitzungen von Claude Code im Terminal und in Claude Deskt
 
 Afar ist kostenlos und hat kein eigenes Abo. Es greift weder auf die Anmeldedaten von Claude Code noch auf Tokens oder API-Schlüssel zu. Afar läuft direkt in Claude Code. Für einen Prompt vom Handy verwendet Claude Code daher dieselbe Anmeldung wie bei einer Eingabe am Computer.
 
+### Gibt es eine Alternative zu Claude Code Remote Control?
+
+Afar ist eine. Remote Control setzt ein Claude-Abo voraus, unterstützt keine API-Schlüssel und läuft über dein Claude-Konto. Deshalb erscheint eine Sitzung auf allen Geräten, die dort angemeldet sind ([Dokumentation von Claude Code](https://code.claude.com/docs/en/remote-control)). Afar koppelt dein Handy per QR-Code und 6-stelligem Code mit genau einem Computer, ohne Claude-Login auf dem Handy. Nachrichten sind Ende-zu-Ende-verschlüsselt und laufen über ein Relay, das du selbst betreiben kannst. Du kannst auch beides nutzen.
+
 ### Kann ich am Handy eine Sitzung starten, Fotos senden oder Slash-Befehle verwenden?
 
 Ja. Unter **Neue Sitzung** wählst du Ordner, Modell und Berechtigungsmodus. Über die Plustaste hängst du ein Foto oder eine Datei an. Gib `/` ein, um die integrierten Befehle zu sehen, die sich am Handy verwenden lassen. Dazu kommen deine eigenen Befehle und Skills sowie die des Projekts. Mehr dazu in der [Anleitung zur Handy-App](phone-app.md).
@@ -55,6 +59,10 @@ Nein. Der Computer baut nur ausgehende Verbindungen zu einem Relay auf. Das Rela
 ### Wie kann Claude Code mein Chrome-Profil mit den bestehenden Logins nutzen?
 
 Bitte Claude: „Verbinde mein Chrome“, oder gib `/afar chrome connect` ein. Lade die Erweiterung Afar Browser Link in jedem gewünschten Profil einmal über den **Entwicklermodus**. Claude kann dann in diesem Profil auf den Websites arbeiten, bei denen du bereits angemeldet bist. Du musst dich dort nicht erneut anmelden und brauchst kein Konto für die Erweiterung. Mehr dazu unter [Chrome](chrome.md).
+
+### Gibt es eine Alternative zu Claude in Chrome ohne zusätzlichen Login?
+
+Ja, die Chrome-Steuerung von Afar. Claude in Chrome setzt ein Claude-Abo voraus, und die Erweiterung meldet sich mit demselben claude.ai-Konto an wie Claude Code ([Dokumentation von Claude Code](https://code.claude.com/docs/en/chrome)). Die Erweiterung von Afar hat kein Konto: Sie spricht nur mit Claude Code auf demselben Computer und nutzt das Chrome-Profil, das du nennst. Erforderlich ist Claude Code 2.1.328 oder neuer.
 
 ### Wie lege ich fest, welches Chrome-Profil Claude verwendet?
 

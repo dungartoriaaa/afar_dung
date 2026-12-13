@@ -22,6 +22,10 @@ Claude 需要你做决定或完成一轮对话时，Afar 会通知已配对的�
 
 Afar 本身免费，没有单独的套餐，也不会接触 Claude Code 的登录信息、令牌或 API 密钥。它在 Claude Code 内运行，从手机发出的提示词和在电脑上输入的一样，都使用 Claude Code 当前的身份验证方式。
 
+### 有没有 Claude Code Remote Control 的替代方案？
+
+有，Afar 就是其中之一。Remote Control 需要 Claude 付费套餐，不支持 API 密钥，并且通过 Claude 账号工作，所以会话会出现在登录该账号的所有设备上（[Claude Code 文档](https://code.claude.com/docs/en/remote-control)）。Afar 用二维码和 6 位数字把手机与一台电脑配对，手机上不用登录 Claude。消息全程端到端加密，经由可以自己运行的中继传输。两者也可以同时使用。
+
 ### 手机上能新建会话、发照片或用斜杠命令吗？
 
 可以。在**新会话**里选择文件夹、模型和权限模式。点加号可添加照片或文件，输入 `/` 可查看适合手机使用的内置命令，以及你自己和项目中的命令与技能。详见[手机应用](phone-app.md)。
@@ -55,6 +59,10 @@ Afar 本身免费，没有单独的套餐，也不会接触 Claude Code 的登�
 ### 怎么让 Claude Code 用我已经登录的 Chrome？
 
 告诉 Claude「连接我的 Chrome」，或输入 `/afar chrome connect`。在要使用的每个 Chrome 个人资料中开启**开发者模式**，加载一次 Afar Browser Link 扩展。之后 Claude 就能在该个人资料中操作你已登录的网站，无需重新登录，也不用为扩展注册账号。详见 [Chrome](chrome.md)。
+
+### 有没有不用额外登录的 Claude in Chrome 替代方案？
+
+可以用 Afar 的 Chrome 功能。Claude in Chrome 需要 Claude 套餐，扩展也要登录与 Claude Code 相同的 claude.ai 账号（[Claude Code 文档](https://code.claude.com/docs/en/chrome)）。Afar 的扩展没有账号，只与同一台电脑上的 Claude Code 通信，并使用你指定的 Chrome 个人资料。需要 Claude Code 2.1.328 或更高版本。
 
 ### 怎么指定 Claude 使用哪个 Chrome 个人资料？
 

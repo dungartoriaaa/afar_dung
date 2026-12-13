@@ -22,6 +22,10 @@ Có. Afar chạy trong các phiên Claude Code ở cả terminal và Claude Desk
 
 Afar miễn phí, không có gói thuê bao riêng và không đụng đến thông tin đăng nhập, token hay API key của Claude Code. Vì Afar chạy ngay trong Claude Code, prompt gửi từ điện thoại dùng cùng thông tin xác thực như khi bạn gõ trên máy tính.
 
+### Có cách nào thay Remote Control của Claude Code không?
+
+Có, Afar là một cách. Remote Control cần gói Claude trả phí, không hỗ trợ API key và chạy qua tài khoản Claude, nên phiên hiện trên mọi thiết bị đăng nhập tài khoản đó ([tài liệu Claude Code](https://code.claude.com/docs/en/remote-control)). Afar ghép điện thoại với đúng một máy tính bằng mã QR và mã 6 số, không cần đăng nhập Claude trên điện thoại. Tin nhắn được mã hóa đầu cuối và đi qua relay mà bạn có thể tự chạy. Dùng cả hai cùng lúc cũng được.
+
 ### Có thể mở phiên mới, gửi ảnh hoặc dùng lệnh slash trên điện thoại không?
 
 Có. Trong **Phiên mới**, bạn chọn thư mục, model và chế độ quyền. Nút dấu cộng cho phép thêm ảnh hoặc file. Gõ `/` để xem các lệnh có sẵn dùng được trên điện thoại, cùng các lệnh và skill của bạn hoặc của dự án. Xem [App trên điện thoại](phone-app.md).
@@ -55,6 +59,10 @@ Không. Máy tính chỉ kết nối ra ngoài đến relay. Relay chuyển ti�
 ### Làm sao cho Claude Code dùng Chrome mà mình đã đăng nhập?
 
 Nhờ Claude “kết nối với Chrome của tôi” hoặc gõ `/afar chrome connect`. Trong từng profile muốn dùng, bật **Chế độ dành cho nhà phát triển** rồi tải tiện ích Afar Browser Link vào một lần. Claude làm việc với các trang bạn đã đăng nhập trong profile đó. Bạn không phải đăng nhập lại hay tạo tài khoản cho tiện ích. Xem [Chrome](chrome.md).
+
+### Có cách nào thay Claude in Chrome mà không phải đăng nhập thêm không?
+
+Có, dùng phần Chrome của Afar. Claude in Chrome cần gói Claude, và tiện ích của nó phải đăng nhập cùng tài khoản claude.ai với Claude Code ([tài liệu Claude Code](https://code.claude.com/docs/en/chrome)). Tiện ích của Afar không có tài khoản: nó chỉ kết nối với Claude Code trên cùng máy, trong profile Chrome bạn chọn. Cần Claude Code 2.1.328 trở lên.
 
 ### Làm sao chọn profile Chrome cho Claude dùng?
 

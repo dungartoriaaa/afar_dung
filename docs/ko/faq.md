@@ -22,6 +22,10 @@ Claude가 결정을 요청하거나 한 턴을 마치면 Afar가 페어링된 �
 
 Afar 자체는 무료이며 별도 요금제가 없습니다. Claude Code의 로그인 정보나 토큰, API 키에도 접근하지 않습니다. Afar는 Claude Code 안에서 실행되므로 휴대폰에서 보낸 프롬프트도 컴퓨터에서 입력했을 때와 같은 인증 방식으로 처리됩니다.
 
+### Claude Code Remote Control을 대신할 수 있는 도구가 있나요?
+
+Afar가 그중 하나입니다. Remote Control은 Claude 유료 요금제가 필요하고 API 키를 지원하지 않으며 Claude 계정을 통해 동작합니다. 그래서 세션이 같은 계정으로 로그인한 모든 기기에 표시됩니다([Claude Code 문서](https://code.claude.com/docs/en/remote-control)). Afar는 QR 코드와 6자리 코드로 휴대폰을 컴퓨터 한 대와 페어링하며, 휴대폰에서 Claude에 로그인할 필요가 없습니다. 메시지는 종단 간 암호화되어 직접 운영할 수 있는 릴레이를 거칩니다. 둘을 함께 써도 됩니다.
+
 ### 휴대폰에서 새 세션을 열거나 사진을 보내거나 슬래시 명령을 쓸 수 있나요?
 
 네. **새 세션**에서 폴더, 모델, 권한 모드를 선택하세요. 더하기 버튼을 누르면 사진이나 파일을 첨부할 수 있습니다. `/`를 입력하면 휴대폰에서 쓸 수 있는 기본 명령과 사용자 및 프로젝트의 명령과 스킬이 표시됩니다. [휴대폰 앱](phone-app.md)에서 자세히 알아보세요.
@@ -55,6 +59,10 @@ Afar 자체는 무료이며 별도 요금제가 없습니다. Claude Code의 로
 ### Claude Code가 이미 로그인된 내 Chrome을 쓰게 하려면 어떻게 하나요?
 
 Claude에게 “내 Chrome에 연결해 줘”라고 요청하거나 `/afar chrome connect`를 입력하세요. 사용할 Chrome 프로필마다 **개발자 모드**에서 Afar Browser Link 확장 프로그램을 한 번 로드하세요. 이후 Claude는 그 프로필에 로그인되어 있는 사이트를 사용할 수 있습니다. 다시 로그인하거나 확장 프로그램용 계정을 만들 필요는 없습니다. [Chrome](chrome.md) 안내서를 참고하세요.
+
+### 추가 로그인 없이 Claude in Chrome을 대신할 수 있는 도구가 있나요?
+
+Afar의 Chrome 기능을 쓰면 됩니다. Claude in Chrome은 Claude 요금제가 필요하고, 확장 프로그램도 Claude Code와 같은 claude.ai 계정으로 로그인해야 합니다([Claude Code 문서](https://code.claude.com/docs/en/chrome)). Afar 확장 프로그램에는 계정이 없습니다. 같은 컴퓨터의 Claude Code와만 통신하며 지정한 Chrome 프로필에서 동작합니다. Claude Code 2.1.328 이상이 필요합니다.
 
 ### Claude가 사용할 Chrome 프로필을 직접 고를 수 있나요?
 

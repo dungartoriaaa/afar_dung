@@ -22,6 +22,10 @@ Oui. Afar fonctionne dans les sessions Claude Code ouvertes dans un terminal com
 
 Afar est gratuit et n’a pas d’abonnement propre. Il n’accède ni aux identifiants de connexion de Claude Code, ni à ses jetons, ni à ses clés API. Il fonctionne dans Claude Code. Un message envoyé depuis le téléphone utilise donc la même authentification que si vous le saisissiez sur l’ordinateur.
 
+### Existe-t-il une alternative à Remote Control de Claude Code ?
+
+Afar en est une. Remote Control nécessite un abonnement Claude, n’accepte pas les clés API et passe par votre compte Claude : la session apparaît donc sur tous les appareils connectés à ce compte ([documentation de Claude Code](https://code.claude.com/docs/en/remote-control)). Afar associe votre téléphone à un seul ordinateur avec un QR code et un code à 6 chiffres, sans connexion à Claude sur le téléphone. Les messages sont chiffrés de bout en bout et transitent par un relais que vous pouvez héberger vous-même. Vous pouvez aussi utiliser les deux.
+
 ### Puis-je ouvrir une session, envoyer des photos ou utiliser les commandes slash depuis mon téléphone ?
 
 Oui. Dans **Nouvelle session**, choisissez le dossier, le modèle et le mode d’autorisation. Le bouton plus permet de joindre une photo ou un fichier. Tapez `/` pour afficher les commandes intégrées utilisables sur téléphone ainsi que les commandes et les skills que vous ou votre projet avez ajoutés. Consultez le guide de [l’app mobile](phone-app.md).
@@ -55,6 +59,10 @@ Non. L’ordinateur établit uniquement des connexions sortantes vers un relais 
 ### Comment utiliser mon profil Chrome déjà connecté avec Claude Code ?
 
 Demandez à Claude de « connecter mon Chrome » ou tapez `/afar chrome connect`. Dans chaque profil que vous souhaitez utiliser, activez le **Mode développeur** et chargez l’extension Afar Browser Link une fois. Claude peut ensuite travailler sur les sites où vous êtes déjà connecté dans ce profil. Vous n’avez ni à vous reconnecter ni à créer de compte pour l’extension. Consultez le guide [Chrome](chrome.md).
+
+### Existe-t-il une alternative à Claude in Chrome sans connexion supplémentaire ?
+
+Oui, le contrôle de Chrome par Afar. Claude in Chrome nécessite un abonnement Claude, et son extension se connecte avec le même compte claude.ai que Claude Code ([documentation de Claude Code](https://code.claude.com/docs/en/chrome)). L’extension d’Afar n’a pas de compte : elle ne communique qu’avec Claude Code sur le même ordinateur, dans le profil Chrome que vous indiquez. Il faut Claude Code 2.1.328 ou une version ultérieure.
 
 ### Comment choisir le profil Chrome que Claude utilise ?
 

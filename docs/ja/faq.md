@@ -22,6 +22,10 @@ Claude が判断を求めたときやターンが終わったときに、Afar �
 
 Afar 自体は無料で、専用の料金プランはありません。Claude Code のサインイン情報、トークン、API キーにも触れません。Afar は Claude Code の中で動くので、スマホから送ったプロンプトは、コンピューターで入力したときと同じ認証情報で実行されます。
 
+### Claude Code の Remote Control の代わりになるものはある？
+
+Afar がその一つです。Remote Control は Claude の有料プランが必要で、API キーには対応していません。Claude アカウントを経由するため、セッションは同じアカウントでログインしているすべての端末に表示されます（[Claude Code のドキュメント](https://code.claude.com/docs/en/remote-control)）。Afar は QR コードと 6 桁のコードでスマホと 1 台のパソコンをペアリングし、スマホで Claude にログインする必要はありません。メッセージはエンドツーエンドで暗号化され、自分で動かせるリレーを通ります。両方を併用することもできます。
+
 ### スマホから新規セッションを開いたり、写真やスラッシュコマンドを送ったりできる？
 
 はい。**新規セッション**でフォルダー、モデル、権限モードを選べます。プラスボタンで写真やファイルを追加できます。`/` を入力すると、スマホで使える組み込みコマンドに加えて、自分やプロジェクトで用意したコマンドとスキルが表示されます。詳しくは[スマホアプリ](phone-app.md)をご覧ください。
@@ -55,6 +59,10 @@ Afar 自体は無料で、専用の料金プランはありません。Claude Co
 ### ログイン済みの Chrome をそのまま Claude Code に操作してもらうには？
 
 Claude に「自分の Chrome に接続して」と頼むか、`/afar chrome connect` と入力します。使いたいプロファイルごとに、**デベロッパー モード**で拡張機能 Afar Browser Link を一度読み込みます。Claude はそのプロファイルでログイン済みのサイトを操作します。再ログインや拡張機能へのアカウント登録は不要です。詳しくは [Chrome](chrome.md) をご覧ください。
+
+### 追加のログインなしで Claude in Chrome の代わりに使えるものはある？
+
+Afar の Chrome 機能が使えます。Claude in Chrome は Claude のプランが必要で、拡張機能は Claude Code と同じ claude.ai アカウントでログインします（[Claude Code のドキュメント](https://code.claude.com/docs/en/chrome)）。Afar の拡張機能にアカウントはなく、同じパソコンの Claude Code とだけ通信し、指定した Chrome プロファイルで動きます。Claude Code 2.1.328 以降が必要です。
 
 ### Claude が使う Chrome プロファイルを指定するには？
 

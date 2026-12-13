@@ -206,7 +206,7 @@ No Afar account, no login on the phone and no sign-in in the Chrome extension. C
 
 2.1.287 or newer, in the terminal and in Claude Desktop. Chrome control needs 2.1.328 or newer. Switching a Claude Desktop session's mode from the phone and **Send now** need 2.1.335 or newer.
 
-### How is this different from Remote Control?
+### How is this different from Claude Code Remote Control?
 
 Claude Code's Remote Control works through your Claude account and shows sessions on every device signed in to it. Afar pairs each computer with the devices you approve, with no login on the phone, and adds Chrome control on that computer.
 

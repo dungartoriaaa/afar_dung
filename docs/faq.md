@@ -22,6 +22,10 @@ Yes. Afar runs in Claude Code sessions in a terminal and in Claude Desktop, and 
 
 Afar has no plan of its own and never touches Claude Code's sign-in, tokens or API keys. It runs inside Claude Code, and a prompt from the phone runs exactly as if you typed it at the computer, with whatever Claude Code is signed in with. Afar itself is free.
 
+### Is there an alternative to Claude Code Remote Control?
+
+Afar is one. Remote Control needs a claude.ai subscription, does not support API keys, and works through your Claude account, so a session shows on every device signed in to it ([Claude Code docs](https://code.claude.com/docs/en/remote-control)). Afar pairs your phone with one computer by QR code and a 6-digit code, with no Claude login on the phone. Messages are encrypted end to end and travel over a relay you can run yourself. You can use both.
+
 ### Can I start a new session, send photos or use slash commands from my phone?
 
 Yes. **New session** picks the folder, model and permission mode. The plus button adds a photo or a file, and `/` lists the built-in commands that make sense on a phone plus your own and your project's commands and skills ([phone app](phone-app.md)).
@@ -55,6 +59,10 @@ No. The computer only connects out, to a relay that forwards encrypted messages 
 ### How do I let Claude Code use my real, signed-in Chrome?
 
 Ask Claude to "connect my Chrome" (or type `/afar chrome connect`) and load the Afar Browser Link extension once per profile with Developer mode. Claude then works in that profile with the sites you are already signed in to: no new login, and no account in the extension ([Chrome](chrome.md)).
+
+### Is there an alternative to Claude in Chrome that needs no extra login?
+
+Afar's Chrome control is one. Claude in Chrome needs a Claude plan, and its extension signs in with the same claude.ai account as Claude Code ([Claude Code docs](https://code.claude.com/docs/en/chrome)). Afar's extension has no account: it talks only to Claude Code on the same computer, in the Chrome profile you name. It needs Claude Code 2.1.328 or newer.
 
 ### Can I choose which Chrome profile Claude uses?
 
