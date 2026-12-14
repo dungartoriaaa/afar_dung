@@ -7,7 +7,7 @@ import { sessionCommands } from '../src/mirror/commands'
 import { phoneControls } from '../src/mirror/controls'
 import { closedHistory, closedImage } from '../src/views/closed'
 import { mediaIdOf } from '../src/views/images'
-import { historyRows } from '../src/views/history'
+import { historyRead, historyRows } from '../src/views/history'
 import { cutApi } from '../src/compat/session'
 import { transcriptMessages } from '../src/views/transcript'
 import { parseMessage, type Message } from '../src/vendor/deps.js'
@@ -79,22 +79,56 @@ test('a transcript reads as a live session reads: its chain from the newest mess
   expect(transcriptMessages(transcript(user('u1', null, 'Summarize', { entrypoint: 'sdk-cli' }))).isScript).toBe(true)
 })
 
-test('the latest compaction ends the readable history even before a summary or reply is written', () => {
+test('compaction follows the recorded branch even before a summary or reply is written', () => {
   const before = [user('u0', null, 'Before'), reply('a0', 'u0', 'm0', said('Old'))]
   const boundary = { type: 'system', subtype: 'compact_boundary', uuid: 'c', parentUuid: null, logicalParentUuid: 'a0' }
   const subagent = transcriptMessages(transcript(...before, { ...boundary, isSidechain: true }))
   expect(subagent.rows.map(r => r.text)).toEqual(['Before', 'Old'])
   const atBoundary = transcriptMessages(transcript(...before, boundary))
-  expect([atBoundary.rows, atBoundary.messages, atBoundary.isWhole]).toEqual([[], [], true])
+  expect(atBoundary.rows.map(r => r.text)).toEqual(['Before', 'Old'])
   const current = [
     user('s', 'c', 'This session is being continued', { isCompactSummary: true, isVisibleInTranscriptOnly: true }),
     user('u1', 's', 'After'), reply('a1', 'u1', 'm1', said('New')),
   ]
   const compacted = transcriptMessages(transcript(...before, boundary, ...current))
-  expect([compacted.rows.map(r => r.text), compacted.isWhole]).toEqual([['This session is being continued', 'After', 'New'], true])
-  // Stop at the marker itself even when its parent is beyond the read's edge.
+  expect([compacted.rows.map(r => r.text), compacted.isWhole]).toEqual([['Before', 'Old', 'This session is being continued', 'After', 'New'], true])
   const partial = transcriptMessages(transcript({ ...boundary, parentUuid: 'earlier' }, ...current))
-  expect(partial).toEqual(compacted)
+  expect(partial.isWhole).toBe(false)
+  expect(partial.rows.map(r => r.text)).toEqual(['This session is being continued', 'After', 'New'])
+  const discarded = user('other', 'a0', 'Discarded')
+  const twice = transcriptMessages(transcript(...before, discarded, boundary, ...current,
+    { ...boundary, uuid: 'c2', logicalParentUuid: 'a1' }, user('u2', 'c2', 'Latest')))
+  expect(twice.rows.map(r => r.text)).toEqual(['Before', 'Old', 'This session is being continued', 'After', 'New', 'Latest'])
+  const cut = transcriptMessages(transcript(...before, { ...boundary, logicalParentUuid: null }, ...current))
+  expect(cut.rows).toEqual(partial.rows)
+  expect(cut.isWhole).toBe(true)
+})
+
+test('a compaction link beyond the first read grows the window and preserves pagination', async () => {
+  const pad = { type: 'metadata', data: 'x'.repeat(2_100_000) }
+  const boundary = { type: 'system', subtype: 'compact_boundary', uuid: 'c', logicalParentUuid: 'a' }
+  const pc = computer({ [file(S)]: transcript(user('old', null, 'Before'), reply('a', 'old', 'm1', said('Ok')),
+    pad, pad, boundary, user('new', 'c', 'After'), reply('b', 'new', 'm2', said('Done'))) })
+  const small = await closedHistory(pc.$, S, 2)
+  expect(small?.hasMore).toBe(true)
+  const full = await closedHistory(pc.$, S, 50)
+  expect(full?.rows.flatMap(r => r.type === 'turn.start' ? [r.text] : [])).toEqual(['Before', 'After'])
+  expect(full?.hasMore).toBe(false)
+})
+
+test('a live page extends a matching compacted suffix but never a different branch', async () => {
+  const boundary = { type: 'system', subtype: 'compact_boundary', uuid: 'c', logicalParentUuid: 'a' }
+  const current = [user('new', 'c', 'After'), reply('b', 'new', 'm2', said('Done'))]
+  const text = transcript(user('old', null, 'Before'), reply('a', 'old', 'm1', said('Ok')), boundary, ...current)
+  const native = transcriptMessages(transcript(...current))
+  const host = { session: { info: async () => ({ transcriptPath: '/test/live.jsonl' }),
+    messages: async ({ as }: { as?: string }) => as ? native.messages : native.rows },
+    fs: { stat: async () => ({ kind: 'file', size: text.length, mtimeMs: 1 }), read: async () => text },
+  } as unknown as import('claude-code').EngineInterface
+  const prompts = async () => (await historyRead(host, 'live-compacted', 50)).rows.flatMap(m => m.type === 'turn.start' ? [m.text] : [])
+  expect(await prompts()).toEqual(['Before', 'After'])
+  native.rows[0]!.uuid = 'different'
+  expect(await prompts()).toEqual(['After'])
 })
 
 test('a closed conversation page holds the rows its live session would send', async () => {

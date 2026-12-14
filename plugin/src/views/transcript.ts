@@ -6,7 +6,7 @@ import { typedWords } from './notes'
 // a closed conversation's history page is made by the same code as a live
 // one's (views/history.ts). The rows follow the conversation's own chain back
 // from its newest message, as a resume does, so a branch left by a rewind is
-// not shown, and stop at the last compaction, as a live session's do.
+// not shown. For display only, follow explicit links across compactions.
 
 export type Entry = Record<string, unknown>
 type Block = { type: string; [field: string]: unknown }
@@ -14,10 +14,12 @@ type Block = { type: string; [field: string]: unknown }
 export type TranscriptMessages = {
   rows: Row[]
   messages: ApiRow[]
-  /** The read reached the conversation's start or its last compaction: nothing older to show. */
+  /** The read reached the start of the linked conversation. */
   isWhole: boolean
   /** A `-p` run or an SDK script, which nobody sat at. */
   isScript: boolean
+  /** A linked compaction in the selected branch, never a sibling branch. */
+  compacted?: true
 }
 
 const record = (value: unknown): Entry => (value && typeof value === 'object' && !Array.isArray(value) ? value as Entry : {})
@@ -61,7 +63,7 @@ function queuedPrompt(e: Entry): { from: 'phone' | 'computer'; text: string; ima
   return text ? { from: isPhone ? 'phone' : 'computer', text, images: blocks.filter(b => b.type === 'image') } : undefined
 }
 
-/** The entries on the chain from the newest message back to the start, the last compaction, or the read's edge. */
+/** Follow only recorded ancestors in this file. A neighbouring line may belong to a discarded branch. */
 function mainChain(entries: readonly Entry[]): { chain: Set<unknown>; isWhole: boolean } {
   const byId = new Map(entries.flatMap(e => (typeof e.uuid === 'string' ? [[e.uuid, e] as const] : [])))
   const chain = new Set<unknown>()
@@ -70,12 +72,11 @@ function mainChain(entries: readonly Entry[]): { chain: Set<unknown>; isWhole: b
   if (!at) return { chain, isWhole: true }
   for (;;) {
     chain.add(at.uuid)
-    if (isCompactBoundary(at)) return { chain, isWhole: true }
-    const parent = at.parentUuid
-    if (typeof parent !== 'string') return { chain, isWhole: true }
+    const parent: unknown = isCompactBoundary(at) ? at.logicalParentUuid : at.parentUuid
+    if (typeof parent !== 'string' || !parent) return { chain, isWhole: true }
     const next = byId.get(parent)
-    // Older than this read, or a loop no sound file holds.
-    if (!next || chain.has(parent)) return { chain, isWhole: false }
+    if (!next) return { chain, isWhole: false }
+    if (chain.has(parent) || next.isSidechain === true) return { chain, isWhole: true }
     at = next
   }
 }
@@ -179,7 +180,8 @@ export function entriesMessages(entries: readonly Entry[]): TranscriptMessages {
     else messages.push({ role, content: [...content] })
     replyId = id
   }
-  return { rows, messages, isWhole, isScript }
+  const compacted = entries.some(e => chain.has(e.uuid) && isCompactBoundary(e) && chain.has(e.logicalParentUuid))
+  return { rows, messages, isWhole, isScript, ...(compacted && { compacted: true as const }) }
 }
 
 /** A user row's blocks after a message's, as the engine joins them: a line break where two texts meet. */

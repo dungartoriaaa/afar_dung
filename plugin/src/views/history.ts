@@ -1,5 +1,5 @@
 import type { EngineInterface } from 'claude-code'
-import { isDerivedId, recentApi, recentRows, type ApiRow, type Row } from '../compat/session'
+import { cutApi, isDerivedId, recentApi, recentRows, type ApiRow, type Row } from '../compat/session'
 import type { Message } from '../vendor/deps.js'
 import { imageRef, imageReply, imagesIn } from './images'
 import { shotRef } from './shots'
@@ -7,7 +7,7 @@ import { unframed } from './prompt'
 import { COMMAND_OUTPUT_MAX, NO_RESPONSE, midTurnWords, notes, typedWords, userPieces } from './notes'
 import { toolStep } from './tool'
 import { withSentFiles } from '../files/sent'
-import { readWindow } from './transcript-window'
+import { readWindow, type Read } from './transcript-window'
 import { transcriptFile } from '../mirror/activity'
 import { withSavedDeliveries } from './saved-deliveries'
 
@@ -170,23 +170,34 @@ export async function historyRead($: EngineInterface, sessionId: string, last: n
   const [read, messages] = await Promise.all([recentRows($, last), recentApi($, last)])
   const page = historyRows(sessionId, read, messages, last)
   if (!page.rows.length) return page
-  const saved = await savedDeliveries($, sessionId, read, last).catch(() => undefined)
+  const disk = await savedBranch($, sessionId, read, last).catch(() => undefined)
+  if (!disk) return page
+  // The live API stops at compaction. Only extend a complete, matching suffix.
+  const offset = disk.rows.length - read.length
+  if (disk.compacted && read.length < last && offset > 0 &&
+      read.every((row, i) => row.uuid === disk.rows[offset + i]?.uuid)) {
+    const older = historyRows(sessionId, disk.rows.slice(-last), cutApi(disk.messages, last), last)
+    return { rows: older.rows, hasMore: disk.rows.length > last || (!disk.isWhole && disk.canGrow) }
+  }
+  const saved = savedDeliveries(sessionId, read, last, disk)
   return saved ? { ...page, rows: withSavedDeliveries(page.rows, saved.rows, saved.ids) } : page
 }
 
-/** The native message views can omit queued attachments. Recover those on the current transcript
- * branch and in the requested range. A file still showing an older branch supplies nothing. */
-async function savedDeliveries($: EngineInterface, sessionId: string, rows: Row[], last: number) {
+/** A file still showing an older branch supplies nothing to the live page. */
+async function savedBranch($: EngineInterface, sessionId: string, rows: Row[], last: number) {
   if (!rows.length || rows.some(row => !row.uuid || isDerivedId(row.uuid))) return
   const file = await transcriptFile($, sessionId)
   if (!file) return
   const stat = await $.fs.stat(file)
   if (stat.kind !== 'file') return
   const read = await readWindow($, sessionId, { file, size: stat.size, mtimeMs: stat.mtimeMs }, last, true)
-  if (!read || !read.messages.some(msg => msg.content.some(queuedFrom))) return
+  const tip = read?.rows.at(-1)?.uuid
+  return tip && rows.some(row => row.uuid === tip) ? read : undefined
+}
+
+function savedDeliveries(sessionId: string, rows: Row[], last: number, read: Read) {
+  if (!read.messages.some(msg => msg.content.some(queuedFrom))) return
   const ids = new Set(rows.map(row => row.uuid))
-  const tip = read.rows.at(-1)?.uuid
-  if (!tip || !ids.has(tip)) return
   const deliveries = new Set<string>()
   const page = historyRows(sessionId, read.rows.filter(row => ids.has(row.uuid)), read.messages, last, deliveries)
   return { rows: page.rows, ids: deliveries, messages: read.messages }
@@ -195,7 +206,9 @@ async function savedDeliveries($: EngineInterface, sessionId: string, rows: Row[
 /** An image on an absorbed prompt the native API omitted, restricted to this session's visible deliveries. */
 export async function savedDeliveryImage($: EngineInterface, sessionId: string, mediaId: string) {
   const native = await recentRows($, HISTORY_MOST)
-  const saved = await savedDeliveries($, sessionId, native, HISTORY_MOST)
+  const disk = await savedBranch($, sessionId, native, HISTORY_MOST)
+  if (!disk) return undefined
+  const saved = savedDeliveries(sessionId, native, HISTORY_MOST, disk)
   if (saved?.rows.some(m => m.type === 'media.ref' && m.mediaId === mediaId && saved.ids.has(m.rowId)))
     return imageReply(sessionId, mediaId, saved.messages)
   return undefined
