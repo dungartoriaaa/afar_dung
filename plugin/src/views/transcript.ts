@@ -64,21 +64,31 @@ function queuedPrompt(e: Entry): { from: 'phone' | 'computer'; text: string; ima
 }
 
 /** Follow only recorded ancestors in this file. A neighbouring line may belong to a discarded branch. */
-function mainChain(entries: readonly Entry[]): { chain: Set<unknown>; isWhole: boolean } {
-  const byId = new Map(entries.flatMap(e => (typeof e.uuid === 'string' ? [[e.uuid, e] as const] : [])))
+function mainChain(entries: readonly Entry[]) {
+  const byId = new Map(entries.flatMap((e, i) => (typeof e.uuid === 'string' ? [[e.uuid, i] as const] : [])))
   const chain = new Set<unknown>()
+  let compacted = false
   // The boundary can already be on disk while the first post-compaction row is still pending.
-  let at = entries.findLast(e => (isRow(e) || isCommandOutput(e) || isCompactBoundary(e)) && typeof e.uuid === 'string')
-  if (!at) return { chain, isWhole: true }
-  for (;;) {
+  let index = entries.findLastIndex(e => (isRow(e) || isCommandOutput(e) || isCompactBoundary(e)) && typeof e.uuid === 'string')
+  while (index >= 0) {
+    const at = entries[index]!
     chain.add(at.uuid)
-    const parent: unknown = isCompactBoundary(at) ? at.logicalParentUuid : at.parentUuid
-    if (typeof parent !== 'string' || !parent) return { chain, isWhole: true }
-    const next = byId.get(parent)
-    if (!next) return { chain, isWhole: false }
-    if (chain.has(parent) || next.isSidechain === true) return { chain, isWhole: true }
-    at = next
+    const boundary = isCompactBoundary(at)
+    const parent = boundary ? at.logicalParentUuid : at.parentUuid
+    if (typeof parent !== 'string' || !parent) break
+    let next = byId.get(parent)
+    if (boundary && next === undefined) {
+      // Desktop may keep the segment but omit the logical parent. A copied
+      // segment after the boundary belongs to the new context, never follow it back.
+      const tail = record(record(at.compactMetadata).preservedSegment).tailUuid
+      if (typeof tail === 'string') next = byId.get(tail)
+    }
+    if (next === undefined) return { chain, isWhole: false, compacted }
+    if (next >= index || entries[next]!.isSidechain === true) break
+    if (boundary) compacted = true
+    index = next
   }
+  return { chain, isWhole: true, compacted }
 }
 
 function rowOf(e: Entry): Row {
@@ -139,7 +149,7 @@ export function transcriptEntries(text: string): Entry[] {
 /** Entries read from a transcript (its end, or all of it) as a live session's rows and API messages. */
 export function entriesMessages(entries: readonly Entry[]): TranscriptMessages {
   const isScript = entries.some(e => typeof e.entrypoint === 'string' && e.entrypoint.startsWith('sdk-'))
-  const { chain, isWhole } = mainChain(entries)
+  const { chain, isWhole, compacted } = mainChain(entries)
   const kept = entries.filter(e => chain.has(e.uuid) && isRow(e))
   withParallelCalls(entries, kept, chain)
   const rows = kept.map(rowOf)
@@ -180,7 +190,6 @@ export function entriesMessages(entries: readonly Entry[]): TranscriptMessages {
     else messages.push({ role, content: [...content] })
     replyId = id
   }
-  const compacted = entries.some(e => chain.has(e.uuid) && isCompactBoundary(e) && chain.has(e.logicalParentUuid))
   return { rows, messages, isWhole, isScript, ...(compacted && { compacted: true as const }) }
 }
 

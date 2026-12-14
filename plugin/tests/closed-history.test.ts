@@ -102,6 +102,10 @@ test('compaction follows the recorded branch even before a summary or reply is w
   const cut = transcriptMessages(transcript(...before, { ...boundary, logicalParentUuid: null }, ...current))
   expect(cut.rows).toEqual(partial.rows)
   expect(cut.isWhole).toBe(true)
+  const segment = { ...boundary, logicalParentUuid: 'missing', compactMetadata: { preservedSegment: { tailUuid: 'a0' } } }
+  expect(transcriptMessages(transcript(...before, segment, ...current)).rows).toEqual(compacted.rows)
+  const forward = { ...segment, compactMetadata: { preservedSegment: { tailUuid: 'a1' } } }
+  expect(transcriptMessages(transcript(...before, forward, ...current)).rows).toEqual(partial.rows)
 })
 
 test('a compaction link beyond the first read grows the window and preserves pagination', async () => {
