@@ -128,6 +128,8 @@ export type AccountRow = {
   folder: string
   isDefault: boolean
   isCurrent: boolean
+  /** One of Claude Desktop's accounts, switched by setting Desktop's data folder aside (accounts/desktop/switch.ts). */
+  kind?: 'desktop'
 }
 
 /** A conversation another profile holds, as `/afar sessions` lists it. */
@@ -154,6 +156,7 @@ export type OtherSession = {
 export type AccountsView =
   | { step: 'list'; note?: string; isError?: boolean }
   | { step: 'naming'; note?: string }
+  | { step: 'desktop'; label: string; accountId?: string }
   | { step: 'forget'; accountId: string; label: string; folder: string }
   | { step: 'sessions'; isLoading: boolean; note?: string; isError?: boolean }
   | { step: 'picked'; session: OtherSession }

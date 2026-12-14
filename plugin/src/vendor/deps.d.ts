@@ -43,6 +43,7 @@ export interface Welcome {
   deviceId: string
   deviceToken: string
   computer: string
+  session?: string
 }
 
 export function b64urlEncode(bytes: Uint8Array): string

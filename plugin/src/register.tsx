@@ -8,9 +8,10 @@ import type {
 import { accountBoard } from './accounts/board'
 import { sessionAccount } from './accounts/index'
 import {
-  accountRows, addAccount, bringHere, bringStart, forgetAccount, movable, moveRows, moveSessions, otherSessions, preferAccount, restartHere,
-  switchAccount, type Said,
+  accountRows, addAccount, bringHere, bringStart, DESKTOP_ROW, forgetAccount, movable, moveRows, moveSessions, otherSessions, preferAccount,
+  restartHere, switchAccount, type Said,
 } from './accounts/actions'
+import { desktopWarning, startDesktopSwitch } from './accounts/desktop/switch'
 import { canAsk, installBrowser } from './browser/index'
 import { forget, readCareful, setCareful } from './browser/careful'
 import { readDevtools } from './browser/devtools-switch'
@@ -30,6 +31,7 @@ import { isKept, KEEP_ASK, keepOff, keepOn, keepView, markKept, notHere } from '
 import { hostFolder, rememberHostRelay } from './launch/login-item'
 import { claudeHome } from './launch/projects'
 import { isHost } from './mirror/host'
+import { welcomeSession } from './mirror/hidden'
 import { installMirror, refreshPhones, watchPhones } from './mirror/index'
 import { currentRelay, directCommand, relayText, routeStatus } from './route'
 import { addPathFlow, addRelayPath, pairingIsStale, relayFlow, removeRelayPath, useRelay, type Ask, type Said as RelaySaid } from './own-relay/flow'
@@ -343,7 +345,10 @@ export function register(on: On): void {
           actions: {
             onAdd: () => void update($, accountsView, (): AccountsView => ({ step: 'naming' })),
             onName: label => void nameAccount($, label),
-            onSwitch: row => void showSaid($, switchAccount($, row.id)),
+            onSwitch: row => void (row.kind === 'desktop'
+              ? update($, accountsView, (): AccountsView => ({ step: 'desktop', accountId: row.id, label: row.label }))
+              : showSaid($, switchAccount($, row.id))),
+            onDesktop: () => void confirmDesktop($),
             onForget: row => void update($, accountsView, (): AccountsView => ({ step: 'forget', accountId: row.id, label: row.label,
               folder: row.folder })),
             onConfirmForget: () => void confirmForget($),
@@ -370,6 +375,21 @@ async function accountCommand($: EngineInterface, args: string): Promise<string>
     return 'Your Claude Code accounts are in the Afar pane.'
   }
   const add = /^add(?:\s+(.+))?$/i.exec(args)
+  const desktop = (await accountRows($)).filter(r => r.kind === 'desktop')
+  if (desktop.length && !/^remove\s/i.test(args)) {
+    // In Claude Desktop the pane asks first: Desktop closes for the switch.
+    const row = add ? undefined : desktop.find(r => r.label.toLowerCase() === args.toLowerCase())
+    if (!add && !row) return `No Claude Desktop account is called ${args}. /afar account lists them.`
+    if (add && !add[1]) {
+      await openAccounts($, 'naming')
+      return 'Name the new account in the Afar pane.'
+    }
+    if (row?.isCurrent) return `Claude Desktop already runs on ${row.label}.`
+    await openAccounts($, 'list')
+    await update($, accountsView, (): AccountsView => (row ? { step: 'desktop', accountId: row.id, label: row.label }
+      : { step: 'desktop', label: add![1]!.trim() }))
+    return 'Confirm in the Afar pane: Claude Desktop closes and opens again for the switch.'
+  }
   if (add?.[1]) {
     const said = await addAccount($, add[1])
     await openAccounts($, 'list', said)
@@ -394,6 +414,10 @@ async function accountCommand($: EngineInterface, args: string): Promise<string>
 
 /** The Accounts tab at a step, its rows read again; the sessions step looks through the other accounts. */
 async function openAccounts($: EngineInterface, step: 'list' | 'naming' | 'sessions', said?: Said): Promise<void> {
+  if (step === 'list' && !said) {
+    const warning = await desktopWarning($).catch(() => undefined)
+    if (warning) said = { text: warning, isError: true }
+  }
   const view: AccountsView = step === 'sessions' ? { step, isLoading: true }
     : step === 'naming' ? { step } : { step, ...(said && { note: said.text, isError: said.isError }) }
   await Promise.all([
@@ -420,11 +444,30 @@ async function showSaid($: EngineInterface, saying: Promise<Said>): Promise<void
 }
 
 async function nameAccount($: EngineInterface, label: string): Promise<void> {
+  if ((await read($, accounts)).some(r => r.kind === 'desktop')) {
+    await update($, accountsView, (): AccountsView => ({ step: 'desktop', label: label.trim() }))
+    return
+  }
   const said = await addAccount($, label)
   if (!said.isAdded) {
     await update($, accountsView, (): AccountsView => ({ step: 'naming', note: said.text }))
     return
   }
+  await openAccounts($, 'list', said)
+}
+
+/** The Claude Desktop switch or add the pane asked about, started once: Desktop closes for it. */
+async function confirmDesktop($: EngineInterface): Promise<void> {
+  const taken: { step?: Extract<AccountsView, { step: 'desktop' }> } = {}
+  await update($, accountsView, (now): AccountsView => {
+    taken.step = now.step === 'desktop' ? now : undefined
+    return taken.step ? { step: 'working', text: 'Getting Claude Desktop ready to switch…' } : now
+  })
+  const step = taken.step
+  if (!step) return
+  const said = await startDesktopSwitch($, step.accountId
+    ? { kind: 'switch', accountId: step.accountId.slice(DESKTOP_ROW.length) } : { kind: 'add', label: step.label })
+    .catch((): Said => ({ text: "Afar couldn't start the switch, so nothing changed.", isError: true }))
   await openAccounts($, 'list', said)
 }
 
@@ -881,7 +924,7 @@ async function pairingDeps($: EngineInterface, shown: (view: PairView) => Promis
       await recover($).catch(() => {})
     },
     forget: async deviceId => { await revokePhones($, identity, relay, [deviceId]) },
-    ...(session && { session }),
+    ...(session && { session: () => welcomeSession($, session) }),
     ...(byLink && { byLink: true as const }),
   }
 }

@@ -41,7 +41,7 @@ export type PairingDeps = {
   now: () => number
   onPaired: (phone: { deviceId: string; label: string }) => Promise<void>
   /** The session showing the QR: the phone opens it once paired. */
-  session?: string
+  session?: () => Promise<string | undefined>
   /** Takes back a phone approved here whose welcome never reached it: off this computer, then off the relay. */
   forget: (deviceId: string) => Promise<void>
   /**
@@ -246,13 +246,15 @@ export class PairingSession {
       ticketSecret: pending.ticket.secret,
       ...(this.deps.byLink && { byLink: true as const }),
     })
+    const computer = await identity.computerName()
+    const session = await this.deps.session?.().catch(() => undefined)
     const welcome: Welcome = {
       v: 1,
       kind: 'welcome',
       deviceId,
       deviceToken,
-      computer: await identity.computerName(),
-      ...(this.deps.session && { session: this.deps.session }),
+      computer,
+      ...(session && { session }),
     }
     await relay.sendReply(pending.ticket.ticketId, await sealWelcome(pending.pairKey, pending.ticket.ticketId, welcome))
   }

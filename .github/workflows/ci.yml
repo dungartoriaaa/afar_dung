@@ -64,6 +64,23 @@ jobs:
       - run: claude plugin validate plugin
       - run: claude plugin test plugin
 
+  # helpers/desktop-switch.ps1 and .sh move Claude Desktop's data folder: each
+  # runs for real, against folders the test makes, on the system it is for.
+  desktop-switch:
+    name: Desktop switch helper on ${{ matrix.os }}
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node --test plugin/scripts/desktop-switch.test.mjs
+
   net:
     name: afar-net (Go)
     if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}

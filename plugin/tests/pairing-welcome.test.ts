@@ -7,6 +7,12 @@ import { PairingSession, TICKET_CHECK_MS } from '../src/pairing/controller'
 import { derivePairing, exportPublicKey, generateKeyPair, openWelcome, openWithTicket, sealWithTicket } from '../src/vendor/deps.js'
 
 test('the welcome holding the new phone\'s token opens on that phone, not with what the QR shows', async () => {
+  await checkWelcome(async () => 'session-with-the-qr', 'session-with-the-qr')
+  await checkWelcome(async () => undefined)
+  await checkWelcome(async () => { throw new Error('unavailable') })
+})
+
+async function checkWelcome(visible: () => Promise<string | undefined>, expected?: string) {
   const machine = await generateKeyPair()
   const machinePublicKey = await exportPublicKey(machine.publicKey)
   const phone = await generateKeyPair()
@@ -39,7 +45,7 @@ test('the welcome holding the new phone\'s token opens on that phone, not with w
     now: Date.now,
     onPaired: async () => {},
     forget: async () => {},
-    session: 'session-with-the-qr',
+    session: visible,
   })
 
   await session.start()
@@ -55,9 +61,10 @@ test('the welcome holding the new phone\'s token opens on that phone, not with w
   try { opened = await openWithTicket({ ticketId, secret }, replies[0]!) } catch { opened = undefined }
   expect(opened).toBe(undefined)
   // The phone that said hello opens it with its own pair key.
-  // It names the session that showed the QR, which the phone opens once paired.
-  expect(await openWelcome(phoneKey, ticketId, replies[0]!)).toMatchObject({ kind: 'welcome', computer: 'DEV-LAPTOP', session: 'session-with-the-qr' })
-})
+  const welcome = await openWelcome(phoneKey, ticketId, replies[0]!)
+  expect(welcome).toMatchObject({ kind: 'welcome', computer: 'DEV-LAPTOP' })
+  expect(welcome?.session).toBe(expected)
+}
 
 /** A ticket up to the code step: a phone said hello and the computer shows its code. */
 async function atCode(sendReply: () => Promise<void> = async () => {}) {

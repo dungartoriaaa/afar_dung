@@ -20,7 +20,7 @@ import { answerAsk, asksOpen, NO_HOOK_BUDGET, servePhoneCards, type PhoneMay } f
 import { engineWaits } from './engine-waits'
 import { isHost, startHost, stopHost } from './host'
 import { linkDesktopStart } from '../launch/desktop'
-import { HIDDEN } from './hidden'
+import { HIDDEN, hideHelperSession } from './hidden'
 import { noteOnComputer } from './notices'
 import { holdEnvRelay } from '../own-relay/follow'
 import { onRelayRestart } from '../own-relay/upgrade'
@@ -47,6 +47,7 @@ type State = {
   initializing?: Promise<void>
   /** Looks for another relay chosen with `/afar relay`, here or in another terminal. */
   follow?: { cancel(): void }
+  checkedHelper?: boolean
   generation: number
   titles: Map<string, string>
   deps: Dependencies
@@ -171,6 +172,12 @@ export async function lastReply($: EngineInterface): Promise<string | undefined>
 
 async function start($: EngineInterface, state: State, current: number) {
   if (!(await engineIsSupported($))) return
+  // Only at startup, so an explicit /afar show can bring this session back.
+  if (!state.checkedHelper) {
+    const hidden = await hideHelperSession($)
+    state.checkedHelper = true
+    if (hidden) return
+  }
   const isHostHere = await isHost($)
   // A relay AFAR_RELAY_URL names that the phones are not on: this computer stays where they are until the
   // person says yes on the computer (own-relay/follow.ts; register.tsx asks).
@@ -451,7 +458,11 @@ export function installMirror(on: On, deps: Dependencies = {}) {
       return { text: 'This session no longer shows on your phones. /afar show brings it back.' }
     }
     if (word === 'show') {
-      await $.store.delete(HIDDEN + await $.session.id())
+      // The startup marker may still be in flight when the first command runs.
+      const id = await $.session.id()
+      await state.initializing
+      state.checkedHelper = true
+      await $.store.delete(HIDDEN + id)
       await ready($, state)
       await showStatus($, state)
       return { text: 'This session shows on your phones again.' }

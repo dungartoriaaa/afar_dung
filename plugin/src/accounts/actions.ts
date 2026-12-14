@@ -8,6 +8,8 @@ import { openUnder, type OpenRefusal } from './open'
 import { addProfile, findProfile, forgetProfile, listProfiles, type AddRefusal, type Profile } from './profiles'
 import { accountRoots, type AccountRoots } from './roots'
 import { bringOver, findConversation, otherConversations, type BringRefusal } from './transcripts'
+import { forgetDesktopAccount } from './desktop/registry'
+import { desktopRows } from './desktop/switch'
 
 // What /afar account, /afar sessions and the Accounts tab do at the computer:
 // each answers in the words the pane or the command shows.
@@ -52,9 +54,20 @@ async function profilesHere($: EngineInterface): Promise<{ roots: AccountRoots; 
 }
 
 export async function accountRows($: EngineInterface): Promise<AccountRow[]> {
+  // In Claude Desktop, Desktop's own accounts: its sign-in is not a profile's (accounts/desktop/switch.ts).
+  const desktop = await desktopRows($).catch(() => undefined)
+  if (desktop) {
+    return desktop.accounts.map(a => ({
+      id: DESKTOP_ROW + a.id, label: a.label, folder: a.folder, kind: 'desktop' as const,
+      ...(a.email && { email: a.email }), isDefault: false, isCurrent: a.id === desktop.currentId,
+    }))
+  }
   const found = await profilesHere($)
   return found ? found.profiles.map(p => rowOf(p, found.roots.current.home)) : []
 }
+
+/** A Claude Desktop account's row id: its id in accounts/desktop/registry.ts behind this. */
+export const DESKTOP_ROW = 'desktop:'
 
 /** Add account: the folder, then Claude Code opened in it for the person's /login. */
 export async function addAccount($: EngineInterface, label: string): Promise<Said> {
@@ -71,20 +84,45 @@ export async function addAccount($: EngineInterface, label: string): Promise<Sai
   }
 }
 
-/** Switch: a new terminal in this session's folder under that account; this session keeps running. */
+/**
+ * Switch: this conversation moves to that account, resumed in a new terminal,
+ * and this session ends once it runs there (accounts/moves.ts). An account not
+ * signed in yet, or a session Afar can't end, gets a new terminal in this
+ * folder instead, and this session keeps running.
+ */
 export async function switchAccount($: EngineInterface, name: string): Promise<Said> {
   const found = await profilesHere($)
   if (!found) return NO_HOME
   const profile = findProfile(found.profiles, name)
   if (!profile) return { text: `No account is called ${name.trim()}. /afar account lists them.`, isError: true }
   if (profile.isCurrent) return { text: `This session already runs on ${profile.label}.`, isError: false }
+  if (profile.email) {
+    const [me, sessions] = await Promise.all([$.session.id(), movableSessions($, found.roots, found.profiles).catch(() => [])])
+    const mine = sessions.find(s => s.sessionId === me)
+    if (mine?.isLive && mine.canStop && mine.cwd) {
+      const queued = moves.start([mine], profile, true, moveDeps($, found.roots, found.profiles, OPEN_REFUSALS))
+      if (queued) return { text: `Moving this conversation to ${profile.label}: it resumes in a new terminal, and this one ends.`, isError: false }
+    }
+  }
   const opened = await openUnder($, found.roots, profile, await $.session.cwd())
   if ('reason' in opened) return { text: `Couldn't switch to ${profile.label}: ${OPEN_REFUSALS[opened.reason]}.`, isError: true }
-  return { text: `Opened ${profile.label} in a new terminal in this folder. This session keeps running until you end it.`, isError: false }
+  return {
+    text: profile.email
+      ? `Opened ${profile.label} in a new terminal in this folder. This session keeps running until you end it.`
+      : `Opened ${profile.label} in a new terminal. Sign in there with /login, then Switch again to bring this conversation.`,
+    isError: false,
+  }
 }
 
 /** Remove account: Afar forgets it, and never deletes its folder. */
 export async function forgetAccount($: EngineInterface, id: string): Promise<Said> {
+  if (id.startsWith(DESKTOP_ROW)) {
+    const rows = await accountRows($)
+    if (rows.find(r => r.id === id)?.isCurrent) return { text: "That account can't be removed here.", isError: true }
+    const gone = await forgetDesktopAccount($, id.slice(DESKTOP_ROW.length))
+    return gone ? { text: `${gone.label} removed from Afar. Its folder stays where it is: ${gone.folder}.`, isError: false }
+      : { text: "That account can't be removed here.", isError: true }
+  }
   const found = await profilesHere($)
   const profile = found?.profiles.find(p => p.id === id)
   if (!profile || profile.isDefault || profile.isCurrent) return { text: "That account can't be removed here.", isError: true }
