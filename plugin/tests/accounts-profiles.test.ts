@@ -116,7 +116,7 @@ test('Remove account forgets it and leaves its folder; the default and this sess
   expect(pc.touched.filter(t => t.op === 'remove')).toEqual([])
 })
 
-test('Switch opens this folder under the other account, the default one without any profile folder', async () => {
+test('Switch to an account not signed in opens this folder under it for /login, the default one without any profile folder', async () => {
   const pc = fakeComputer({
     version: VERSION,
     env: { CLAUDE_CONFIG_DIR: PROFILES + '/personal', CLAUDE_CODE_PLUGIN_CACHE_DIR: DEFAULT + '/plugins/', TMUX: '/tmp/tmux,1,0' },
@@ -125,7 +125,7 @@ test('Switch opens this folder under the other account, the default one without 
   expect(await switchAccount(pc.$, 'personal')).toEqual({ text: 'This session already runs on Personal.', isError: false })
   expect(await switchAccount(pc.$, 'Nope')).toEqual({ text: 'No account is called Nope. /afar account lists them.', isError: true })
   expect(await switchAccount(pc.$, 'default')).toEqual({
-    text: 'Opened Default in a new terminal in this folder. This session keeps running until you end it.', isError: false })
+    text: 'Opened Default in a new terminal. Sign in there with /login, then Switch again to bring this conversation.', isError: false })
   expect(pc.launched()).toMatch(/exec 'env' '-u' 'CLAUDE_CONFIG_DIR' 'CLAUDE_CODE_PLUGIN_CACHE_DIR=\/home\/me\/\.claude\/plugins' '\/usr\/local\/bin\/claude' --session-id /)
 })
 

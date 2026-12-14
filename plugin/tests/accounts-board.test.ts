@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { moveSessions, moveRows, preferAccount } from '../src/accounts/actions'
+import { moveSessions, moveRows, preferAccount, switchAccount } from '../src/accounts/actions'
 import { accountBoard, boardOf, movableSessions, preferredAccount, preferredOf, setPreferred, type MovableSession } from '../src/accounts/board'
 import type { Resume } from '../src/accounts/open'
 import { askToStop, createMoves, moveDeps, moveOne, serveStopAsk, type MoveDeps, type MoveRow } from '../src/accounts/moves'
@@ -231,4 +231,18 @@ test('a stop ask is taken by the session it names alone, once, as /exit typed at
   expect(ran).toEqual([{ command: 'exit' }])
   expect(await serveStopAsk(pc.$, A)).toBe(false)
   expect(ran.length).toBe(1)
+})
+
+test('Switch at a terminal carries this conversation to a signed-in account, resumed there, and this session ends once it runs', async () => {
+  // A conversation of its own: the queue is this process's, and an earlier test's move of A may still be under way.
+  const E = '55555555-5555-4555-8555-555555555555'
+  const { pc } = await computer([{ id: E, surface: 'cli' }])
+  pc.files.set(`${DEFAULT}/projects/${PROJECT}/${E}.jsonl`, { text: rows(SHOP, 'Tidy the cart'), mtimeMs: NOW })
+  Object.assign(pc.$.session, { id: async () => E })
+  expect(await switchAccount(pc.$, 'work')).toEqual({
+    text: 'Moving this conversation to Work: it resumes in a new terminal, and this one ends.', isError: false })
+  expect(moveRows().rows.some(r => r.sessionId === E && r.target === 'Work')).toBe(true)
+  // An account still waiting for its sign-in opens for /login instead, and this session keeps running.
+  expect(await switchAccount(pc.$, 'new')).toEqual({
+    text: 'Opened New in a new terminal. Sign in there with /login, then Switch again to bring this conversation.', isError: false })
 })

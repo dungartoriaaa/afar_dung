@@ -15,6 +15,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { build, context, transform } from 'esbuild'
+import { minify } from 'terser'
 
 const common = {
   bundle: true,
@@ -55,6 +56,17 @@ const BUILD_PLACEHOLDER = '__AFAR_BUILD_ID__'
 const declaredExport = {
   name: 'declared-export',
   setup(build) {
+    // The hook scanner follows $ by name. Only shorten identifiers in plain
+    // TypeScript modules outside the UI that do not handle the engine.
+    build.onLoad({ filter: /[\\/]src[\\/].*\.ts$/ }, async ({ path }) => {
+      if (/[\\/]src[\\/]ui[\\/]/.test(path)) return
+      const source = await readFile(path, 'utf8')
+      if (/EngineInterface|\$\./.test(source)) return
+      const { code } = await transform(source, {
+        loader: 'ts', target: common.target, format: 'esm', minifyIdentifiers: true,
+      })
+      return { contents: code }
+    })
     build.onEnd(async result => {
       if (result.errors.length) return
       const text = result.outputFiles[0].text
@@ -65,8 +77,20 @@ const declaredExport = {
       }
       // A whitespace-only print spells optimized !0/!1 as true/false again. The loader reads literal
       // matcher values (including isInteractive) and needs the original identifier names at call sites.
+      // esbuild lowers top-level const to var. The scanner only follows $
+      // into a function declaration or a function bound with const.
       const exported = text.replace(trailingExport, '').replace(declaration, 'export function register(')
-      const { code: declared } = await transform(exported, {
+        .replace(/^var (?=\w+ = async \(\$\d*[,)])/gm, 'const ')
+      // Shorten locals only. The scanner follows $ through named functions
+      // and reads literal matchers, so leave those names and expressions alone.
+      // esbuild can suffix both names when another module binds them.
+      const reserved = [...new Set(exported.match(/(?<![\w$])(?:\$|on)\d*(?![\w$])/g))]
+      const { code } = await minify(exported, {
+        ecma: 2023,
+        compress: false,
+        mangle: { reserved, keep_fnames: true },
+      })
+      const { code: declared } = await transform(code, {
         target: common.target,
         minifyWhitespace: true,
         legalComments: 'none',
@@ -76,7 +100,6 @@ const declaredExport = {
       const id = createHash('sha256').update(declared).digest('hex').slice(0, 12)
       const hooksCode = declared.replaceAll(BUILD_PLACEHOLDER, id)
       const bytes = Buffer.byteLength(hooksCode)
-      // 993,538 -> 959,081 bytes (2026-12-11), leaving 35,919 before the 995,000-byte guard.
       // The loader limit is 1,048,576 bytes, but 2.1.335 refused 1,007,842 bytes in a full test run.
       if (bytes > 995_000) throw new Error(`${HOOKS} is ${bytes} bytes, over the 995,000-byte guard`)
       await writeFile(HOOKS, hooksCode)
