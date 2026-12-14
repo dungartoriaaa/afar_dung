@@ -11,6 +11,8 @@ const GLIDE_MS = 1000;
 /** A flick has stopped once no scroll event came for this long. */
 const STILL_MS = 120;
 
+const takesOut = (record: MutationRecord) => [...record.removedNodes].some(node => node.nodeType === 1);
+
 /** A row noted where it was: its top in the content and on screen. */
 interface Mark {
   id: string;
@@ -64,6 +66,8 @@ export function threadScroll() {
   /** DOM changes seen, and how many of them a layout has drawn: the row read is noted only from a layout that has all. */
   let changes = 0;
   let laidOut = 0;
+  /** The last of them that took an element out: only that can shorten the content enough for the browser to pull the view up. */
+  let lastCut = 0;
   /** The view's scroll position at the last scroll event, to tell a scroll up from rows growing below. */
   let lastTop = 0;
   let isTouching = false;
@@ -232,7 +236,7 @@ export function threadScroll() {
     const isUp = top < lastTop - 1;
     // WebKit clamps scrollTop while a turn's rows are replaced, even if the final
     // layout is still tall. Its scroll event can arrive before ResizeObserver.
-    if (pinned && isUp && laidOut !== changes && !isUserScrolling()) {
+    if (pinned && isUp && laidOut < lastCut && !isUserScrolling()) {
       keep();
       return;
     }
@@ -275,11 +279,16 @@ export function threadScroll() {
       watch?.observe(content);
       watch?.observe(scroller);
       // Changes to the rows, for `note`: drawn by the next frame's layout, or made up for by `keep` in it.
-      const changed = typeof MutationObserver === "undefined" ? undefined : new MutationObserver(() => {
+      const changed = typeof MutationObserver === "undefined" ? undefined : new MutationObserver(records => {
         const seen = ++changes;
         // Replacing a markdown block can temporarily shorten it without changing
         // its final height. No resize follows in that case to restore the end.
-        if (pinned && !isUserScrolling() && scroller.scrollTop < lastTop - 1) keep();
+        // A view moved up as rows only came or a clock ticked was moved by someone:
+        // the browser's find, a screen reader.
+        if (records.some(takesOut)) {
+          lastCut = seen;
+          if (pinned && !isUserScrolling() && scroller.scrollTop < lastTop - 1) keep();
+        }
         requestAnimationFrame(() => setTimeout(() => (laidOut = Math.max(laidOut, seen))));
       });
       changed?.observe(content, { childList: true, subtree: true, characterData: true });

@@ -77,23 +77,32 @@ describe("threadScroll", () => {
     dispose();
   });
 
-  it("keeps following when replacing a streamed block clamps the scroll position without resizing the content", () => {
-    let changed: () => void = () => {};
+  /** Opens a thread, moves the view up with no finger, wheel or key, and reports a change to the rows before the scroll event. */
+  function movedUpDuring(records: object[]) {
+    let changed: (records: object[]) => void = () => {};
     vi.stubGlobal("MutationObserver", class {
-      constructor(callback: () => void) { changed = callback; }
+      constructor(callback: (records: object[]) => void) { changed = callback; }
       observe() {}
       disconnect() {}
     });
     const { list, scroll, dispose } = open(5_000);
     try {
       list.scrollTop -= 400;
-      changed();
+      changed(records);
       scroll.onScroll();
-      expect([scroll.isPinned(), fromEnd(list)]).toEqual([true, 0]);
+      return [scroll.isPinned(), fromEnd(list)];
     } finally {
       dispose();
       vi.unstubAllGlobals();
     }
+  }
+
+  it("keeps following when replacing a streamed block clamps the scroll position without resizing the content", () => {
+    expect(movedUpDuring([{ removedNodes: [{ nodeType: 1 }] }])).toEqual([true, 0]);
+  });
+
+  it("stays where the browser's find or a screen reader moved the view, as a row comes or a clock ticks", () => {
+    expect(movedUpDuring([{ removedNodes: [] }, { removedNodes: [{ nodeType: 3 }] }])).toEqual([false, 400]);
   });
 
   it("leaves the end on a scroll up, and the jump goes back to it", () => {
