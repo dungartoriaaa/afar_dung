@@ -2,7 +2,8 @@ import type { EngineInterface } from 'claude-code'
 import { features } from '../compat/features'
 import { cutApi, isDerivedId, recentApi, recentRows, type ApiRow, type Row } from '../compat/session'
 import type { Message } from '../vendor/deps.js'
-import { imageRef, imageReply, imagesIn } from './images'
+import { imageRef, imageReply, imagesIn, sizeOfId } from './images'
+import { OLDER_READ_MOST } from './older'
 import { shotRef } from './shots'
 import { unframed } from './prompt'
 import { COMMAND_OUTPUT_MAX, NO_RESPONSE, midTurnWords, notes, typedWords, userPieces } from './notes'
@@ -173,13 +174,17 @@ export async function historyRead($: EngineInterface, sessionId: string, last: n
   if (!page.rows.length) return page
   const disk = await savedBranch($, sessionId, read, last).catch(() => undefined)
   if (!disk) return page
-  // The live API stops at compaction. Only extend a complete, matching suffix.
-  if (disk.compacted && read.length < last && disk.rows.length > read.length) {
-    const older = historyRows(sessionId, disk.rows.slice(-last), cutApi(disk.messages, last), last)
-    return { rows: older.rows, hasMore: disk.rows.length > last || (!disk.isWhole && disk.canGrow) }
-  }
+  const older = compactedPage(sessionId, read, last, disk)
+  if (older) return older
   const saved = savedDeliveries(sessionId, read, last, disk)
   return saved ? { ...page, rows: withSavedDeliveries(page.rows, saved.rows, saved.ids) } : page
+}
+
+/** The live API stops at compaction. Only extend a complete, matching suffix. */
+function compactedPage(sessionId: string, native: Row[], last: number, disk: Read) {
+  if (!disk.compacted || native.length >= last || disk.rows.length <= native.length) return
+  const page = historyRows(sessionId, disk.rows.slice(-last), cutApi(disk.messages, last), last)
+  return { rows: page.rows, hasMore: disk.rows.length > last || (!disk.isWhole && disk.canGrow) }
 }
 
 /** A file still showing an older branch supplies nothing to the live page. */
@@ -206,12 +211,16 @@ function savedDeliveries(sessionId: string, rows: Row[], last: number, read: Rea
   return { rows: page.rows, ids: deliveries, messages: read.messages }
 }
 
-/** An image on an absorbed prompt the native API omitted, restricted to this session's visible deliveries. */
+/** An image the native API omitted, only if the verified history page shows its reference. */
 export async function savedDeliveryImage($: EngineInterface, sessionId: string, mediaId: string) {
-  const native = await recentRows($, HISTORY_MOST)
-  const disk = await savedBranch($, sessionId, native, HISTORY_MOST)
+  if (sizeOfId(mediaId) === undefined) return
+  const native = await recentRows($, OLDER_READ_MOST)
+  const disk = await savedBranch($, sessionId, native, OLDER_READ_MOST)
   if (!disk) return undefined
-  const saved = savedDeliveries(sessionId, native, HISTORY_MOST, disk)
+  const older = compactedPage(sessionId, native, OLDER_READ_MOST, disk)
+  if (older) return older.rows.some(m => m.type === 'media.ref' && m.mediaId === mediaId)
+    ? imageReply(sessionId, mediaId, disk.messages) : undefined
+  const saved = savedDeliveries(sessionId, native, OLDER_READ_MOST, disk)
   if (saved?.rows.some(m => m.type === 'media.ref' && m.mediaId === mediaId && saved.ids.has(m.rowId)))
     return imageReply(sessionId, mediaId, saved.messages)
   return undefined

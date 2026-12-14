@@ -7,7 +7,7 @@ import { sessionCommands } from '../src/mirror/commands'
 import { phoneControls } from '../src/mirror/controls'
 import { closedHistory, closedImage } from '../src/views/closed'
 import { mediaIdOf } from '../src/views/images'
-import { historyRead, historyRows } from '../src/views/history'
+import { historyRead, historyRows, savedDeliveryImage } from '../src/views/history'
 import { cutApi } from '../src/compat/session'
 import { transcriptMessages } from '../src/views/transcript'
 import { parseMessage, type Message } from '../src/vendor/deps.js'
@@ -155,7 +155,8 @@ test('a compaction link beyond the first read grows the window and preserves pag
 test('a live page extends a matching compacted suffix but never a different branch', async () => {
   const boundary = { type: 'system', subtype: 'compact_boundary', uuid: 'c', logicalParentUuid: 'a' }
   const current = [user('new', 'c', 'After'), reply('b', 'new', 'm2', said('Done'))]
-  const text = transcript(user('old', null, 'Before'), reply('a', 'old', 'm1', said('Ok')), boundary, ...current)
+  const image = { type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'iVBORw0KGgo=' } }
+  const text = transcript(user('old', null, [said('Before'), image]), reply('a', 'old', 'm1', said('Ok')), boundary, ...current)
   const native = transcriptMessages(transcript(...current))
   const host = { session: { info: async () => ({ transcriptPath: '/test/live.jsonl' }),
     messages: async ({ as }: { as?: string }) => as ? native.messages : native.rows },
@@ -163,8 +164,13 @@ test('a live page extends a matching compacted suffix but never a different bran
   } as unknown as import('claude-code').EngineInterface
   const prompts = async () => (await historyRead(host, 'live-compacted', 50)).rows.flatMap(m => m.type === 'turn.start' ? [m.text] : [])
   expect(await prompts()).toEqual(['Before', 'After'])
+  const ref = (await historyRead(host, 'live-compacted', 50)).rows.find(m => m.type === 'media.ref')
+  if (ref?.type !== 'media.ref') throw new Error('Missing image from the earlier page')
+  const open = () => savedDeliveryImage(host, 'live-compacted', ref.mediaId)
+  expect((await open())?.[0]?.type).toBe('media.chunk')
   native.rows[0]!.uuid = 'different'
   expect(await prompts()).toEqual(['After'])
+  expect(await open()).toBe(undefined)
 })
 
 test('a closed conversation page holds the rows its live session would send', async () => {
