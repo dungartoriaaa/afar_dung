@@ -1,8 +1,8 @@
 export default {
   path: "/de/",
-  updated: "2026-12-14",
-  title: "Afar: Claude Code auf dem Handy und in deinem eigenen Chrome",
-  description: "Kostenloses Open-Source-Plugin für Claude Code: Sitzungen am Handy verfolgen, Befehle freigeben, Prompts senden. Claude nutzt dein Chrome mit deinen Logins.",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | Handy-Fernsteuerung und Chrome",
+  description: "Afar for Claude Code ist ein Open-Source-Plugin für Claude Code. Es steuert Sitzungen vom Handy und automatisiert Aufgaben in deinem angemeldeten Chrome-Profil.",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "Was du auf dem Handy siehst",
       items: [
         { picture: "home", title: "Alle Sitzungen", body: "Zuerst kommt, was dich braucht, dann die letzten Sitzungen und die Projekte." },
-        { picture: "approve", title: "Befehle, die auf dein Ja warten", body: "Dieselben Optionen, die Claude Code am Computer anbietet. Die erste Antwort zählt." },
+        { picture: "approve", title: "Befehle, die auf dein Ja warten", body: "Befehle am Handy erlauben oder ablehnen. Die erste Antwort zählt." },
         { picture: "thread", title: "Claude bei der Arbeit", body: "Antworten erscheinen, während Claude sie schreibt. Änderungen siehst du als Diff." },
         { picture: "chromeSteps", title: "Schritte im Browser", body: "Das Profil, das Claude gewählt hat, jede Seite, jeder Klick und die Screenshots." },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "Keine neue Anmeldung", body: "Die Erweiterung hat kein eigenes Konto. Auf deinen Websites bleibst du angemeldet wie bisher." },
         { icon: "laptop", title: "Nur dieser Computer", body: "Die Erweiterung spricht nur mit Afar auf demselben Computer. Diese Verbindung läuft nicht über die Cloud." },
-        { icon: "tabs", title: "Eine eigene Tabgruppe", body: "Claude verschiebt deine Tabs nie. Tippst du in einem Tab, den Claude gerade nutzt, wartet Claude, bis du ihn zurückgibst." },
+        { icon: "tabs", title: "Eine eigene Tabgruppe", body: "Jede Sitzung hat ihre eigene Tabgruppe. Tippst du in einem Tab, den Claude gerade nutzt, wartet Claude, bis du ihn zurückgibst." },
         { icon: "password", title: "Passwörter gibst du ein", body: "Claude ist angewiesen, Passwörter, Einmalcodes und Kartennummern dir zu überlassen." },
       ],
       more: "Einrichtung, Grenzen und der Unterschied zur Erweiterung von Anthropic: [Afar und Claude in Chrome](page:chrome).",

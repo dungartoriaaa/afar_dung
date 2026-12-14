@@ -6,14 +6,14 @@ const ISSUES = "https://github.com/nk-batman21/afar/issues";
 
 export default {
   path: "/zh-cn/claude-code-remote-with-api-key/",
-  updated: "2026-12-14",
-  title: "Claude Code 用 API 密钥，也能远程操控 | Afar",
-  description: "Claude Code 使用 API 密钥或自己的 ANTHROPIC_BASE_URL 时，也能用手机跟进。哪些功能要登录 claude.ai，哪些不用，哪些已经测试过。",
+  updated: "2026-12-15",
+  title: "用 API Key 从手机远程控制 | Afar for Claude Code",
+  description: "用 API Key 或自定义 Base URL 运行 Claude Code 时，如何从手机远程操作？查看 Linux 本地模拟服务验证过的操作，以及仍未测试的云服务。",
   sections: [
     {
       type: "hero",
       title: "使用 API 密钥，也能用手机操控 Claude Code",
-      lead: "Afar 在 Claude Code 里运行，不改动它的登录方式，所以使用 API 密钥或自己的 base URL 也可以。",
+      lead: "Afar 沿用现有的 Claude Code 会话。API 密钥和自定义 base URL 的测试在 Linux 上完成，使用的是本地测试服务器。",
       visual: { kind: "shell", command: "export ANTHROPIC_API_KEY=...\nclaude\n/afar", phone: "approve" },
     },
     {
@@ -40,7 +40,7 @@ export default {
       title: "哪些情况已经测试过",
       list: [
         "**API 密钥或自己的 base URL：** 2026 年 12 月 14 日在 Linux 上用 Claude Code 2.1.346 试过，分别使用了 `ANTHROPIC_API_KEY` 和 `ANTHROPIC_AUTH_TOKEN`。`ANTHROPIC_BASE_URL` 指向一台测试服务器，不是真实的提供商。在手机尺寸的浏览器里，配对、查看会话、发送提示词、批准和拒绝命令都能正常使用。",
-        `**Amazon Bedrock、Google Cloud 的 Agent Platform 和 Microsoft Foundry：** 还没有测试过。Afar 从不与模型提供商通信，所以应该同样能用。如果不行，请[报告问题](${ISSUES})。`,
+        `**Amazon Bedrock、Google Cloud 的 Agent Platform 和 Microsoft Foundry：** 尚未测试。如遇问题，请[报告问题](${ISSUES})。`,
         "**Chrome：** Afar 连接 Chrome 也不需要账号，但需要 Claude Code 2.1.328 或更高版本，以及 Afar Browser Link 扩展（[工作方式](page:chrome)）。",
       ],
     },
@@ -61,7 +61,7 @@ export default {
       type: "faq",
       items: [
         { docs: "用 Afar 需要哪种 Claude 套餐？API 密钥也能用吗？" },
-        { docs: "有没有 Claude Code Remote Control 的替代方案？" },
+        { docs: "要花钱吗？" },
         { q: "我的网关能看到 Afar 的内容吗？", a: "网关只能看到 Claude Code 自己发出的请求。手机与电脑之间的内容经由你选择的中继传输，全程端到端加密，从不经过模型提供商。" },
         { docs: "使用 Afar 需要 VPN、开放端口或自建服务器吗？" },
         { docs: "有没有不用额外登录的 Claude in Chrome 替代方案？" },

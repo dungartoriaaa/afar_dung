@@ -2,8 +2,8 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/de";
 
 export default {
   path: "/de/claude-code-vom-handy-steuern/",
-  updated: "2026-12-14",
-  title: "Claude Code vom Handy aus steuern | Afar",
+  updated: "2026-12-15",
+  title: "Befehle per iPhone und Android erlauben | Afar for Claude Code",
   description: "Claude Code live verfolgen, Befehle freigeben, Fragen beantworten und Prompts senden. Ohne Anmeldung auf dem Handy, ohne VPN, Ende-zu-Ende-verschlüsselt.",
   sections: [
     {
@@ -33,7 +33,7 @@ export default {
       type: "feature",
       title: "Freigeben, ohne zurückzulaufen",
       body: [
-        "Wenn Claude Code um Erlaubnis fragt, zeigt das Handy dieselbe Anfrage mit den Optionen von Claude Code, einschließlich „don't ask again“, wenn Claude Code eine Regel vorschlägt.",
+        "Befehle von Claude Code kannst du am Handy erlauben oder ablehnen. Einige Anfragen von Claude Desktop selbst kannst du am Handy nur ablehnen. Zustimmen kannst du nur am Computer.",
         "Eine Option, die eine dauerhafte Regel speichert, musst du kurz gedrückt halten. So kann ein versehentliches Antippen keine Regel anlegen. Ein Fehler, eine Zeitüberschreitung oder eine abgebrochene Verbindung gibt nie etwas frei: Die Anfrage bleibt am Computer offen.",
       ],
       pictures: ["home", "approve"],

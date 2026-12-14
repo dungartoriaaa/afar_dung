@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/pt-BR";
 
 export default {
   path: "/pt-br/alternativa-ao-claude-in-chrome/",
-  updated: "2026-12-14",
-  title: "Alternativa ao Claude in Chrome para o Claude Code | Afar",
-  description: "O Claude Code usa o seu próprio perfil do Chrome, sem conta na extensão. O Afar ao lado do Claude in Chrome: login, instalação, navegadores e permissões.",
+  updated: "2026-12-15",
+  title: "Usar seu perfil habitual do Chrome | Afar for Claude Code",
+  description: "Use o Claude Code no perfil do Chrome em que já fez login. Compare Afar Browser Link e Claude in Chrome em configuração, acesso a abas e controle manual.",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "Você vê o que ele faz e pode parar",
       body: "O painel da extensão lista o grupo de guias do Claude em cada sessão e tem um botão que para o Claude neste navegador. Em uma guia que você mesmo abriu, escolha uma sessão e clique uma vez para passá-la ao Claude.",
       list: [
-        "O Claude só fecha as suas guias quando você pede e nunca as move.",
+        "O Claude recebe instruções para manter suas guias no lugar e só fechá-las quando você pedir.",
         "Se você digitar em uma guia que ele está usando, ele espera até você devolver o controle.",
         "As regras de negação nas configurações do Claude Code também valem para as ferramentas de navegador do Afar.",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "Existe alternativa ao Claude in Chrome que não peça outro login?" },
         { docs: "Como fazer o Claude Code usar o Chrome em que já estou logado?" },
         { docs: "Como escolher o perfil do Chrome que o Claude vai usar?" },
-        { docs: "Várias sessões podem usar o Chrome ao mesmo tempo sem misturar as abas?" },
+        { q: "Várias sessões podem usar o Chrome ao mesmo tempo sem misturar as abas?", a: "Cada sessão tem seu próprio grupo de guias. O Claude recebe instruções para manter suas guias no lugar e só fechá-las quando você pedir." },
         { docs: "O Afar funciona no Microsoft Edge ou no Brave?" },
         { docs: "Como impedir que o Claude faça algo arriscado no navegador?" },
       ],

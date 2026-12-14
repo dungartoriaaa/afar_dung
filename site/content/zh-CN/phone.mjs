@@ -2,8 +2,8 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/zh-CN";
 
 export default {
   path: "/zh-cn/control-claude-code-from-phone/",
-  updated: "2026-12-14",
-  title: "用手机操控 Claude Code | Afar",
+  updated: "2026-12-15",
+  title: "用 iPhone 或安卓手机审批命令 | Afar for Claude Code",
   description: "用手机实时查看 Claude Code 会话，也能批准命令、回答问题、发送提示词。手机上不用登录，不需要 VPN，全程端到端加密。",
   sections: [
     {
@@ -33,7 +33,7 @@ export default {
       type: "feature",
       title: "不用走回电脑前也能审批",
       body: [
-        "Claude Code 请求权限时，手机会显示同一个请求，以及 Claude Code 自己的选项。如果 Claude Code 建议了规则，也会出现“don't ask again”选项。",
+        "你可以在手机上批准或拒绝 Claude Code 的命令。对于 Claude Desktop 自己弹出的部分请求，手机只能拒绝，批准需要在电脑上操作。",
         "会写入长期规则的选项需要短暂长按，误触不会生效。出错、超时或断线都不会批准任何请求，确认提示仍留在电脑上。",
       ],
       pictures: ["home", "approve"],

@@ -1,8 +1,8 @@
 export default {
   path: "/es/",
-  updated: "2026-12-14",
-  title: "Afar: Claude Code en tu teléfono y Claude en tu propio Chrome",
-  description: "Plugin gratuito y de código abierto para Claude Code. Sigue sesiones, aprueba comandos y envía mensajes desde el teléfono. Claude trabaja en tu propio Chrome.",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | Control móvil y tareas en Chrome",
+  description: "Afar for Claude Code es un plugin de código abierto para controlar Claude Code desde el móvil y automatizar tareas en tu Chrome con la sesión iniciada.",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "Qué ves en el teléfono",
       items: [
         { picture: "home", title: "Todas las sesiones", body: "Primero las que te necesitan, luego las recientes y los proyectos." },
-        { picture: "approve", title: "Comandos por aprobar", body: "Las mismas opciones que Claude Code da en la computadora. Se aplica la primera respuesta." },
+        { picture: "approve", title: "Comandos por aprobar", body: "Aprueba o rechaza comandos desde el teléfono. Cuenta la primera respuesta." },
         { picture: "thread", title: "El trabajo en vivo", body: "Las respuestas aparecen mientras Claude las escribe. En cada edición ves las diferencias." },
         { picture: "chromeSteps", title: "Los pasos en tu navegador", body: "El perfil que eligió Claude, cada página y cada clic, y las capturas de pantalla." },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "Sin volver a iniciar sesión", body: "La extensión no tiene cuenta propia. Tus sesiones en los sitios siguen abiertas como estaban." },
         { icon: "laptop", title: "Solo en esta computadora", body: "La extensión solo se comunica con Afar en la misma computadora. No hay intermediarios en la nube." },
-        { icon: "tabs", title: "Su propio grupo de pestañas", body: "Claude nunca mueve tus pestañas. Si escribes en una que está usando, espera a que se la devuelvas." },
+        { icon: "tabs", title: "Su propio grupo de pestañas", body: "Cada sesión tiene su propio grupo de pestañas. Si escribes en una que está usando, espera a que se la devuelvas." },
         { icon: "password", title: "Las contraseñas las pones tú", body: "Afar le indica a Claude que te deje a ti las contraseñas, los códigos de un solo uso y los números de tarjeta." },
       ],
       more: "Configuración, límites y diferencias con la extensión de Anthropic: [Afar y Claude in Chrome](page:chrome).",

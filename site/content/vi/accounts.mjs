@@ -3,7 +3,7 @@ const DOCS = "https://code.claude.com/docs/en";
 export default {
   path: "/vi/nhieu-tai-khoan-claude-code/",
   updated: "2026-12-14",
-  title: "Dùng nhiều tài khoản Claude Code trên một máy | Afar",
+  title: "Dùng nhiều tài khoản trên cùng một máy | Afar for Claude Code",
   description: "Giữ tài khoản Claude Code công việc và cá nhân trên cùng một máy. Mỗi tài khoản có thư mục và đăng nhập riêng, chọn cho từng phiên trên máy hoặc điện thoại.",
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
       title: "Bạn làm được gì",
       items: [
         { title: "Thêm tài khoản", body: "Gõ `/afar account add Personal`. Afar tạo thư mục profile và mở terminal ở đó để bạn đăng nhập bằng `/login`." },
-        { title: "Mở dự án bằng tài khoản đó", body: "`/afar account Personal` mở terminal mới trong cùng dự án, chạy bằng tài khoản đó. Phiên bạn đang dùng vẫn chạy." },
+        { title: "Mở dự án bằng tài khoản đó", body: "`/afar account Personal` chuyển cuộc trò chuyện đủ điều kiện sang terminal mới của tài khoản đó. Phiên cũ kết thúc sau khi phiên mới tiếp tục. Nếu cần đăng nhập, dùng `/login` trong terminal mới." },
         { title: "Nói bằng lời thường", body: "Bảo Claude “mở dự án này bằng tài khoản cá nhân của tôi”, không cần nhớ lệnh." },
         { title: "Xem tất cả ở một chỗ", body: "`/afar dashboard` mở một trang ngay trên máy này, có đủ các tài khoản, phiên đang chạy của từng tài khoản và tài khoản mà phiên mới từ điện thoại sẽ dùng." },
       ],

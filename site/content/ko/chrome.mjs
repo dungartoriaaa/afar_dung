@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/ko";
 
 export default {
   path: "/ko/claude-in-chrome-alternative/",
-  updated: "2026-12-14",
-  title: "Claude Code용 Claude in Chrome 대안 | Afar",
-  description: "확장 프로그램에 계정을 두지 않고 Claude Code가 내 Chrome 프로필을 쓰게 하세요. Afar와 Claude in Chrome의 로그인, 설정, 지원 브라우저, 권한을 비교합니다.",
+  updated: "2026-12-15",
+  title: "로그인된 Chrome 프로필 사용하기 | Afar for Claude Code",
+  description: "Claude Code에서 로그인한 내 Chrome 프로필을 사용하는 방법입니다. Afar Browser Link와 Claude in Chrome의 설정, 탭 접근 권한, 직접 조작하는 경우를 비교합니다.",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "직접 확인하고 중지할 수 있습니다",
       body: "확장 프로그램 팝업에는 세션별 Claude 탭 그룹과 이 브라우저에서 Claude를 중지하는 버튼이 있습니다. 직접 연 탭에서는 세션을 고르고 한 번만 클릭하면 탭을 맡길 수 있습니다.",
       list: [
-        "Claude는 요청했을 때만 내 탭을 닫고, 내 탭을 옮기지 않습니다.",
+        "Claude는 사용자의 탭을 옮기지 않고 요청받을 때만 닫도록 지시받습니다.",
         "Claude가 사용 중인 탭에 직접 입력하면 탭을 다시 맡길 때까지 기다립니다.",
         "Claude Code 설정의 거부 규칙은 Afar의 브라우저 도구에도 적용됩니다.",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "추가 로그인 없이 Claude in Chrome을 대신할 수 있는 도구가 있나요?" },
         { docs: "Claude Code가 이미 로그인된 내 Chrome을 쓰게 하려면 어떻게 하나요?" },
         { docs: "Claude가 사용할 Chrome 프로필을 직접 고를 수 있나요?" },
-        { docs: "여러 세션에서 Chrome을 동시에 쓰면 탭이 섞이지 않나요?" },
+        { q: "여러 세션에서 Chrome을 동시에 쓰면 탭이 섞이지 않나요?", a: "세션마다 별도의 탭 그룹이 있습니다. Claude는 사용자의 탭을 옮기지 않고 요청받을 때만 닫도록 지시받습니다." },
         { docs: "Microsoft Edge나 Brave에서도 쓸 수 있나요?" },
         { docs: "Claude가 브라우저에서 위험한 작업을 하지 못하게 하려면 어떻게 하나요?" },
       ],

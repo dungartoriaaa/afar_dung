@@ -1,8 +1,8 @@
 export default {
   path: "/fr/",
-  updated: "2026-12-14",
-  title: "Afar : Claude Code sur votre téléphone et dans votre Chrome",
-  description: "Plugin Claude Code gratuit et open source. Suivez, approuvez et écrivez depuis le téléphone, et laissez Claude travailler dans votre Chrome déjà connecté.",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | Pilotage mobile et tâches dans Chrome",
+  description: "Afar for Claude Code est un plugin open source pour piloter Claude Code depuis un téléphone et automatiser des tâches dans son profil Chrome déjà connecté.",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "Ce que vous voyez sur le téléphone",
       items: [
         { picture: "home", title: "Toutes les sessions", body: "D’abord celles qui attendent votre réponse, puis les sessions récentes et les projets." },
-        { picture: "approve", title: "Les commandes à approuver", body: "Les choix que Claude Code propose sur l’ordinateur. La première réponse reçue fait foi." },
+        { picture: "approve", title: "Les commandes à approuver", body: "Acceptez ou refusez une commande sur le téléphone. La première réponse compte." },
         { picture: "thread", title: "Le travail en direct", body: "Les réponses s’affichent à mesure que Claude les écrit. Chaque modification s’affiche avec son diff." },
         { picture: "chromeSteps", title: "Les étapes dans le navigateur", body: "Le profil choisi par Claude, chaque page, chaque clic et les captures d’écran." },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "Pas besoin de vous reconnecter", body: "L’extension n’a pas de compte propre. Vous restez connecté à vos sites comme avant." },
         { icon: "laptop", title: "Cet ordinateur uniquement", body: "L’extension ne communique qu’avec Afar, sur le même ordinateur. Il n’y a pas de passerelle dans le cloud." },
-        { icon: "tabs", title: "Son propre groupe d’onglets", body: "Claude ne déplace jamais vos onglets. Si vous tapez dans un onglet qu’il utilise, il attend que vous le lui rendiez." },
+        { icon: "tabs", title: "Son propre groupe d’onglets", body: "Chaque session a son propre groupe d’onglets. Si vous tapez dans un onglet qu’il utilise, il attend que vous le lui rendiez." },
         { icon: "password", title: "Vos mots de passe restent à vous", body: "Afar demande à Claude de vous laisser saisir les mots de passe, les codes à usage unique et les numéros de carte." },
       ],
       more: "Configuration, limites et différences avec l’extension d’Anthropic : [Afar et Claude in Chrome](page:chrome).",

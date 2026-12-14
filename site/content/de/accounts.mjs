@@ -3,7 +3,7 @@ const DOCS = "https://code.claude.com/docs/en";
 export default {
   path: "/de/mehrere-claude-code-konten/",
   updated: "2026-12-14",
-  title: "Mehrere Claude-Code-Konten auf einem Computer nutzen | Afar",
+  title: "Mehrere Konten auf einem Rechner nutzen | Afar for Claude Code",
   description: "Berufliches und privates Claude-Code-Konto auf einem Computer, jedes mit eigenem Ordner und Login. Du wählst pro Sitzung, am Computer oder auf dem Handy.",
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
       title: "Was du damit machen kannst",
       items: [
         { title: "Ein Konto hinzufügen", body: "Gib `/afar account add Personal` ein. Afar legt einen Profilordner an und öffnet ein Terminal mit diesem Profil. Dort meldest du dich mit `/login` an." },
-        { title: "Ein Projekt damit öffnen", body: "`/afar account Personal` öffnet im selben Projekt ein neues Terminal unter diesem Konto. Die Sitzung, in der du gerade bist, läuft weiter." },
+        { title: "Ein Projekt damit öffnen", body: "`/afar account Personal` setzt ein übertragbares Gespräch in einem neuen Terminal unter diesem Konto fort. Erst dann endet die alte Sitzung. Melde dich bei Bedarf im neuen Terminal mit `/login` an." },
         { title: "Einfach darum bitten", body: "Sag Claude: „Öffne dieses Projekt mit meinem privaten Konto.“ Du musst dir keinen Befehl merken." },
         { title: "Alle Konten an einem Ort sehen", body: "`/afar dashboard` öffnet auf diesem Computer eine Seite mit allen Konten und ihren laufenden Sitzungen. Dort steht auch, welches Konto neue Sitzungen vom Handy nutzen." },
       ],

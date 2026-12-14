@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/es";
 
 export default {
   path: "/es/alternativa-a-claude-in-chrome/",
-  updated: "2026-12-14",
-  title: "Alternativa a Claude in Chrome para Claude Code | Afar",
-  description: "Claude Code usa tu propio perfil de Chrome, sin cuenta en la extensión. Afar frente a Claude in Chrome: inicio de sesión, instalación, navegadores y permisos.",
+  updated: "2026-12-15",
+  title: "Usar tu perfil habitual de Chrome | Afar for Claude Code",
+  description: "Usa Claude Code con tu perfil de Chrome y sus sesiones abiertas. Compara Afar Browser Link y Claude in Chrome en acceso a pestañas, ajustes y control manual.",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "Puedes ver lo que hace y detenerlo",
       body: "La ventana de la extensión muestra el grupo de pestañas de Claude de cada sesión y tiene un botón que detiene a Claude en este navegador. En una pestaña que abriste tú, elige una sesión y haz clic una vez para cedérsela.",
       list: [
-        "Claude solo cierra tus pestañas si se lo pides, y nunca las mueve.",
+        "Claude tiene instrucciones de dejar tus pestañas en su sitio y cerrarlas solo si se lo pides.",
         "Si escribes en una pestaña que está usando, espera a que se la devuelvas.",
         "Las reglas de denegación de la configuración de Claude Code también se aplican a las herramientas de navegador de Afar.",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "¿Hay una alternativa a Claude in Chrome que no pida otro inicio de sesión?" },
         { docs: "¿Cómo hago para que Claude Code use el Chrome en el que ya inicié sesión?" },
         { docs: "¿Cómo elijo el perfil de Chrome que usa Claude?" },
-        { docs: "¿Pueden varias sesiones usar Chrome a la vez sin mezclar las pestañas?" },
+        { q: "¿Pueden varias sesiones usar Chrome a la vez sin mezclar las pestañas?", a: "Cada sesión tiene su propio grupo de pestañas. Claude tiene instrucciones de dejar tus pestañas en su sitio y cerrarlas solo si se lo pides." },
         { docs: "¿Funciona Afar con Microsoft Edge o Brave?" },
         { docs: "¿Cómo evito que Claude haga algo arriesgado en mi navegador?" },
       ],

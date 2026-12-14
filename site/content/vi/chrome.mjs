@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/vi";
 
 export default {
   path: "/vi/thay-the-claude-in-chrome/",
-  updated: "2026-12-14",
-  title: "Công cụ thay thế Claude in Chrome cho Claude Code | Afar",
-  description: "Cho Claude Code dùng profile Chrome của bạn, tiện ích không cần tài khoản. So sánh Afar với Claude in Chrome: đăng nhập, cách cài, trình duyệt, quyền.",
+  updated: "2026-12-15",
+  title: "Dùng profile Chrome đã đăng nhập | Afar for Claude Code",
+  description: "Cho Claude Code dùng profile Chrome bạn đã đăng nhập. So sánh Afar Browser Link với Claude in Chrome về cách cài, quyền truy cập tab và lúc bạn cần thao tác.",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "Bạn thấy Claude làm gì và dừng được ngay",
       body: "Cửa sổ tiện ích liệt kê nhóm tab của Claude theo từng phiên và có một nút dừng Claude trong trình duyệt này. Trên tab bạn tự mở, chọn phiên rồi bấm một lần để giao tab.",
       list: [
-        "Claude chỉ đóng tab của bạn khi bạn yêu cầu, và không bao giờ di chuyển chúng.",
+        "Claude được hướng dẫn giữ nguyên vị trí tab của bạn và chỉ đóng khi bạn yêu cầu.",
         "Khi bạn gõ vào tab Claude đang dùng, Claude chờ đến khi bạn giao lại.",
         "Quy tắc từ chối trong cài đặt Claude Code cũng áp dụng cho công cụ trình duyệt của Afar.",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "Có cách nào thay Claude in Chrome mà không phải đăng nhập thêm không?" },
         { docs: "Làm sao cho Claude Code dùng Chrome mà mình đã đăng nhập?" },
         { docs: "Làm sao chọn profile Chrome cho Claude dùng?" },
-        { docs: "Nhiều phiên Claude có dùng Chrome cùng lúc mà không lẫn tab không?" },
+        { q: "Nhiều phiên Claude có dùng Chrome cùng lúc mà không lẫn tab không?", a: "Mỗi phiên có một nhóm tab riêng. Claude được hướng dẫn giữ nguyên vị trí tab của bạn và chỉ đóng khi bạn yêu cầu." },
         { docs: "Afar có dùng được với Microsoft Edge hay Brave không?" },
         { docs: "Làm sao ngăn Claude thực hiện thao tác rủi ro trong trình duyệt?" },
       ],

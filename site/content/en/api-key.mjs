@@ -6,14 +6,14 @@ const ISSUES = "https://github.com/nk-batman21/afar/issues";
 
 export default {
   path: "/claude-code-remote-with-api-key/",
-  updated: "2026-12-14",
-  title: "Control Claude Code remotely with an API key | Afar",
-  description: "Claude Code on an API key or your own ANTHROPIC_BASE_URL, followed from your phone. What needs a claude.ai sign-in, what does not, and what has been tested.",
+  updated: "2026-12-15",
+  title: "Remote control with an API key | Afar for Claude Code",
+  description: "Control Claude Code from your phone with an API key or custom base URL. See what worked on Linux with a local test server and which providers remain untested.",
   sections: [
     {
       type: "hero",
       title: "Control Claude Code from your phone with an API key",
-      lead: "Afar runs inside Claude Code and leaves its sign-in alone, so an API key or your own base URL works too.",
+      lead: "Afar uses the session you already have. On Linux, we tested an API key and a custom base URL with a local test server.",
       visual: { kind: "shell", command: "export ANTHROPIC_API_KEY=...\nclaude\n/afar", phone: "approve" },
     },
     {
@@ -40,7 +40,7 @@ export default {
       title: "What has been tested",
       list: [
         "**An API key or your own base URL:** tried on 14 December 2026 with Claude Code 2.1.346 on Linux, with `ANTHROPIC_API_KEY` and with `ANTHROPIC_AUTH_TOKEN`. `ANTHROPIC_BASE_URL` pointed at a test server, not at a real provider. Pairing, reading a session, sending a prompt, and approving or refusing a command all worked from a phone-sized browser.",
-        `**Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry:** not tested yet. Afar never talks to the model's provider, so it should work the same way. If it does not, please [open an issue](${ISSUES}).`,
+        `**Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry:** Not tested. If you run into a problem, please [open an issue](${ISSUES}).`,
         "**Chrome:** Afar's link to your Chrome has no account either. It needs Claude Code 2.1.328 or newer and the Afar Browser Link extension ([how it works](page:chrome)).",
       ],
     },
@@ -61,7 +61,7 @@ export default {
       type: "faq",
       items: [
         { docs: "Does it need a particular Claude plan, or work with an API key?" },
-        { docs: "Is there an alternative to Claude Code Remote Control?" },
+        { docs: "What does it cost?" },
         { q: "Does my gateway see anything from Afar?", a: "Only the requests Claude Code itself makes. What passes between your phone and your computer goes through the relay you choose, encrypted end to end, and never through the model's provider." },
         { docs: "Do I need a VPN, open ports or my own server?" },
         { docs: "Is there an alternative to Claude in Chrome that needs no extra login?" },

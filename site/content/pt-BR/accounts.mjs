@@ -3,7 +3,7 @@ const DOCS = "https://code.claude.com/docs/en";
 export default {
   path: "/pt-br/varias-contas-do-claude-code/",
   updated: "2026-12-14",
-  title: "Várias contas do Claude Code no mesmo computador | Afar",
+  title: "Usar várias contas no mesmo computador | Afar for Claude Code",
   description: "Sua conta do Claude Code do trabalho e a pessoal no mesmo computador, cada uma com pasta e login próprios. Escolha uma por sessão, no computador ou no celular.",
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
       title: "O que você pode fazer",
       items: [
         { title: "Adicionar uma conta", body: "Digite `/afar account add Personal`. O Afar cria uma pasta de perfil e abre um terminal nesse perfil, onde você faz login com `/login`." },
-        { title: "Abrir um projeto com ela", body: "`/afar account Personal` abre outro terminal no mesmo projeto com essa conta. A sessão em que você está continua rodando." },
+        { title: "Abrir um projeto com ela", body: "`/afar account Personal` retoma uma conversa compatível em outro terminal com essa conta. A sessão original termina depois que a conversa é retomada. Se precisar entrar, use `/login` no novo terminal." },
         { title: "Pedir com suas palavras", body: "Diga ao Claude “abra este projeto com a minha conta pessoal”. Você não precisa decorar nenhum comando." },
         { title: "Ver todas em um só lugar", body: "`/afar dashboard` abre uma página neste computador com todas as contas, as sessões ao vivo de cada uma e a conta usada pelas novas sessões que você abre pelo celular." },
       ],

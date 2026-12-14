@@ -1,16 +1,19 @@
 // The page shell: head, header, footer. Every page is static HTML with its
 // styles inside, so the first request is enough to draw it.
-import { absolute, LANGS, local, REPO } from "./config.mjs";
+import { absolute, LANGS, local, ORIGIN, REPO } from "./config.mjs";
 import { escapeHtml, icon, join, plain } from "./html.mjs";
 
 const jsonLd = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
 /** What search engines read about Afar and about this page (schema.org). */
 function structuredData(ctx, page) {
+  const url = absolute(page.path);
+  const site = { "@type": "WebSite", "@id": absolute("/#website"), url: absolute("/"), name: "Afar for Claude Code", inLanguage: LANGS };
   const app = {
     "@type": "SoftwareApplication",
     "@id": absolute("/#afar"),
-    name: "Afar",
+    name: site.name,
+    alternateName: "Afar",
     url: absolute("/"),
     description: plain(ctx.ui.about),
     applicationCategory: "DeveloperApplication",
@@ -20,21 +23,57 @@ function structuredData(ctx, page) {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     license: `${REPO}/blob/main/LICENSE`,
     sameAs: REPO,
-    image: ctx.social.url,
+    image: ORIGIN + ctx.touchIcon,
   };
   const questions = page.sections.filter(s => s.type === "faq").flatMap(ctx.questions);
-  const faq = questions.length > 0 && {
-    "@type": "FAQPage",
-    "@id": `${absolute(page.path)}#faq`,
-    inLanguage: ctx.lang,
-    about: { "@id": app["@id"] },
-    mainEntity: questions.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.map(plain).join("\n\n") } })),
+  const breadcrumbs = page.name !== "home" && {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: site.name, item: ORIGIN + ctx.href("page:home") },
+      { "@type": "ListItem", position: 2, name: ctx.ui.nav[page.name], item: url },
+    ],
   };
-  return jsonLd({ "@context": "https://schema.org", "@graph": [app, faq].filter(Boolean) });
+  const webpage = {
+    "@type": questions.length ? "FAQPage" : "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    image: ctx.social.url,
+    inLanguage: ctx.lang,
+    dateModified: page.updated,
+    isPartOf: { "@id": site["@id"] },
+    about: { "@id": app["@id"] },
+  };
+  if (breadcrumbs) webpage.breadcrumb = { "@id": breadcrumbs["@id"] };
+  if (questions.length) webpage.mainEntity = questions.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a.map(plain).join("\n\n") },
+  }));
+  return jsonLd({ "@context": "https://schema.org", "@graph": [site, app, webpage, breadcrumbs].filter(Boolean) });
+}
+
+function socialTags(ctx, page) {
+  const { social } = ctx;
+  return join(
+    `<meta property="og:url" content="${absolute(page.path)}">`,
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="Afar for Claude Code">',
+    `<meta property="og:locale" content="${ctx.ui.ogLocale}">`,
+    ctx.otherLocales.map(locale => `<meta property="og:locale:alternate" content="${locale}">`),
+    `<meta property="og:title" content="${escapeHtml(page.title)}">`,
+    `<meta property="og:description" content="${escapeHtml(page.description)}">`,
+    `<meta property="og:image" content="${social.url}"><meta property="og:image:width" content="${social.width}"><meta property="og:image:height" content="${social.height}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(social.alt)}">`,
+    `<meta name="twitter:card" content="${social.width >= social.height ? "summary_large_image" : "summary"}">`,
+    `<meta name="twitter:title" content="${escapeHtml(page.title)}"><meta name="twitter:description" content="${escapeHtml(page.description)}">`,
+    `<meta name="twitter:image" content="${social.url}"><meta name="twitter:image:alt" content="${escapeHtml(social.alt)}">`,
+  );
 }
 
 function head(ctx, page) {
-  const { social, verification } = ctx;
+  const { verification } = ctx;
   const url = absolute(page.path);
   return join(
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -46,15 +85,8 @@ function head(ctx, page) {
       : [
         `<link rel="canonical" href="${url}">`,
         page.alternates.map(({ lang, path }) => `<link rel="alternate" hreflang="${lang}" href="${absolute(path)}">`),
-        `<meta property="og:url" content="${url}">`,
+        socialTags(ctx, page),
       ],
-    '<meta property="og:type" content="website"><meta property="og:site_name" content="Afar">',
-    `<meta property="og:locale" content="${ctx.ui.ogLocale}">`,
-    `<meta property="og:title" content="${escapeHtml(page.title)}">`,
-    `<meta property="og:description" content="${escapeHtml(page.description)}">`,
-    `<meta property="og:image" content="${social.url}"><meta property="og:image:width" content="${social.width}"><meta property="og:image:height" content="${social.height}">`,
-    `<meta property="og:image:alt" content="${escapeHtml(ctx.ui.socialAlt)}">`,
-    '<meta name="twitter:card" content="summary_large_image">',
     verification.google && `<meta name="google-site-verification" content="${escapeHtml(verification.google)}">`,
     verification.bing && `<meta name="msvalidate.01" content="${escapeHtml(verification.bing)}">`,
     '<meta name="color-scheme" content="light dark">',
@@ -86,7 +118,7 @@ function header(ctx, page) {
     `<a href="${ctx.href(path)}" hreflang="${lang}" lang="${lang}"${lang === ctx.lang ? ' aria-current="true"' : ""}>${escapeHtml(ctx.languageNames[lang])}</a>`).join("");
   return join(
     '<header class="site-header"><div class="wrap">',
-    `<a class="brand" href="${ctx.href("page:home")}" aria-label="Afar">${ctx.mark}<span aria-hidden="true">afar</span></a>`,
+    `<a class="brand" href="${ctx.href("page:home")}" aria-label="Afar for Claude Code">${ctx.mark}<span aria-hidden="true">afar</span></a>`,
     `<nav class="links" aria-label="${escapeHtml(ctx.ui.nav.label)}">${links}</nav>`,
     languages && menu("languages", "language", `${ctx.ui.nav.language}: ${ctx.ui.language}`, `${icon("globe")}<span aria-hidden="true">${escapeHtml(ctx.ui.language)}</span>`, languages),
     `<a href="${REPO}" aria-label="GitHub">${icon("github-logo")}</a>`,
