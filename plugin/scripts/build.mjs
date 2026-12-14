@@ -15,6 +15,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { build, context, transform } from 'esbuild'
+import { minify } from 'terser'
 
 const common = {
   bundle: true,
@@ -80,7 +81,16 @@ const declaredExport = {
       // into a function declaration or a function bound with const.
       const exported = text.replace(trailingExport, '').replace(declaration, 'export function register(')
         .replace(/^var (?=\w+ = async \(\$\d*[,)])/gm, 'const ')
-      const { code: declared } = await transform(exported, {
+      // Shorten locals only. The scanner follows $ through named functions
+      // and reads literal matchers, so leave those names and expressions alone.
+      // esbuild can suffix both names when another module binds them.
+      const reserved = [...new Set(exported.match(/(?<![\w$])(?:\$|on)\d*(?![\w$])/g))]
+      const { code } = await minify(exported, {
+        ecma: 2023,
+        compress: false,
+        mangle: { reserved, keep_fnames: true },
+      })
+      const { code: declared } = await transform(code, {
         target: common.target,
         minifyWhitespace: true,
         legalComments: 'none',
@@ -90,7 +100,6 @@ const declaredExport = {
       const id = createHash('sha256').update(declared).digest('hex').slice(0, 12)
       const hooksCode = declared.replaceAll(BUILD_PLACEHOLDER, id)
       const bytes = Buffer.byteLength(hooksCode)
-      // 993,538 -> 959,081 bytes (2026-12-11), leaving 35,919 before the 995,000-byte guard.
       // The loader limit is 1,048,576 bytes, but 2.1.335 refused 1,007,842 bytes in a full test run.
       if (bytes > 995_000) throw new Error(`${HOOKS} is ${bytes} bytes, over the 995,000-byte guard`)
       await writeFile(HOOKS, hooksCode)
