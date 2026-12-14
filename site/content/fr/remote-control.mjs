@@ -6,8 +6,8 @@ const RC = `${DOCS}/remote-control`;
 
 export default {
   path: "/fr/alternative-a-claude-code-remote-control/",
-  updated: "2026-12-14",
-  title: "Alternative à Claude Code Remote Control | Afar",
+  updated: "2026-12-15",
+  title: "Comparatif Claude Code Remote Control | Afar for Claude Code",
   description: "Afar face à Claude Code Remote Control : connexion, accès aux sessions, ce que le serveur peut lire, modes d’autorisation et installation, avec les sources.",
   sections: [
     {
@@ -76,9 +76,9 @@ export default {
     {
       type: "faq",
       items: [
-        { docs: "Existe-t-il une alternative à Remote Control de Claude Code ?" },
+        { docs: "Faut-il un compte ?" },
         { docs: "Faut-il un abonnement Claude particulier pour utiliser Afar ? Une clé API suffit-elle ?" },
-        { docs: "Comment autoriser une action de Claude Code depuis mon téléphone ?" },
+        { docs: "Comment recevoir une notification quand Claude Code attend ma réponse ou a terminé ?" },
         { docs: "Que devient ma session Claude Code si mon téléphone perd la connexion ?" },
         { docs: "Le téléphone reçoit-il mon code ?" },
         { docs: "Qu’est-ce qui est testé, et où ?" },

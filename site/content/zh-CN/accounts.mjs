@@ -3,7 +3,7 @@ const DOCS = "https://code.claude.com/docs/en";
 export default {
   path: "/zh-cn/multiple-claude-code-accounts/",
   updated: "2026-12-14",
-  title: "在一台电脑上使用多个 Claude Code 账号 | Afar",
+  title: "在一台电脑上切换多个账号 | Afar for Claude Code",
   description: "工作和个人的 Claude Code 账号放在同一台电脑上，各有自己的文件夹和登录状态。每个会话用哪个账号，在电脑或手机上都能选。",
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
       title: "能做什么",
       items: [
         { title: "添加账号", body: "输入 `/afar account add Personal`。Afar 会新建一个配置文件夹，并用它打开终端，你在里面用 `/login` 登录。" },
-        { title: "用这个账号打开项目", body: "`/afar account Personal` 会用该账号在同一项目中打开新终端。你当前的会话继续运行。" },
+        { title: "用这个账号打开项目", body: "使用 `/afar account Personal` 可在所选账号的新终端中继续符合条件的对话。新终端恢复对话后，原会话才会结束。需要登录时，请在新终端使用 `/login`。" },
         { title: "直接说就行", body: "对 Claude 说“用我的个人账号打开这个项目”，不用记命令。" },
         { title: "在一处查看所有账号", body: "`/afar dashboard` 会在这台电脑上打开一个页面，列出所有账号和各自正在运行的会话，并标出从手机新建会话时使用的账号。" },
       ],

@@ -3,14 +3,14 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs";
 
 export default {
   path: "/claude-code-on-a-server/",
-  updated: "2026-12-14",
-  title: "Claude Code on a server, from your phone | Afar",
-  description: "Run Claude Code on a Linux server over SSH and control it from your phone or browser. Sessions keep running after you close SSH. No VPN, no open ports.",
+  updated: "2026-12-15",
+  title: "Run server sessions after SSH logout | Afar for Claude Code",
+  description: "Run Claude Code in tmux on a Linux server over SSH. Disconnect SSH and keep controlling the session from your phone or browser without a VPN.",
   sections: [
     {
       type: "hero",
       title: "Claude Code on a server, from your phone",
-      lead: "Run Claude Code on the server, close SSH, and keep steering the session from your phone or any browser.",
+      lead: "Start Claude Code in tmux on the server. After you disconnect SSH, keep working from your phone or browser.",
       visual: { kind: "shell", command: "ssh you@build-server\ntmux new -s afar\nclaude", phone: "server" },
     },
     {
@@ -36,12 +36,12 @@ export default {
     {
       type: "prose",
       title: "A server that stays ready",
-      body: "For a server used only from a browser or phone, with Claude Code kept running through logout and reboot, there is a setup script for Ubuntu 22.04, Ubuntu 24.04 and Debian 12. Run it as the person who will use the server, not as root:",
+      body: "For a server used only from a browser or phone, there is a setup script for Ubuntu 22.04, Ubuntu 24.04 and Debian 12. Run it as the person who will use the server, not as root:",
       docsCommand: ["docs/server.md", "sha256sum -c"],
       list: [
         "It installs `curl`, `tmux`, Claude Code and the Afar plugin where they are missing.",
         "It keeps a background Claude Code running as a systemd user service that starts at boot.",
-        "It prints a pairing link that works once, within 10 minutes.",
+        "It prints a single-use pairing link valid for up to 10 minutes.",
       ],
       after: `It is safe to run again: a second run repairs only what is missing. Many servers, a team relay and installs from source are in [the server guide](${GUIDE}/server.md).`,
     },
@@ -61,9 +61,9 @@ export default {
       title: "For a team",
       body: "A team can point its servers at one relay of its own, on a domain or on a private network. Each person still has their own server account and their own Claude sign-in.",
       list: [
-        "An access key decides which computers may use the relay. Phones never need it.",
-        "The relay carries encrypted messages only. It cannot read anyone's sessions.",
-        "Plain http works inside a private network, but notifications, Home Screen install and the Face ID or fingerprint lock need https.",
+        "A relay access key controls who can create new rooms. Phones do not need it.",
+        "Session messages are encrypted end to end. On a private network, plain HTTP sends the relay access key in clear text.",
+        "Use HTTPS to protect the key and enable notifications, Home Screen installation and Face ID or fingerprint lock.",
       ],
       after: `Start with [run your own relay on a server](${GUIDE}/self-hosted-relay.md).`,
     },
@@ -73,7 +73,7 @@ export default {
         { docs: "Can I use Claude Code on a headless server over SSH from my phone?" },
         { docs: "Do I need a VPN, open ports or my own server?" },
         { q: "Does it work on a server without systemd?", a: "Yes. The setup script then starts the background Claude Code itself and adds an `@reboot` line to the person's crontab. The script installs packages with apt only, so on other Linux distributions install `curl` and `tmux` first." },
-        { q: "What if someone else opens the pairing link?", a: "Whoever opens it first pairs a browser that can use Claude Code on that server, so send it only in a private message. It works once, for 10 minutes. Every pairing by link is written to a log on the server and shown on the devices already paired, and you can remove a device at any time." },
+        { q: "What if someone else opens the pairing link?", a: "Opening the link only shows a confirmation screen. The first person to press **Pair this browser** before it expires can use Claude Code on that server. Share the link privately. Remove any device you don’t recognize." },
         { docs: "What happens when my phone loses the connection?" },
       ],
     },

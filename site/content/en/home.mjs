@@ -1,8 +1,8 @@
 export default {
   path: "/",
-  updated: "2026-12-14",
-  title: "Afar: Claude Code on your phone and in your real Chrome",
-  description: "A free, open-source Claude Code plugin. Watch sessions, approve commands and send prompts from your phone, and let Claude work in your signed-in Chrome.",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | Phone remote and signed-in Chrome",
+  description: "Afar for Claude Code: an open-source Claude Code plugin for remote control from your phone and automation in your own signed-in Chrome.",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "What you see on the phone",
       items: [
         { picture: "home", title: "Every session", body: "What needs you comes first, then recent sessions and projects." },
-        { picture: "approve", title: "Commands waiting for a yes", body: "The choices Claude Code offers at the computer. Whoever answers first decides." },
+        { picture: "approve", title: "Commands waiting for a yes", body: "Approve or refuse a command from your phone. The first answer counts." },
         { picture: "thread", title: "The work as it happens", body: "Replies stream in as Claude writes them. Edits show their diff." },
         { picture: "chromeSteps", title: "Steps in your browser", body: "The profile Claude picked, each page and click, and the screenshots." },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "No new login", body: "The extension has no account of its own. Your sites stay signed in as they are." },
         { icon: "laptop", title: "Only this computer", body: "The extension talks only to Afar on the same computer. There is no cloud bridge." },
-        { icon: "tabs", title: "Its own tab group", body: "Claude never moves your tabs. Type in a tab it is using and it waits until you hand it back." },
+        { icon: "tabs", title: "Its own tab group", body: "Each session has its own tab group. Type in a tab it is using and it waits until you hand it back." },
         { icon: "password", title: "Passwords are yours", body: "Claude is told to leave passwords, one-time codes and card numbers to you." },
       ],
       more: "Set-up, limits and how it differs from Anthropic's extension: [Afar and Claude in Chrome](page:chrome).",

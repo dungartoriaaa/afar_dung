@@ -3,7 +3,7 @@ const DOCS = "https://code.claude.com/docs/en";
 export default {
   path: "/ko/multiple-claude-code-accounts/",
   updated: "2026-12-14",
-  title: "한 컴퓨터에서 여러 Claude Code 계정 사용하기 | Afar",
+  title: "한 컴퓨터에서 여러 계정 사용하기 | Afar for Claude Code",
   description: "업무용과 개인용 Claude Code 계정을 한 컴퓨터에서 나눠 쓰세요. 계정마다 폴더와 로그인이 따로 있고, 세션마다 쓸 계정을 컴퓨터나 휴대폰에서 고릅니다.",
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
       title: "할 수 있는 일",
       items: [
         { title: "계정 추가", body: "`/afar account add Personal`을 입력하세요. Afar가 프로필 폴더를 만들고 그 프로필로 터미널을 엽니다. 거기서 `/login`으로 로그인하면 됩니다." },
-        { title: "그 계정으로 프로젝트 열기", body: "`/afar account Personal`을 입력하면 같은 프로젝트에 해당 계정으로 새 터미널이 열립니다. 지금 쓰는 세션도 계속 실행됩니다." },
+        { title: "그 계정으로 프로젝트 열기", body: "`/afar account Personal`을 사용하면 옮길 수 있는 대화를 해당 계정의 새 터미널에서 이어갑니다. 대화가 재개되면 기존 세션이 종료됩니다. 로그인이 필요하면 새 터미널에서 `/login`을 사용하세요." },
         { title: "말로 부탁하기", body: "Claude에게 “이 프로젝트를 내 개인 계정으로 열어 줘”라고 말하세요. 외워야 할 명령어는 없습니다." },
         { title: "한곳에서 모두 보기", body: "`/afar dashboard`를 입력하면 이 컴퓨터에서 페이지가 열립니다. 모든 계정과 계정별로 실행 중인 세션, 휴대폰에서 시작하는 새 세션이 쓸 계정을 볼 수 있습니다." },
       ],

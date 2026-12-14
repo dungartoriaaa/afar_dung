@@ -1,8 +1,8 @@
 export default {
   path: "/ja/",
-  updated: "2026-12-14",
-  title: "Afar: Claude Code をスマホから、普段の Chrome で Claude",
-  description: "無料でオープンソースの Claude Code プラグイン。スマホからセッションの確認、コマンドの承認、プロンプトの送信ができ、Claude はログイン済みの Chrome で作業します。",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | スマホで遠隔操作、Chrome で自動化",
+  description: "Afar for Claude Code は、スマホから Claude Code を遠隔操作し、ログイン済みの自分の Chrome で作業を自動化できるオープンソースのプラグインです。",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "スマホで見られるもの",
       items: [
         { picture: "home", title: "すべてのセッション", body: "対応が必要なものが先頭に並び、その下に最近のセッションとプロジェクトが続きます。" },
-        { picture: "approve", title: "承認待ちのコマンド", body: "コンピューターの Claude Code と同じ選択肢が表示されます。先に答えた側の判断が採用されます。" },
+        { picture: "approve", title: "承認待ちのコマンド", body: "スマホでコマンドを許可または拒否できます。最初の回答が有効です。" },
         { picture: "thread", title: "作業の様子", body: "Claude が書くそばから返信が表示されます。ファイルの編集は差分で見られます。" },
         { picture: "chromeSteps", title: "ブラウザーでの操作", body: "Claude が選んだプロファイル、開いたページ、クリックした場所、スクリーンショットがわかります。" },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "再ログインは不要", body: "拡張機能に専用のアカウントはありません。各サイトのログイン状態もそのままです。" },
         { icon: "laptop", title: "このコンピューターの中だけ", body: "拡張機能が通信するのは、同じコンピューターの Afar だけです。クラウドは経由しません。" },
-        { icon: "tabs", title: "専用のタブグループ", body: "Claude があなたのタブを移動することはありません。Claude が使っているタブに自分で入力すると、もう一度任せるまで Claude は待機します。" },
+        { icon: "tabs", title: "専用のタブグループ", body: "セッションごとに専用のタブグループがあります。Claude が使っているタブに自分で入力すると、もう一度任せるまで Claude は待機します。" },
         { icon: "password", title: "パスワードは自分で入力", body: "パスワード、ワンタイムコード、カード番号の入力は、あなたに任せるよう Claude に指示しています。" },
       ],
       more: "設定方法、制限、Anthropic の拡張機能との違いは [Afar と Claude in Chrome](page:chrome) をご覧ください。",

@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/ja";
 
 export default {
   path: "/ja/claude-in-chrome-alternative/",
-  updated: "2026-12-14",
-  title: "Claude Code 向け Claude in Chrome の代替ツール | Afar",
-  description: "Claude Code に自分の Chrome プロファイルを使わせる方法。拡張機能にアカウントは不要です。ログイン、設定、対応ブラウザー、権限を Claude in Chrome と比較しました。",
+  updated: "2026-12-15",
+  title: "普段の Chrome プロファイルを使う | Afar for Claude Code",
+  description: "ログイン済みの Chrome プロファイルを Claude Code で使う方法。Afar Browser Link と Claude in Chrome の設定、操作できるタブ、手動操作への切り替えを比較します。",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "作業が見えて、止められます",
       body: "拡張機能のポップアップには、Claude のタブグループがセッションごとに並びます。このブラウザーで Claude を停止するボタンも 1 つあります。自分で開いたタブは、セッションを選んで 1 回クリックすると任せられます。",
       list: [
-        "Claude があなたのタブを閉じるのは、頼まれたときだけです。移動することはありません。",
+        "Claude には、ユーザーのタブを移動せず、依頼されたときだけ閉じるよう指示されています。",
         "Claude が使っているタブに自分で入力すると、もう一度任せるまで Claude は待機します。",
         "Claude Code の設定にある拒否ルールは、Afar のブラウザーツールにも適用されます。",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "追加のログインなしで Claude in Chrome の代わりに使えるものはある？" },
         { docs: "ログイン済みの Chrome をそのまま Claude Code に操作してもらうには？" },
         { docs: "Claude が使う Chrome プロファイルを指定するには？" },
-        { docs: "複数のセッションで同時に Chrome を使うとタブが混ざる？" },
+        { q: "複数のセッションで同時に Chrome を使うとタブが混ざる？", a: "セッションごとに専用のタブグループがあります。 Claude には、ユーザーのタブを移動せず、依頼されたときだけ閉じるよう指示されています。" },
         { docs: "Microsoft Edge や Brave でも使える？" },
         { docs: "ブラウザーで Claude が危険な操作をするのを防ぐには？" },
       ],

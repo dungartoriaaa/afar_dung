@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/fr";
 
 export default {
   path: "/fr/alternative-a-claude-in-chrome/",
-  updated: "2026-12-14",
-  title: "Alternative à Claude in Chrome pour Claude Code | Afar",
-  description: "Claude Code utilise votre profil Chrome, sans compte dans l’extension. Afar face à Claude in Chrome : connexion, installation, navigateurs, autorisations.",
+  updated: "2026-12-15",
+  title: "Utiliser son profil Chrome habituel | Afar for Claude Code",
+  description: "Utilisez votre profil Chrome connecté avec Claude Code. Comparez Afar Browser Link et Claude in Chrome pour les réglages, les onglets et la reprise en main.",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "Vous voyez ce que fait Claude et pouvez l’arrêter",
       body: "La fenêtre de l’extension affiche le groupe d’onglets de Claude pour chaque session et un bouton qui arrête Claude dans ce navigateur. Pour lui confier un onglet que vous avez ouvert vous-même, choisissez une session et cliquez une fois.",
       list: [
-        "Claude ne ferme vos propres onglets qu’à votre demande et ne les déplace jamais.",
+        "Claude a pour consigne de laisser vos onglets en place et de les fermer uniquement à votre demande.",
         "Si vous tapez dans un onglet qu’il utilise, il attend que vous le lui rendiez.",
         "Les règles de refus définies dans les réglages de Claude Code s’appliquent aussi aux outils de navigateur d’Afar.",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "Existe-t-il une alternative à Claude in Chrome sans connexion supplémentaire ?" },
         { docs: "Comment utiliser mon profil Chrome déjà connecté avec Claude Code ?" },
         { docs: "Comment choisir le profil Chrome que Claude utilise ?" },
-        { docs: "Plusieurs sessions peuvent-elles utiliser Chrome en même temps sans mélanger leurs onglets ?" },
+        { q: "Plusieurs sessions peuvent-elles utiliser Chrome en même temps sans mélanger leurs onglets ?", a: "Chaque session a son propre groupe d’onglets. Claude a pour consigne de laisser vos onglets en place et de les fermer uniquement à votre demande." },
         { docs: "Afar fonctionne-t-il avec Microsoft Edge ou Brave ?" },
         { docs: "Comment empêcher Claude d’effectuer une action risquée dans mon navigateur ?" },
       ],

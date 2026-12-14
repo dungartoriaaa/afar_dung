@@ -6,8 +6,8 @@ const RC = `${DOCS}/remote-control`;
 
 export default {
   path: "/claude-code-remote-control-alternative/",
-  updated: "2026-12-14",
-  title: "Claude Code Remote Control alternative | Afar",
+  updated: "2026-12-15",
+  title: "Compare Claude Code Remote Control | Afar for Claude Code",
   description: "Afar next to Claude Code Remote Control: sign-in, who can open a session, what the server in between can read, permission modes and setup, with sources.",
   sections: [
     {
@@ -76,9 +76,9 @@ export default {
     {
       type: "faq",
       items: [
-        { docs: "Is there an alternative to Claude Code Remote Control?" },
+        { docs: "Does it need an account?" },
         { docs: "Does it need a particular Claude plan, or work with an API key?" },
-        { docs: "How do I approve Claude Code permission prompts from my phone?" },
+        { docs: "How do I get a notification when Claude Code needs me or finishes?" },
         { docs: "What happens when my phone loses the connection?" },
         { docs: "Does the phone get my code?" },
         { docs: "What is tested, and where?" },

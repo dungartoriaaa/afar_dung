@@ -2,7 +2,7 @@
 export default {
   language: "简体中文",
   ogLocale: "zh_CN",
-  about: "Afar 是免费开源的 Claude Code 插件。你可以用手机或其他浏览器查看和控制自己的 Claude Code 会话，也可以让 Claude 在你已登录的 Chrome 里工作。",
+  about: "Afar for Claude Code 是一款开源的 Claude Code 插件。用手机远程控制会话，让 Claude 在你已经登录的 Chrome 中自动操作。",
   socialAlt: "用手机操控 Claude Code。终端里的一个 Claude Code 会话，以及手机上的同一个会话。",
   keepTogether: ["Claude Code", "Remote Control", "Claude in Chrome"],
   skip: "跳到正文",

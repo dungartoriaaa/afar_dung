@@ -20,6 +20,9 @@ import { sections } from "../src/sections.mjs";
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = resolve(SITE, "..");
 
+// The home page has its own preview. Guides share one of the pictures they show.
+const guidePictures = { phone: "thread", server: "server", accounts: "accountsDashboard", "api-key": "approve", "remote-control": "home", chrome: "chromeAtWork" };
+
 const load = async (lang, name) => (await import(new URL(`../content/${lang}/${name}.mjs`, import.meta.url))).default;
 const readText = (...parts) => readFileSync(join(...parts), "utf8");
 /** Comments, indentation and line breaks out of the stylesheet that goes into every page. */
@@ -71,7 +74,6 @@ export async function build(dist) {
     mark: brandMark(),
     favicon: assets.copy("assets", join(ROOT, "design/brand/afar-favicon.svg")),
     touchIcon: assets.copy("assets", join(ROOT, "web/public/apple-touch-icon.png")),
-    social: { ...social, url: ORIGIN + social.url },
     css: [...sans, ...mono].map(font => font.css).join("") + minifyCss(readText(SITE, "styles/site.css")),
     script: ["page.js", "viewer.js"].map(name => minifyJs(readText(SITE, "client", name))).join("\n"),
     languageScript: minifyJs(readText(SITE, "client/language.js")),
@@ -89,8 +91,12 @@ export async function build(dist) {
   const context = (lang, name) => {
     const { ui, pictures, pages } = content[lang];
     const file = path => assets.image(pictureFile(path));
+    const preview = pictures[guidePictures[name]];
+    const image = preview ? file(preview.light) : social;
     return {
       ...shared, lang, name, ui, languageNames,
+      social: { ...image, url: ORIGIN + image.url, alt: preview ? preview.alt : ui.socialAlt },
+      otherLocales: LANGS.filter(other => other !== lang).map(other => content[other].ui.ogLocale),
       preload: sans.filter(font => font.subset === "latin" || font.subset === (lang === "vi" ? "vietnamese" : "")).map(font => font.url),
       /** `page:<name>` is a page in this language, `/path` one on this site; anything else stays as it is. */
       href(url) {
@@ -134,8 +140,14 @@ export async function build(dist) {
 
   const { notFound } = content[LANGS[0]].ui;
   const ctx = context(LANGS[0], "404");
-  write("/404.html", layout(ctx, { path: "/404.html", title: `${notFound.title} | Afar`, description: notFound.body, isHidden: true, alternates: [], sections: [] },
+  write("/404.html", layout(ctx, { path: "/404.html", title: `${notFound.title} | Afar for Claude Code`, description: notFound.body, isHidden: true, alternates: [], sections: [] },
     `<section class="lost"><div class="wrap"><h1>${escapeHtml(notFound.title)}</h1><p class="lead">${escapeHtml(notFound.body)}</p><p class="actions"><a class="button" href="${local("/")}">${escapeHtml(notFound.home)}</a></p></div></section>`));
+  const facts = JSON.parse(readText(SITE, "content/llms.json"));
+  const guides = facts.sections.map(({ title, page, facts: statements }) => {
+    const url = absolute(content[LANGS[0]].pages[page].path);
+    return `- [${title}](${url}): ${statements.join(" ")}`;
+  });
+  write("/llms.txt", [`# ${facts.title}`, "", `> ${facts.summary}`, "", "## Guides", "", ...guides, ""].join("\n"));
   write("/sitemap.xml", sitemap(built));
   write(`/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
   write("/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${absolute("/sitemap.xml")}\n`);

@@ -2,7 +2,7 @@
 export default {
   language: "한국어",
   ogLocale: "ko_KR",
-  about: "Afar는 Claude Code용 무료 오픈 소스 플러그인입니다. 휴대폰이나 다른 브라우저에서 Claude Code 세션을 보고 제어할 수 있고, 이미 로그인해 둔 내 Chrome에서 Claude에게 작업을 맡길 수 있습니다.",
+  about: "Afar for Claude Code는 휴대폰에서 Claude Code 세션을 원격 제어하고, 이미 로그인한 내 Chrome에서 작업을 자동화하는 오픈 소스 플러그인입니다.",
   socialAlt: "휴대폰으로 Claude Code 제어하기. 터미널의 Claude Code 세션과 같은 세션이 열린 휴대폰.",
   keepTogether: ["Claude Code", "Remote Control", "Claude in Chrome", "내 Chrome"],
   skip: "본문으로 건너뛰기",
