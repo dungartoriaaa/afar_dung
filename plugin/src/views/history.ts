@@ -173,9 +173,7 @@ export async function historyRead($: EngineInterface, sessionId: string, last: n
   const disk = await savedBranch($, sessionId, read, last).catch(() => undefined)
   if (!disk) return page
   // The live API stops at compaction. Only extend a complete, matching suffix.
-  const offset = disk.rows.length - read.length
-  if (disk.compacted && read.length < last && offset > 0 &&
-      read.every((row, i) => row.uuid === disk.rows[offset + i]?.uuid)) {
+  if (disk.compacted && read.length < last && disk.rows.length > read.length) {
     const older = historyRows(sessionId, disk.rows.slice(-last), cutApi(disk.messages, last), last)
     return { rows: older.rows, hasMore: disk.rows.length > last || (!disk.isWhole && disk.canGrow) }
   }
@@ -191,8 +189,11 @@ async function savedBranch($: EngineInterface, sessionId: string, rows: Row[], l
   const stat = await $.fs.stat(file)
   if (stat.kind !== 'file') return
   const read = await readWindow($, sessionId, { file, size: stat.size, mtimeMs: stat.mtimeMs }, last, true)
-  const tip = read?.rows.at(-1)?.uuid
-  return tip && rows.some(row => row.uuid === tip) ? read : undefined
+  if (!read) return
+  // A shared tip alone cannot vouch for the preceding prompts or their images.
+  const offset = read.rows.length - rows.length
+  if (offset < 0 || !rows.every((row, i) => row.uuid === read.rows[offset + i]?.uuid)) return
+  return read
 }
 
 function savedDeliveries(sessionId: string, rows: Row[], last: number, read: Read) {

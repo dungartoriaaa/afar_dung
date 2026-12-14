@@ -65,14 +65,21 @@ function queuedPrompt(e: Entry): { from: 'phone' | 'computer'; text: string; ima
 
 /** Follow only recorded ancestors in this file. A neighbouring line may belong to a discarded branch. */
 function mainChain(entries: readonly Entry[]) {
-  const byId = new Map(entries.flatMap((e, i) => (typeof e.uuid === 'string' ? [[e.uuid, i] as const] : [])))
-  const chain = new Set<unknown>()
+  // A preserved segment can repeat ids. Never select every copy of a row
+  // or guess which of two conflicting parents to follow.
+  const byId = new Map<string, number>()
+  for (let i = 0; i < entries.length; i++) {
+    const id = entries[i]!.uuid
+    if (typeof id === 'string' && id) byId.set(id, byId.has(id) ? -1 : i)
+  }
+  const chain = new Set<Entry>()
   let compacted = false
   // The boundary can already be on disk while the first post-compaction row is still pending.
-  let index = entries.findLastIndex(e => (isRow(e) || isCommandOutput(e) || isCompactBoundary(e)) && typeof e.uuid === 'string')
+  let index = entries.findLastIndex(e => (isRow(e) || isCommandOutput(e) || isCompactBoundary(e)) && typeof e.uuid === 'string' && !!e.uuid)
+  const tip = entries[index]
   while (index >= 0) {
     const at = entries[index]!
-    chain.add(at.uuid)
+    chain.add(at)
     const boundary = isCompactBoundary(at)
     const parent = boundary ? at.logicalParentUuid : at.parentUuid
     if (typeof parent !== 'string' || !parent) break
@@ -83,12 +90,12 @@ function mainChain(entries: readonly Entry[]) {
       const tail = record(record(at.compactMetadata).preservedSegment).tailUuid
       if (typeof tail === 'string') next = byId.get(tail)
     }
-    if (next === undefined) return { chain, isWhole: false, compacted }
-    if (next >= index || entries[next]!.isSidechain === true) break
+    if (next === undefined) return { chain, tip, isWhole: false, compacted }
+    if (next < 0 || next >= index || entries[next]!.isSidechain === true) break
     if (boundary) compacted = true
     index = next
   }
-  return { chain, isWhole: true, compacted }
+  return { chain, tip, isWhole: true, compacted }
 }
 
 function rowOf(e: Entry): Row {
@@ -116,17 +123,36 @@ function rowOf(e: Entry): Row {
  * from the newest entry alone, the chain holds one branch of them, and a page
  * then lost calls or showed done ones as still running.
  */
-function withParallelCalls(entries: readonly Entry[], kept: Entry[], chain: Set<unknown>) {
-  const replies = new Set(kept.flatMap(e => (e.type === 'assistant' && record(e.message).id !== undefined ? [record(e.message).id] : [])))
-  const calls = new Set<unknown>()
-  const isSibling = (e: Entry) => e.type === 'assistant' && replies.has(record(e.message).id)
-  for (const e of entries) if (chain.has(e.uuid) || isSibling(e)) for (const b of blocksOf(record(e.message).content)) if (b.type === 'tool_use') calls.add(b.id)
-  const answers = (e: Entry) => e.type === 'user' && blocksOf(record(e.message).content).some(b => b.type === 'tool_result' && calls.has(b.tool_use_id))
-  const added = entries.filter(e => !chain.has(e.uuid) && isRow(e) && (isSibling(e) || answers(e)))
-  if (!added.length) return
-  const order = new Map(entries.map((e, i) => [e, i]))
-  kept.push(...added)
-  kept.sort((a, b) => order.get(a)! - order.get(b)!)
+function withParallelCalls(entries: readonly Entry[], kept: Entry[], chain: Set<Entry>) {
+  const replies = new Set<string>()
+  const calls = new Map<string, unknown>()
+  const parents = new Set<unknown>()
+  for (const e of kept) {
+    parents.add(e.uuid)
+    const id = record(e.message).id
+    if (e.type === 'assistant' && typeof id === 'string' && id) replies.add(id)
+  }
+  const added = new Set<Entry>()
+  for (const e of entries) {
+    if (!isRow(e) || !e.uuid) continue
+    const message = record(e.message)
+    const content = blocksOf(message.content)
+    if (e.type === 'assistant') {
+      if (!chain.has(e)) {
+        if (!parents.has(e.parentUuid) || parents.has(e.uuid) || typeof message.id !== 'string' ||
+            !replies.has(message.id) || !content.some(b => b.type === 'tool_use')) continue
+        added.add(e)
+        parents.add(e.uuid)
+      }
+      for (const b of content) if (b.type === 'tool_use' && typeof b.id === 'string') calls.set(b.id, e.uuid)
+    } else if (!chain.has(e) && !parents.has(e.uuid) && content.length && content.every(b =>
+      b.type === 'tool_result' && typeof b.tool_use_id === 'string' && !!e.parentUuid && calls.get(b.tool_use_id) === e.parentUuid)) {
+      added.add(e)
+      parents.add(e.uuid)
+    }
+  }
+  if (!added.size) return kept
+  return entries.filter(e => added.has(e) || (chain.has(e) && isRow(e)))
 }
 
 /** The text of a transcript (whole, or its end cut at a line) as a live session's rows and API messages. */
@@ -135,12 +161,15 @@ export function transcriptMessages(text: string): TranscriptMessages {
 }
 
 /** A transcript's lines as entries, in file order: parsed once, so a longer read adds only its own lines (views/closed.ts). */
-export function transcriptEntries(text: string): Entry[] {
+export function transcriptEntries(text: string, sessionId?: string): Entry[] {
   const entries: Entry[] = []
   for (const line of text.split('\n')) {
     try {
       const entry: unknown = JSON.parse(line)
-      if (entry && typeof entry === 'object' && !Array.isArray(entry)) entries.push(entry as Entry)
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue
+      const row = entry as Entry
+      if (sessionId && row.sessionId !== undefined && row.sessionId !== sessionId) continue
+      if (typeof row.uuid === 'string' || typeof row.entrypoint === 'string') entries.push(row)
     } catch { /* A blank line, or the one a ranged read cut. */ }
   }
   return entries
@@ -149,9 +178,8 @@ export function transcriptEntries(text: string): Entry[] {
 /** Entries read from a transcript (its end, or all of it) as a live session's rows and API messages. */
 export function entriesMessages(entries: readonly Entry[]): TranscriptMessages {
   const isScript = entries.some(e => typeof e.entrypoint === 'string' && e.entrypoint.startsWith('sdk-'))
-  const { chain, isWhole, compacted } = mainChain(entries)
-  const kept = entries.filter(e => chain.has(e.uuid) && isRow(e))
-  withParallelCalls(entries, kept, chain)
+  const { chain, tip, isWhole, compacted } = mainChain(entries)
+  const kept = withParallelCalls(entries, entries.filter(e => chain.has(e) && isRow(e)), chain)
   const rows = kept.map(rowOf)
   // Each call shows its outcome, as the engine joins a tool's result to its call.
   const results = new Map(rows.flatMap(row => (row.toolResults ?? []).map(r => [r.tool_use_id, r] as const)))
@@ -167,13 +195,15 @@ export function entriesMessages(entries: readonly Entry[]): TranscriptMessages {
   const sent = new Set(kept)
   const messages: ApiRow[] = []
   let replyId: unknown
-  // Deliveries can hang off the chain and then off each other before Claude writes the next reply.
+  // Only deliveries after the tip can still be waiting for a reply. An
+  // attachment beside an older ancestor may belong to a discarded branch.
   const deliveries = new Set<unknown>()
   for (const e of entries) {
+    if (e === tip) deliveries.add(e.uuid)
     if (e.type === 'attachment') {
-      if (e.isSidechain === true || !(chain.has(e.uuid) || chain.has(e.parentUuid) || deliveries.has(e.parentUuid))) continue
-      if (typeof e.uuid === 'string') deliveries.add(e.uuid)
-    } else if (!sent.has(e) && !(chain.has(e.uuid) && isCommandOutput(e))) continue
+      if (e.isSidechain === true || (!chain.has(e) && !deliveries.has(e.parentUuid))) continue
+      if (typeof e.uuid === 'string' && deliveries.has(e.parentUuid)) deliveries.add(e.uuid)
+    } else if (!sent.has(e) && !(chain.has(e) && isCommandOutput(e))) continue
     const message = record(e.message)
     const role = e.type === 'assistant' ? 'assistant' : 'user'
     const queued = e.type === 'attachment' ? queuedPrompt(e) : undefined

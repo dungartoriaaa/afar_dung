@@ -17,7 +17,7 @@ const KEPT = 2
 
 export type Read = TranscriptMessages & { canGrow: boolean }
 /** A transcript's end as read so far: its entries from `start`, a line's start, to the end the file had at `size` and `mtimeMs`. */
-type Window = { file: string; size: number; mtimeMs: number; start: number; entries: Entry[] }
+type Window = { sessionId: string; file: string; size: number; mtimeMs: number; start: number; entries: Entry[] }
 const windows = new Map<string, Window>()
 const encoder = new TextEncoder()
 
@@ -42,7 +42,7 @@ async function readEarlier($: EngineInterface, window: Window, length: number): 
     const start = offset === 0 ? 0 : window.start - encoder.encode(lines).length
     // A read that came back short (a file cut meanwhile) moves nothing: no further back.
     if (start >= window.start) return false
-    window.entries = [...transcriptEntries(lines), ...window.entries]
+    window.entries = [...transcriptEntries(lines, window.sessionId), ...window.entries]
     window.start = start
     return true
   }
@@ -57,9 +57,9 @@ export async function readWindow($: EngineInterface, sessionId: string, found: {
   // Kept only while the file is as it was read: one that changed is read afresh.
   if (window?.file !== found.file || window.size !== found.size || window.mtimeMs !== found.mtimeMs) {
     if (found.size > WHOLE_MOST && !rangedRead) return undefined
-    window = { ...found, start: found.size, entries: [] }
+    window = { sessionId, ...found, start: found.size, entries: [] }
     if (found.size <= WHOLE_MOST) {
-      window.entries = transcriptEntries(await $.fs.read(found.file))
+      window.entries = transcriptEntries(await $.fs.read(found.file), sessionId)
       window.start = 0
     } else if (!(await readEarlier($, window, TAIL_FIRST))) return undefined
   }
@@ -67,7 +67,7 @@ export async function readWindow($: EngineInterface, sessionId: string, found: {
   const canGrow = () => window.start > 0 && window.size - window.start < WINDOW_MOST
   // Short of the page: more of the end, a read at a time, as far as WINDOW_MOST.
   while (!read.isWhole && read.rows.length <= last && canGrow()) {
-    if (!(await readEarlier($, window, WHOLE_MOST))) break
+    if (!(await readEarlier($, window, WHOLE_MOST))) return { ...read, canGrow: false }
     read = entriesMessages(window.entries)
   }
   const current = windows.get(sessionId)
