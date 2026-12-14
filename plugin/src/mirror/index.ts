@@ -458,7 +458,11 @@ export function installMirror(on: On, deps: Dependencies = {}) {
       return { text: 'This session no longer shows on your phones. /afar show brings it back.' }
     }
     if (word === 'show') {
-      await $.store.delete(HIDDEN + await $.session.id())
+      // The startup marker may still be in flight when the first command runs.
+      const id = await $.session.id()
+      await state.initializing
+      state.checkedHelper = true
+      await $.store.delete(HIDDEN + id)
       await ready($, state)
       await showStatus($, state)
       return { text: 'This session shows on your phones again.' }

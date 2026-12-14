@@ -16,6 +16,12 @@ export async function isHiddenId($: EngineInterface, sessionId: string): Promise
   return (await $.store.get(HIDDEN + sessionId)) === true
 }
 
+/** The QR can outlive a hide, /clear or /resume. Never open a different session on the phone. */
+export async function welcomeSession($: EngineInterface, original: string): Promise<string | undefined> {
+  if (await $.session.id() !== original || await isHiddenId($, original)) return
+  return original
+}
+
 /** Every session hidden from phones, read in one look at the store's keys rather than one read per conversation. */
 export async function hiddenIds($: EngineInterface): Promise<Set<string>> {
   const keys = (await $.store.keys()).filter(key => key.startsWith(HIDDEN))

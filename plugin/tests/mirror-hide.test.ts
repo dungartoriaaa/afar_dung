@@ -6,7 +6,7 @@ import { fakeComputer } from './accounts-fakes'
 import type { Identity } from '../src/contracts/identity'
 import { mailbox, MAIL_WATCH_MS } from '../src/mirror/handoff'
 import { registry } from '../src/mirror/registry'
-import { hideHelperSession, hiddenIds } from '../src/mirror/hidden'
+import { hideHelperSession, hiddenIds, welcomeSession } from '../src/mirror/hidden'
 
 test('hide a helper from history without hiding an inherited user session', async () => {
   const { $ } = fakeComputer({ version: '2.1.335', env: { AFAR_HIDDEN_SESSION_ID: 'helper' } })
@@ -14,9 +14,12 @@ test('hide a helper from history without hiding an inherited user session', asyn
   Object.assign($.session, { id: async () => 'helper' })
   expect(await hideHelperSession($)).toBe(true)
   expect(await isHidden($)).toBe(true)
+  expect(await welcomeSession($, 'helper')).toBe(undefined)
   Object.assign($.session, { id: async () => 'user' })
   expect(await hideHelperSession($)).toBe(false)
   expect(await isHidden($)).toBe(false)
+  expect(await welcomeSession($, 'helper')).toBe(undefined)
+  expect(await welcomeSession($, 'user')).toBe('user')
   expect([...(await hiddenIds($))]).toEqual(['helper'])
 })
 
@@ -31,7 +34,12 @@ test('a helper stays off the live list until explicitly shown', async () => {
   await fire('classic.SessionStart', { session_id: id, source: 'startup' })
   expect(await isHidden($)).toBe(true)
   expect(await registry($).list()).toEqual([])
+  await fire('session.end', { sessionId: id })
+  await fire('classic.SessionStart', { session_id: id, source: 'resume' })
+  expect(await registry($).list()).toEqual([])
   await fire('afar', { command: 'afar', args: 'show' })
+  await fire('session.end', { sessionId: id })
+  await fire('classic.SessionStart', { session_id: id, source: 'resume' })
   expect((await registry($).list())[0]?.sessionId).toBe(id)
 })
 
@@ -44,7 +52,7 @@ function mirrorFixture($: EngineInterface) {
   const identity = { devices: async () => [{ deviceId: 'phone', ticketId: 'pair', label: 'Phone' }] } as unknown as Identity
   const hooks = new Map<string, (host: EngineInterface, event: object, next: () => Promise<object>) => Promise<unknown>>()
   installMirror(((name: string, match: object, hook?: Run) => {
-    if (name === 'classic.SessionStart') hooks.set(name, match as never)
+    if (name === 'classic.SessionStart' || name === 'session.end') hooks.set(name, match as never)
     if (name === 'command.run' && 'command' in match && match.command === 'afar') hooks.set('afar', hook as never)
   }) as unknown as On, { identity, relayUrl: 'http://127.0.0.1:8787' })
   const fire = (name: string, e: object) => hooks.get(name)!($, e, async () => ({}))
