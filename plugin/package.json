@@ -7,7 +7,7 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
     "typecheck": "node scripts/typecheck.mjs",
-    "test": "node --test scripts/version-check.test.mjs scripts/skills.test.mjs scripts/hooks-bundle.test.mjs scripts/relay-bundle.test.mjs scripts/pin-core.test.mjs scripts/pin-bundle.test.mjs scripts/server-script.test.mjs scripts/runner-bundles.test.mjs",
+    "test": "node --test scripts/version-check.test.mjs scripts/skills.test.mjs scripts/hooks-bundle.test.mjs scripts/relay-bundle.test.mjs scripts/pin-core.test.mjs scripts/pin-bundle.test.mjs scripts/server-script.test.mjs scripts/runner-bundles.test.mjs scripts/desktop-switch.test.mjs",
     "version-check": "node scripts/version-check.mjs",
     "validate": "claude plugin validate .",
     "test:mod": "claude plugin test ."

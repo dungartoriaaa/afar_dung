@@ -10,6 +10,8 @@ export type AccountsActions = {
   onSwitch: (row: AccountRow) => void
   onForget: (row: AccountRow) => void
   onConfirmForget: () => void
+  /** The Claude Desktop switch or add the pane asked about: go ahead. */
+  onDesktop: () => void
   onSessions: () => void
   onPick: (session: OtherSession) => void
   onBring: (mode: 'copy' | 'move') => void
@@ -41,7 +43,27 @@ export function AccountsPane(props: {
   const look = lookFor(props.isRich ?? false)
   const here = props.rows.find(r => r.isCurrent)?.label ?? 'this account'
 
-  if (view.step === 'naming') return <Naming els={els} look={look} actions={actions} note={view.note} hasField={props.hasField} />
+  const isDesktop = props.rows.some(r => r.kind === 'desktop')
+  if (view.step === 'naming') {
+    return <Naming els={els} look={look} actions={actions} note={view.note} hasField={props.hasField} isDesktop={isDesktop} />
+  }
+  if (view.step === 'desktop') {
+    const isSwitch = view.accountId !== undefined
+    return (
+      <Box flexDirection="column" gap={1}>
+        <Text {...look.strong}>{isSwitch ? `Switch Claude Desktop to ${view.label}?` : `Add ${view.label} to Claude Desktop?`}</Text>
+        <Text {...look.dim}>
+          {isSwitch
+            ? 'Claude Desktop closes and opens again on that account, and this conversation reopens there. Sessions of this account wait until you switch back. Nothing is deleted.'
+            : 'Claude Desktop closes and opens again signed out, for you to sign in to the new account. This account is kept, and you can switch back any time.'}
+        </Text>
+        <Box flexDirection="row" gap={2}>
+          <Button key="desktop-go" variant="primary" onPress={actions.onDesktop}>{isSwitch ? 'Switch' : 'Add'}</Button>
+          <Button key="desktop-cancel" plain role="dismiss" onPress={actions.onBack}>Cancel</Button>
+        </Box>
+      </Box>
+    )
+  }
   if (view.step === 'forget') {
     return (
       <Box flexDirection="column" gap={1}>
@@ -118,7 +140,8 @@ export function AccountsPane(props: {
           <Box flexDirection="column" flexShrink={1}>
             <Text {...look.strong} wrap="truncate-end">{row.isCurrent ? `${row.label} · this session` : row.label}</Text>
             <Text {...look.dim} wrap="truncate-end">
-              {row.email ? [row.email, row.organization].filter(Boolean).join(' · ') : 'No Claude account recorded yet'}
+              {row.email ? [row.email, row.organization].filter(Boolean).join(' · ')
+                : row.kind === 'desktop' ? 'Its email shows after you switch to it' : 'No Claude account recorded yet'}
             </Text>
           </Box>
           <Box flexDirection="row" gap={2}>
@@ -132,7 +155,7 @@ export function AccountsPane(props: {
       {view.note && <Text color={view.isError ? 'warning' : 'success'}>{view.note}</Text>}
       <Box flexDirection="row" gap={2}>
         <Button key="add-account" hotkey="a" variant="primary" onPress={actions.onAdd}>Add account</Button>
-        {props.rows.length > 1 && (
+        {props.rows.length > 1 && !isDesktop && (
           <Button key="other-sessions" hotkey="s" plain onPress={actions.onSessions}>Sessions from other accounts</Button>
         )}
       </Box>
@@ -144,7 +167,9 @@ export function AccountsPane(props: {
  * The label for a new account. A build whose terminal draws no `Input` is
  * told to type it as a command, which adds it the same way.
  */
-function Naming(props: { els: ElementTable; look: Look; actions: AccountsActions; note?: string | undefined; hasField?: boolean | undefined }): RenderElement {
+function Naming(props: {
+  els: ElementTable; look: Look; actions: AccountsActions; note?: string | undefined; hasField?: boolean | undefined; isDesktop?: boolean
+}): RenderElement {
   const { els, look, actions } = props
   const { Box, Text, Button } = els
   const hasField = 'Input' in els && props.hasField !== false
@@ -152,7 +177,9 @@ function Naming(props: { els: ElementTable; look: Look; actions: AccountsActions
     <Box flexDirection="column" gap={1}>
       <Text {...look.strong}>Add an account</Text>
       <Text {...look.dim}>
-        Afar makes a profile folder with your settings and opens Claude Code there. Sign in with /login in that terminal.
+        {props.isDesktop
+          ? 'Claude Desktop closes and opens again signed out, for you to sign in to the new account. The account you are on now is kept.'
+          : 'Afar makes a profile folder with your settings and opens Claude Code there. Sign in with /login in that terminal.'}
       </Text>
       {hasField ? (
         <els.Input key="label" label="Label" placeholder="Personal" submitLabel="Add" autoFocus onSubmit={actions.onName} />

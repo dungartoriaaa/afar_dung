@@ -12,8 +12,12 @@ Afar keeps several Claude Code accounts on one computer, each in its own profile
 
 - `/afar account`: the Accounts tab of the Afar pane, one row per account with its label, email and organization, the current one marked.
 - `/afar account add <label>` (for example `Personal`): adds an account and opens a terminal with its new profile, where they sign in with `/login`.
-- `/afar account <label>`: opens a new terminal in this project folder under that account. This session keeps running until they end it. The new session's status line reads `afar · <label>`.
+- `/afar account <label>`: moves this conversation to that account. It resumes in a new terminal in this project folder, and this session ends once it runs there; the new session's status line reads `afar · <label>`. An account not signed in yet opens a terminal for `/login` instead, and this session keeps running.
 - `/afar account remove <label>`: Afar forgets the account and leaves its folder on disk. The default and the current account cannot be removed.
+
+## In Claude Desktop
+
+Claude Desktop holds one sign-in at a time, in its data folder, so in a Claude Desktop session the Accounts tab lists Claude Desktop's own accounts. Switch, or `/afar account <label>`, asks in the pane first, then Claude Desktop closes and opens again on that account and this conversation reopens there, also in that account's sidebar if it has used Code in Desktop before; Add account opens it again signed out for the new sign-in. Afar sets the current account's folder aside and puts the other one in its place, and a small window shows each step and waits for the person to quit Claude Desktop. Tell them so before they confirm: this session ends with Claude Desktop. Nothing is deleted. On Linux, where Claude Desktop may keep its sign-in in the system keyring, a switch can leave it on the same account. Details: docs/accounts.md, Claude Desktop.
 
 ## The Accounts page
 
