@@ -43,6 +43,18 @@ L’ordinateur envoie les notifications directement au service push de votre nav
 
 Activez le verrouillage de l’app. Après cinq minutes d’absence, Afar vous demandera Face ID, votre empreinte ou votre code. Vous pouvez retirer un téléphone à tout moment dans le panneau `/afar` sur l’ordinateur. Un appareil inutilisé pendant 30 jours est retiré automatiquement.
 
+## Ce que Afar télécharge
+
+À l'installation, Claude Code récupère ce dépôt sur GitHub, comme pour tout plugin, et rien d'ailleurs. Son `hooks/register.js` est compilé depuis `plugin/src`, et la CI échoue si les deux diffèrent. Ensuite, Afar ne télécharge que ce qui suit, chaque fois dans une version fixe :
+
+| Quoi | Quand | Comment c'est vérifié |
+| --- | --- | --- |
+| afar-core, le programme d'aide pour Chrome et le relais sur cet ordinateur | La première fois qu'Afar en a besoin | Depuis la release `core-v0.1.0` de ce dépôt. Le SHA-256 de chaque build est fixé dans le plugin (`plugin/src/browser/core-release.ts`), vérifié avant la première exécution et à chaque démarrage ; un fichier qui ne correspond pas ne s'exécute jamais |
+| afar-net, le nœud Tailscale intégré à Afar | Seulement si vous le choisissez pour un relais sans serveur | La même release, avec son propre SHA-256 fixé |
+| Wrangler 4.164.0 | Seulement si vous déployez votre propre relais sur Cloudflare | Cette version exacte, via `npx --ignore-scripts`, donc aucun script d'installation de paquet ne s'exécute |
+
+Afar n'installe jamais Tailscale, Node ou Claude Code lui-même. S'il en manque un, il affiche la commande d'installation officielle de l'éditeur, comme le script de Tailscale sous Linux, et c'est vous qui décidez de la lancer.
+
 ## Pour en savoir plus
 
 - [SECURITY.md](../../SECURITY.md) détaille les données visibles par chaque composant et la procédure à suivre pour signaler une vulnérabilité en privé.

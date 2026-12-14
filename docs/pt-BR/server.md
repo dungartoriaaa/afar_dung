@@ -73,7 +73,8 @@ No seu computador, você pode configurar uma lista de servidores com seus respec
 ```sh
 for target in alice@ba-server-1.example.com bob@qa-server-2.example.com; do
   ssh "$target" 'umask 077; cat > .afar-relay-key' < relay-key.txt
-  ssh -t "$target" "curl -fsSL https://raw.githubusercontent.com/nk-batman21/afar/main/scripts/afar-server.sh -o afar-server.sh &&
+  ssh -t "$target" "curl -fsSL https://raw.githubusercontent.com/nk-batman21/afar/v0.1.0/scripts/afar-server.sh -o afar-server.sh &&
+    echo '7b8c411227da89200df34c6b8f31e32b0349032a3a9d60d6aa0a173b6375d921  afar-server.sh' | sha256sum -c - &&
     sh afar-server.sh --relay https://relay.example.com --relay-key-file .afar-relay-key; rm -f .afar-relay-key"
 done
 ```

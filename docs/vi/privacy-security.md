@@ -43,6 +43,18 @@ Máy tính gửi thông báo thẳng đến dịch vụ push của trình duyệ
 
 Bạn có thể bật khóa app để Afar yêu cầu Face ID, vân tay hoặc mật mã sau 5 phút rời app. Để gỡ điện thoại, mở bảng `/afar` trên máy tính bất cứ lúc nào. Thiết bị không dùng trong 30 ngày sẽ tự bị gỡ.
 
+## Afar tải những gì?
+
+Khi cài, Claude Code tải repo này từ GitHub như mọi plugin khác, không tải gì từ nơi khác. File `hooks/register.js` được build từ `plugin/src`, và CI báo lỗi nếu hai bên khác nhau. Sau đó Afar chỉ tải những thứ dưới đây, mỗi thứ một phiên bản cố định:
+
+| Thứ được tải | Khi nào | Cách kiểm tra |
+| --- | --- | --- |
+| afar-core, chương trình phụ cho Chrome và relay trên máy này | Lần đầu Afar cần đến | Lấy từ bản phát hành `core-v0.1.0` của repo này. SHA-256 của từng bản build được ghim sẵn trong plugin (`plugin/src/browser/core-release.ts`), kiểm tra trước lần chạy đầu và mỗi lần khởi động; file không khớp thì không bao giờ được chạy |
+| afar-net, node Tailscale có sẵn của Afar | Chỉ khi bạn chọn nó cho relay không cần server | Cùng bản phát hành, có SHA-256 ghim riêng |
+| Wrangler 4.164.0 | Chỉ khi bạn tự triển khai relay lên Cloudflare | Đúng phiên bản đó, chạy qua `npx --ignore-scripts` nên không script cài đặt nào của package được chạy |
+
+Afar không tự cài Tailscale, Node hay Claude Code. Khi thiếu, Afar chỉ hiện lệnh cài chính chủ của nhà cung cấp, ví dụ script của Tailscale trên Linux, để bạn tự chạy hoặc bỏ qua.
+
 ## Xem thêm
 
 - [SECURITY.md](../../SECURITY.md) mô tả dữ liệu từng thành phần có thể thấy và cách báo riêng lỗ hổng bảo mật.

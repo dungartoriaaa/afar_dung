@@ -43,6 +43,18 @@ Afar 从不读取、发送或代理 OAuth 令牌或 API 密钥，也不会自行
 
 开启应用锁后，离开 Afar 5 分钟，再次打开时就需要使用面容 ID、指纹或密码解锁。你可以随时在电脑的 `/afar` 面板中移除手机。连续 30 天未使用的设备会自动移除。
 
+## Afar 会下载什么
+
+安装插件时，Claude Code 和安装任何插件一样从 GitHub 获取本仓库，不会从其他地方下载任何内容。其中的 `hooks/register.js` 由 `plugin/src` 构建，两者不一致时 CI 会失败。之后 Afar 只会下载以下内容，每项都是固定版本：
+
+| 内容 | 何时 | 如何校验 |
+| --- | --- | --- |
+| afar-core，用于 Chrome 和本机 relay 的辅助程序 | Afar 第一次需要时 | 来自本仓库的 `core-v0.1.0` 发布。每个构建的 SHA-256 都固定在插件里（`plugin/src/browser/core-release.ts`），首次运行前和每次启动时都会校验，不匹配的文件绝不会运行 |
+| afar-net，Afar 内置的 Tailscale 节点 | 只在你为无服务器 relay 选择它时 | 同一发布，有单独固定的 SHA-256 |
+| Wrangler 4.164.0 | 只在你把自己的 relay 部署到 Cloudflare 时 | 就是这个版本，通过 `npx --ignore-scripts` 运行，不会执行任何包的安装脚本 |
+
+Afar 不会自行安装 Tailscale、Node 或 Claude Code。缺少时，它只显示厂商官方的安装命令（例如 Linux 上 Tailscale 的脚本），由你决定是否运行。
+
 ## 延伸阅读
 
 - [SECURITY.md](../../SECURITY.md)：详细了解各组件能看到什么，以及如何私下报告漏洞。

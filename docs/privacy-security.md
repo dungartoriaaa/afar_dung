@@ -43,6 +43,18 @@ Notifications go from your computer to your browser's push service directly, not
 
 Turn on the app lock: Afar then asks for Face ID, fingerprint or passcode after 5 minutes away. Remove the phone from the computer in the `/afar` pane at any time; a device unused for 30 days is removed on its own.
 
+## What Afar downloads
+
+Installing the plugin fetches this repository from GitHub, as with any Claude Code plugin, and nothing from anywhere else. The plugin's `hooks/register.js` is built from `plugin/src`, and CI fails when the two differ. After that, Afar fetches only these, each at a fixed version:
+
+| What | When | How it is checked |
+| --- | --- | --- |
+| afar-core, the helper for Chrome and the relay on this computer | The first time Afar needs it | From release `core-v0.1.0` of this repository. The SHA-256 of every build is pinned in the plugin (`plugin/src/browser/core-release.ts`), checked before the file first runs and again each time it starts; a file that does not match never runs |
+| afar-net, Afar's built-in Tailscale node | Only when you pick it for a relay with no server | The same release, with its own pinned SHA-256 |
+| Wrangler 4.164.0 | Only when you deploy your own relay to Cloudflare | That exact version, through `npx --ignore-scripts`, so no package's install script runs |
+
+Afar never installs Tailscale, Node or Claude Code itself. Where one is missing it shows the vendor's own install command, such as Tailscale's script on Linux, for you to run or skip.
+
 ## More
 
 - [SECURITY.md](../SECURITY.md): what each part sees, in detail, and how to report a vulnerability privately.

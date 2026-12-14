@@ -43,6 +43,18 @@ Afar는 OAuth 토큰이나 API 키를 읽거나 보내거나 중계하지 않으
 
 앱 잠금을 켜 두면 Afar를 5분 이상 사용하지 않다가 다시 열 때 Face ID, 지문 또는 암호를 요구합니다. 컴퓨터의 `/afar` 패널에서 언제든 휴대폰을 제거할 수 있습니다. 30일 동안 사용하지 않은 기기는 자동으로 제거됩니다.
 
+## Afar가 내려받는 것
+
+설치할 때 Claude Code는 다른 플러그인처럼 이 저장소를 GitHub에서 받으며, 다른 곳에서는 아무것도 받지 않습니다. `hooks/register.js`는 `plugin/src`에서 빌드되며, 둘이 다르면 CI가 실패합니다. 그 뒤 Afar가 내려받는 것은 아래뿐이며, 모두 버전이 고정되어 있습니다.
+
+| 항목 | 언제 | 확인 방법 |
+| --- | --- | --- |
+| afar-core, Chrome과 이 컴퓨터의 relay용 도우미 프로그램 | Afar가 처음 필요로 할 때 | 이 저장소의 `core-v0.1.0` 릴리스에서 받습니다. 빌드마다 SHA-256이 플러그인 안(`plugin/src/browser/core-release.ts`)에 고정되어 있고, 처음 실행하기 전과 시작할 때마다 확인합니다. 일치하지 않는 파일은 실행되지 않습니다 |
+| afar-net, Afar 내장 Tailscale 노드 | 서버 없는 relay에 이것을 고를 때만 | 같은 릴리스에서 받고, 고정된 SHA-256으로 따로 확인 |
+| Wrangler 4.164.0 | 직접 relay를 Cloudflare에 배포할 때만 | 정확히 이 버전을 `npx --ignore-scripts`로 실행하므로 패키지 설치 스크립트가 실행되지 않습니다 |
+
+Afar는 Tailscale, Node, Claude Code를 직접 설치하지 않습니다. 없을 때는 Linux의 Tailscale 스크립트 같은 제공사 공식 설치 명령을 보여 주고, 실행할지는 사용자가 정합니다.
+
 ## 더 알아보기
 
 - [SECURITY.md](../../SECURITY.md)에는 각 구성 요소에 보이는 정보와 취약점을 비공개로 신고하는 방법이 있습니다.
