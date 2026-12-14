@@ -1,7 +1,8 @@
 name: CI
 
-# Pull requests, main, and by hand. Pushes to other branches do not run it,
-# to keep Actions minutes for what is about to merge.
+# Pull requests, main, and by hand. Pushes to other branches do not run it.
+# A private repository pays for its Actions minutes, so there it runs by hand
+# only: the public one tests the same code for free.
 on:
   pull_request:
   push:
@@ -14,6 +15,7 @@ permissions:
 jobs:
   workspace:
     name: Protocol, phone app and relay
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -42,6 +44,7 @@ jobs:
 
   mod:
     name: Mod on Claude Code ${{ matrix.claude-code }}
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -63,6 +66,7 @@ jobs:
 
   net:
     name: afar-net (Go)
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
