@@ -157,6 +157,20 @@ test('a session Desktop runs links at its start even when the start names no sur
   expect(await settle(other, 'launch.desktop.claim.n2')).toBe(undefined)
 })
 
+test('a hidden session cannot claim a phone launch while its startup marker is pending or on resume', async () => {
+  const pc = desktop()
+  const helper = { ...pc.$, session: { ...pc.$.session, cwd: async () => SHOP, id: async () => NEW_SESSION } }
+  await pc.$.store.set('launch.desktop.pending.n', { cwd: SHOP, at: Date.now() - 500, until: Date.now() + 30_000 })
+  pc.env.AFAR_HIDDEN_SESSION_ID = NEW_SESSION
+  await linkDesktopStart(helper)
+  expect(await pc.$.store.get('launch.desktop.claim.n')).toBe(undefined)
+  delete pc.env.AFAR_HIDDEN_SESSION_ID
+  await pc.$.store.set('mirror.hidden.' + NEW_SESSION, true)
+  await linkDesktopStart(helper)
+  expect(await pc.$.store.get('launch.desktop.claim.n')).toBe(undefined)
+  expect(pc.calls).toEqual([])
+})
+
 test('a session reopened in the folder, busy before the start was asked, claims nothing; two starts there wait on Desktop\'s id', async () => {
   const pc = desktop()
   // Reopened: its transcript had a row before the start was asked.
