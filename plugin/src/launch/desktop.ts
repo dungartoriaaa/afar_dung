@@ -1,6 +1,7 @@
 import type { EngineInterface } from 'claude-code'
 import { host } from '../compat/host'
 import { transcriptActivity } from '../mirror/activity'
+import { isHiddenId } from '../mirror/hidden'
 import { DESKTOP_BACKGROUND } from './desktop-background'
 import { pathKey } from './places'
 import type { LaunchSettings } from './settings'
@@ -213,7 +214,7 @@ async function linkedSession($: EngineInterface, desktopId: string, requestId: s
       const value = await $.store.get(key).catch(() => undefined)
       if (typeof value === 'string' && SESSION_ID.test(value)) {
         await Promise.all(keys.map(one => $.store.delete(one).catch(() => {})))
-        return value
+        return await isHiddenId($, value).catch(() => true) ? undefined : value
       }
     }
   }
@@ -240,6 +241,9 @@ export async function linkDesktopStart($: EngineInterface): Promise<void> {
     waiting.push({ requestId: key.slice(PENDING.length), at: typeof entry.at === 'number' ? entry.at : 0 })
   }
   if (!waiting.length || !SESSION_ID.test(sessionId)) return
+  // This runs alongside mirror startup, before it may have written the marker.
+  if (sessionId === await $.env.get('AFAR_HIDDEN_SESSION_ID').catch(() => undefined) ||
+      await isHiddenId($, sessionId).catch(() => true)) return
   // The one start waiting here, claimed with no tool, unless this session had activity before it was asked (one the
   // person reopened). Two waiting on one folder are told apart by Desktop's id alone, below.
   const [only] = waiting
