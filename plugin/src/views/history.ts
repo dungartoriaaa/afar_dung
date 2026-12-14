@@ -1,4 +1,5 @@
 import type { EngineInterface } from 'claude-code'
+import { features } from '../compat/features'
 import { cutApi, isDerivedId, recentApi, recentRows, type ApiRow, type Row } from '../compat/session'
 import type { Message } from '../vendor/deps.js'
 import { imageRef, imageReply, imagesIn } from './images'
@@ -188,7 +189,8 @@ async function savedBranch($: EngineInterface, sessionId: string, rows: Row[], l
   if (!file) return
   const stat = await $.fs.stat(file)
   if (stat.kind !== 'file') return
-  const read = await readWindow($, sessionId, { file, size: stat.size, mtimeMs: stat.mtimeMs }, last, true)
+  const { rangedRead } = await features($)
+  const read = await readWindow($, sessionId, { file, size: stat.size, mtimeMs: stat.mtimeMs }, last, rangedRead)
   if (!read) return
   // A shared tip alone cannot vouch for the preceding prompts or their images.
   const offset = read.rows.length - rows.length

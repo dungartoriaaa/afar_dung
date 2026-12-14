@@ -108,6 +108,38 @@ test('compaction follows the recorded branch even before a summary or reply is w
   expect(transcriptMessages(transcript(...before, forward, ...current)).rows).toEqual(partial.rows)
 })
 
+test('a boundary stops at a sidechain, loop or ambiguous parent without reviving siblings', () => {
+  const old = user('old', null, 'Earlier')
+  const boundary = { type: 'system', subtype: 'compact_boundary', uuid: 'c', logicalParentUuid: 'old' }
+  const end = user('new', 'c', 'Current')
+  for (const entries of [
+    [{ ...old, isSidechain: true }, boundary],
+    [old, { ...boundary, logicalParentUuid: 'c' }],
+    [old, { ...boundary, logicalParentUuid: 'new' }],
+    [old, { ...old, message: { content: 'Copy' } }, boundary],
+  ]) {
+    const read = transcriptMessages(transcript(...entries, end))
+    expect(read.rows.map(row => row.uuid)).toEqual(['new'])
+    expect(read.isWhole).toBe(true)
+  }
+  const stale = { type: 'attachment', uuid: 'q', parentUuid: 'old',
+    attachment: { type: 'queued_command', prompt: 'Discarded' } }
+  const side = reply('side', 'old', 'same', { type: 'tool_use', id: 't', name: 'Read' }, { isSidechain: true })
+  const answer = user('r', 'side', [{ type: 'tool_result', tool_use_id: 't', content: 'Discarded' }])
+  const read = transcriptMessages(transcript(old, stale, side, answer, reply('a', 'old', 'same', said('Kept')),
+    { ...boundary, logicalParentUuid: 'a' }, end))
+  expect(read.rows.map(row => row.uuid)).toEqual(['old', 'a', 'new'])
+  expect(JSON.stringify(read.messages)).not.toContain('Discarded')
+})
+
+test('a closed file cannot link to a row marked as belonging to another session', async () => {
+  const pc = computer({ [file(S)]: transcript(user('old', null, 'Other', { sessionId: OTHER }),
+    { type: 'system', subtype: 'compact_boundary', uuid: 'c', logicalParentUuid: 'old' },
+    user('new', 'c', 'Current', { sessionId: S })) })
+  const page = await closedHistory(pc.$, S, 50)
+  expect(page?.rows.flatMap(r => r.type === 'turn.start' ? [r.text] : [])).toEqual(['Current'])
+})
+
 test('a compaction link beyond the first read grows the window and preserves pagination', async () => {
   const pad = { type: 'metadata', data: 'x'.repeat(2_100_000) }
   const boundary = { type: 'system', subtype: 'compact_boundary', uuid: 'c', logicalParentUuid: 'a' }
