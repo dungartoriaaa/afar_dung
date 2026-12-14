@@ -192,6 +192,17 @@ Afar checks for a new version once a day and tells you on the computer and in th
 
 You rarely need to type them: "pair my phone", "connect my Chrome" or "keep this running while I'm away" work in plain words.
 
+### Starting a hidden helper session
+
+If a script starts Claude Code just to open the pairing pane, generate a fresh UUID and pass it both as `--session-id` and as the child process's `AFAR_HIDDEN_SESSION_ID` environment variable. For example, in a POSIX shell with `uuidgen` installed:
+
+```sh
+id=$(uuidgen | tr '[:upper:]' '[:lower:]')
+AFAR_HIDDEN_SESSION_ID="$id" claude --session-id "$id" "/afar"
+```
+
+Only the matching session starts hidden. Other sessions in the same folder stay visible. Use `/afar show` in the helper if you decide to keep working there.
+
 ## FAQ
 
 ### What does it cost?

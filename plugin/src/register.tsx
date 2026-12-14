@@ -30,7 +30,7 @@ import { isKept, KEEP_ASK, keepOff, keepOn, keepView, markKept, notHere } from '
 import { hostFolder, rememberHostRelay } from './launch/login-item'
 import { claudeHome } from './launch/projects'
 import { isHost } from './mirror/host'
-import { installMirror, refreshPhones, watchPhones } from './mirror/index'
+import { installMirror, isHidden, refreshPhones, watchPhones } from './mirror/index'
 import { currentRelay, directCommand, relayText, routeStatus } from './route'
 import { addPathFlow, addRelayPath, pairingIsStale, relayFlow, removeRelayPath, useRelay, type Ask, type Said as RelaySaid } from './own-relay/flow'
 import { addedText, addPath, offerPaths, pathWords, relayOfPath, relayPaths, removePath } from './own-relay/paths'
@@ -857,7 +857,7 @@ async function pairingDeps($: EngineInterface, shown: (view: PairView) => Promis
   const relay = createRelayClient($, identity, config.relayUrl)
   // A relay of the person's own that serves the app is where the QR opens it (own-relay/app-origin.ts).
   const appOrigin = await pairingOrigin($, config)
-  const session = byLink ? undefined : await $.session.id().catch(() => undefined)
+  const session = byLink || await isHidden($).catch(() => true) ? undefined : await $.session.id().catch(() => undefined)
   return {
     relay,
     identity,
