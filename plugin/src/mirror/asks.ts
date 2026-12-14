@@ -1,7 +1,7 @@
 import type { EngineInterface } from 'claude-code'
 import type { Identity } from '../contracts/identity'
 import { questionsOf, type Question } from '../views/decision'
-import { permissionDialog } from './approvals'
+import { PHONE_DECLINED, permissionDialog } from './approvals'
 
 // Every question the mod itself puts to the person goes through askAnywhere,
 // or askPhones where the pane asks it with no dialog, so a paired phone shows
@@ -28,6 +28,8 @@ const open = new Map<string, OpenAsk[]>()
 
 /** What Claude Code's dialog is refused with when its question is withdrawn, which closes it. */
 export const WITHDRAWN_TEXT = 'Afar withdrew this question: its time ran out.'
+/** What Claude Code's dialog is refused with when a phone cancelled a question it only shows, which closes it. */
+export const DECLINED_TEXT = 'Cancelled on a paired phone. Nothing changed.'
 /** What a withdrawn question's race on the computer settles to. */
 const WITHDRAWN: unique symbol = Symbol('withdrawn')
 
@@ -91,7 +93,7 @@ export type PhoneMirror = {
   keys: Parameters<typeof permissionDialog>[2]
   identity?: Identity | undefined
   question: (dialog: ReturnType<typeof permissionDialog>, asked: Question, onComputer: Promise<unknown>, signal: AbortSignal,
-    phone: PhoneMay) => Promise<Record<string, string> | undefined>
+    phone: PhoneMay, isQuiet?: boolean, mayDecline?: boolean) => Promise<Record<string, string> | typeof PHONE_DECLINED | undefined>
 }
 
 let mirror: (() => PhoneMirror | undefined) | undefined
@@ -101,8 +103,11 @@ export function servePhoneCards(serve: (() => PhoneMirror | undefined) | undefin
   mirror = serve
 }
 
-/** A card on the phones: the answer a phone gives, and `cancel` once the computer answered, which clears it there. */
-export type PhoneCard = { answer: Promise<string | undefined>; cancel: () => void }
+/**
+ * A card on the phones: the answer a phone gives, PHONE_DECLINED once a phone cancelled a question it only shows,
+ * and `cancel` once the computer answered, which clears it there.
+ */
+export type PhoneCard = { answer: Promise<string | typeof PHONE_DECLINED | undefined>; cancel: () => void }
 
 /**
  * A card raced outside any hook (the pane's Relay row, engine-waits.ts): no
@@ -115,11 +120,13 @@ export const NO_HOOK_BUDGET = { remainingMs: Number.MAX_SAFE_INTEGER }
  * on the computer: the computer asks it its own way (the pane's Relay row,
  * own-relay/pane.ts) and races the card. A phone may answer it (`answer`) or
  * only show it (`show`), as with askAnywhere; a shown one never resolves to a
- * phone's answer. While it is open a phone reads the session as waiting, the
- * mirror's own status (mirror/session.ts): Claude Code's state is untouched.
+ * phone's answer, only to PHONE_DECLINED where the asker lets a phone cancel
+ * it (`mayDecline`: its Cancel changes nothing). While it is open a phone
+ * reads the session as waiting, the mirror's own status (mirror/session.ts):
+ * Claude Code's state is untouched.
  */
 export function askPhones($: EngineInterface, question: string, options: readonly string[], phone: PhoneMay,
-  header = 'Relay'): PhoneCard {
+  header = 'Relay', mayDecline = false): PhoneCard {
   const stop = new AbortController()
   const cancel = () => stop.abort()
   const active = mirror?.()
@@ -129,8 +136,9 @@ export function askPhones($: EngineInterface, question: string, options: readonl
   const onComputer = new Promise<void>(settled => stop.signal.addEventListener('abort', () => settled(), { once: true }))
   const card = Promise.resolve()
     .then(() => active.question(permissionDialog($, active.url, active.keys, active.identity, NO_HOOK_BUDGET), asked, onComputer,
-      stop.signal, phone))
-    .then(answers => (stop.signal.aborted || phone !== 'answer' ? undefined : answers?.[question]), () => undefined)
+      stop.signal, phone, false, mayDecline && phone === 'show'))
+    .then(answers => (stop.signal.aborted ? undefined : answers === PHONE_DECLINED ? PHONE_DECLINED
+      : phone !== 'answer' ? undefined : answers?.[question]), () => undefined)
   // Cancelled, it answers nothing at once, whatever the card still has to clear.
   const answer = Promise.race([card, onComputer.then(() => undefined)])
   return { answer, cancel }
@@ -160,14 +168,17 @@ export function mirroredQuestion(input: unknown): Mirrored | undefined {
  * The phones' side of one question: their answer keyed by question, or undefined once the computer's dialog
  * settled or the question was withdrawn (`onComputer` settles on either).
  */
-export type PhoneAsk = (asked: Question, onComputer: Promise<unknown>, phone: PhoneMay) => Promise<Record<string, string> | undefined>
+export type PhoneAsk = (asked: Question, onComputer: Promise<unknown>, phone: PhoneMay) =>
+  Promise<Record<string, string> | typeof PHONE_DECLINED | undefined>
 
 /**
  * A `tool.call` of AskUserQuestion. One of the mod's own questions goes to the
  * phones too, beside Claude Code's dialog beneath (`next`): a phone that
  * answers first answers in the dialog's place, as its result, which closes the
  * dialog; one answered on the computer closes the phone's card. A question the
- * phones only show takes the dialog's answer alone. One withdrawn first (its
+ * phones only show takes the dialog's answer alone, or a phone's Cancel, which
+ * refuses in the dialog's place: every such question's asker reads a refused
+ * dialog as no answer, so nothing changes. One withdrawn first (its
  * time up) is refused in the dialog's place, which closes the dialog, and its
  * card goes with it, phones or not. Any other call (the model's own, another
  * plugin's, the approvals' Yes or No) passes by.
@@ -182,6 +193,7 @@ export async function answerAsk<R>(e: { questions?: unknown }, isOwn: boolean, n
   const withdrawn = mirrored.withdrawn?.then((): typeof WITHDRAWN => WITHDRAWN)
   const onComputer = (withdrawn ? Promise.race([dialog, withdrawn]) : dialog) as Promise<R | typeof WITHDRAWN>
   const answers = phones && await phones(mirrored.question, onComputer, mirrored.phone).catch(() => undefined)
+  if (answers === PHONE_DECLINED) return { deny: DECLINED_TEXT }
   if (answers && mirrored.phone === 'answer') return { result: { questions: e.questions, answers } }
   const settled = await onComputer
   return settled === WITHDRAWN ? { deny: WITHDRAWN_TEXT } : settled

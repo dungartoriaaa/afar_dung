@@ -320,6 +320,8 @@ export const zhCN: Record<MessageKey, string> = {
   "decision.in": "位于 {cwd}",
   "decision.answeredOn": "已在 {where} 上回答",
   "decision.answerOnComputer": "请在 {computer} 上回答。这个问题不能在此设备上回答。",
+  "decision.answerOnComputerOrCancel": "请在 {computer} 上回答。在此设备上只能取消它。",
+  "decision.cancelQuestion": "取消这个问题",
   "decision.waitingSince": "自 {time} 起等待",
   "decision.minimize": "隐藏",
   "decision.newFile": "新文件",

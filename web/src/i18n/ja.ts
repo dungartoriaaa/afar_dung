@@ -320,6 +320,8 @@ export const ja: Record<MessageKey, string> = {
   "decision.in": "場所：{cwd}",
   "decision.answeredOn": "{where}で回答済み",
   "decision.answerOnComputer": "{computer}で回答してください。この質問はこのデバイスからは回答できません。",
+  "decision.answerOnComputerOrCancel": "{computer}で回答してください。このデバイスからはキャンセルだけできます。",
+  "decision.cancelQuestion": "この質問をキャンセル",
   "decision.waitingSince": "{time}から待機中",
   "decision.minimize": "非表示",
   "decision.newFile": "新規ファイル",

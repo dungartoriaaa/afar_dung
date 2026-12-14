@@ -71,6 +71,10 @@ type Offer<T> = {
 /** A "No" takes an optional sentence for Claude, as Claude Code's own prompt does. */
 const DENY: Choice = { choiceId: 'deny', label: 'No, and tell Claude what to do differently', asksForText: true }
 const ANSWER: Choice = { choiceId: 'answer', label: 'Submit answers' }
+/** A question only the computer answers may still be cancelled from a phone, where cancelling changes nothing. */
+const DECLINE: Choice = { choiceId: 'decline', label: 'Cancel' }
+/** What a phone's Cancel of a question only the computer answers comes back as (mirror/asks.ts). */
+export const PHONE_DECLINED: unique symbol = Symbol('cancelled on a phone')
 const YES: Choice = { choiceId: 'once', label: 'Yes' }
 /**
  * The phone's choices are Claude Code's own, in its words and order (owner, 2026-12-11: the phone offers what the
@@ -394,26 +398,29 @@ export function approvals(sessionId: string, services: Services) {
    * dialog is the computer's side: `onComputer` settles once the person answers
    * or dismisses it there. A phone's answer comes back as the dialog's answers,
    * keyed by question; nothing else, so it can widen nothing. A question the
-   * phones only `show` offers them no choice and takes no answer from any phone,
-   * an older app's or a modified one's included: the computer answers it.
+   * phones only `show` takes no answer from any phone, an older app's or a
+   * modified one's included: the computer answers it. Where its asker says
+   * Cancel changes nothing (`mayDecline`), a phone may cancel it: the one
+   * choice offered, which comes back as PHONE_DECLINED and can only refuse.
    */
   async function question(dialog: ReturnType<typeof permissionDialog>, asked: Question, onComputer: Promise<unknown>,
-    signal: AbortSignal, phone: PhoneMay, isQuiet = false): Promise<Record<string, string> | undefined> {
+    signal: AbortSignal, phone: PhoneMay, isQuiet = false, mayDecline = false): Promise<Record<string, string> | typeof PHONE_DECLINED | undefined> {
     // Settled on the computer before the phones could be asked: they are asked nothing.
     let isSettled = false
     onComputer.then(() => { isSettled = true }, () => { isSettled = true })
     if (signal.aborted || closed || !(await dialog.paired()) || signal.aborted || closed || isSettled) return undefined
     const questions = [asked]
     const mayAnswer = phone === 'answer'
-    return race<Record<string, string>>(dialog, {
+    return race<Record<string, string> | typeof PHONE_DECLINED>(dialog, {
       view: { kind: 'question', text: asked.question, questions },
       tool: 'AskUserQuestion',
       // The dialog has no "No, and tell Claude"; typed words go under Other, as there.
-      choices: mayAnswer ? [ANSWER] : [],
+      choices: mayAnswer ? [ANSWER] : mayDecline ? [DECLINE] : [],
       ...(!mayAnswer && { isComputerOnly: true as const }),
       ...(isQuiet && { isQuiet }),
-      decide: m => (mayAnswer && m.choiceIds[0] === 'answer' ? answersFor(questions, m.answers)?.answers : undefined),
-      verb: () => 'answered',
+      decide: m => (mayAnswer ? (m.choiceIds[0] === 'answer' ? answersFor(questions, m.answers)?.answers : undefined)
+        : mayDecline && m.choiceIds[0] === 'decline' ? PHONE_DECLINED : undefined),
+      verb: answered => (answered === PHONE_DECLINED ? 'Cancelled' : 'answered'),
       // The computer's side is its dialog, up already: `ended` ends the race the moment it settles.
       computer() {},
       ended: onComputer,

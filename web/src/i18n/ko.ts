@@ -320,6 +320,8 @@ export const ko: Record<MessageKey, string> = {
   "decision.in": "{cwd}에서",
   "decision.answeredOn": "{where}에서 답변함",
   "decision.answerOnComputer": "{computer}에서 답해 주세요. 이 질문은 이 기기에서 답할 수 없어요.",
+  "decision.answerOnComputerOrCancel": "{computer}에서 답해 주세요. 이 기기에서는 취소만 할 수 있어요.",
+  "decision.cancelQuestion": "이 질문 취소",
   "decision.waitingSince": "{time}부터 기다리는 중",
   "decision.minimize": "숨기기",
   "decision.newFile": "새 파일",

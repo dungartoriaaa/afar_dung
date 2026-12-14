@@ -320,6 +320,8 @@ export const fr: Record<MessageKey, string> = {
   "decision.in": "dans {cwd}",
   "decision.answeredOn": "Répondu sur {where}",
   "decision.answerOnComputer": "Répondez sur {computer}. On ne peut pas y répondre depuis cet appareil.",
+  "decision.answerOnComputerOrCancel": "Répondez sur {computer}. Depuis cet appareil, vous pouvez seulement l'annuler.",
+  "decision.cancelQuestion": "Annuler cette question",
   "decision.waitingSince": "En attente depuis {time}",
   "decision.minimize": "Masquer",
   "decision.newFile": "Nouveau fichier",

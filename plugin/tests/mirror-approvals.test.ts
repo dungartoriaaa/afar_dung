@@ -2,7 +2,7 @@ import type { ClassicHookInputs, EngineInterface } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 import type { Identity } from '../src/contracts/identity'
 import { agentSpawned, forgetAgents } from '../src/mirror/agents'
-import { approvals, permissionDialog, planMode } from '../src/mirror/approvals'
+import { approvals, permissionDialog, PHONE_DECLINED, planMode } from '../src/mirror/approvals'
 import type { PhoneMay } from '../src/mirror/asks'
 import { sessionCommands } from '../src/mirror/commands'
 import { phoneControls } from '../src/mirror/controls'
@@ -35,7 +35,7 @@ const BASH: Call = { tool: 'Bash', input: { command: 'echo one\necho two' } }
 type Dialog = ReturnType<typeof permissionDialog>
 
 /** One of the mod's own questions, Claude Code's dialog for it on the computer, and what a phone may do with it (`answer` unless told). */
-type Asked = { question: Question; onComputer: Promise<unknown>; phone?: PhoneMay }
+type Asked = { question: Question; onComputer: Promise<unknown>; phone?: PhoneMay; mayDecline?: boolean }
 
 /** `missedBy`: the phones whose relay failed each message sent to all (bridge/outbox.ts). */
 async function setup(native = true, paired = true, call: Call = BASH, overrides: Partial<Dialog> = {}, asked?: Asked,
@@ -108,7 +108,8 @@ async function setup(native = true, paired = true, call: Call = BASH, overrides:
       close() { shown.isClosed = true } }
   }
   const watched = { ...dialog, band, send: async (m: Message) => { sent.push(m); return missedBy(m) }, ...overrides }
-  const result = asked ? decisions.question(watched, asked.question, asked.onComputer, controller.signal, asked.phone ?? 'answer')
+  const result = asked ? decisions.question(watched, asked.question, asked.onComputer, controller.signal, asked.phone ?? 'answer', false,
+    asked.mayDecline)
     : decisions.request(watched, event, controller.signal)
   if (paired) await began.promise
   const req = sent.find(m => m.type === 'decision.request')
@@ -515,6 +516,17 @@ test("a question the computer alone answers shows on the phone with no choice, a
   expect(f.sent.at(-1)).toEqual({ v: 1, type: 'decision.resolved', sessionId: 'terminal', decisionId: f.req!.decisionId, answeredBy: 'computer' })
   for (let i = 0; i < 10; i++) await Promise.resolve()
   expect(f.notes).toEqual([])
+  await f.close()
+})
+
+test('a question the computer alone answers may offer the phones Cancel, the one choice a phone can take there', async () => {
+  const f = await setup(false, true, BASH, {}, { question: RELAY, onComputer: new Promise(() => {}), phone: 'show', mayDecline: true })
+  expect(f.req).toMatchObject({ kind: 'question', isComputerOnly: true, choices: [{ choiceId: 'decline', label: 'Cancel' }] })
+  // An answer is still refused; Cancel is taken.
+  await f.enqueue(['answer'], undefined, f.req!.decisionId, [{ labels: ['Yes, move'] }])
+  await f.enqueue(['decline'])
+  f.poll.resolve()
+  expect(await f.result).toBe(PHONE_DECLINED)
   await f.close()
 })
 

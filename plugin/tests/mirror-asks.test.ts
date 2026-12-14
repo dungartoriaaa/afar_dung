@@ -2,7 +2,8 @@ import type { EngineInterface, On } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 import { installBrowser } from '../src/browser/index'
 import { deviceKeyCache } from '../src/bridge/device-keys'
-import { answerAsk, askAnywhere, askPhones, mirroredQuestion, servePhoneCards, type PhoneAsk, type PhoneMay } from '../src/mirror/asks'
+import { PHONE_DECLINED } from '../src/mirror/approvals'
+import { answerAsk, askAnywhere, askPhones, DECLINED_TEXT, mirroredQuestion, servePhoneCards, type PhoneAsk, type PhoneMay } from '../src/mirror/asks'
 import { installMirror, MIRROR_WAIT_MS } from '../src/mirror/index'
 import { followEnvRelay, followQuestion } from '../src/own-relay/follow'
 import { CHOICES, relayFlow, WHERE_QUESTION } from '../src/own-relay/flow'
@@ -118,6 +119,9 @@ test("a question only shown goes to the phones as such, and an answer coming bac
   const onComputer = { result: { answers: { [SITE]: 'Not now' } } }
   expect(await answerAsk(input, true, () => Promise.resolve(onComputer), answersAnyway)).toBe(onComputer)
   expect(modes).toEqual(['show'])
+  // A phone's Cancel refuses in the dialog's place, which closes it: the asker reads no answer, so nothing changes.
+  const declines: PhoneAsk = async () => PHONE_DECLINED
+  expect(await answerAsk(input, true, () => new Promise(() => {}), declines)).toEqual({ deny: DECLINED_TEXT })
   dialog.resolve('Not now')
   await pending
 })

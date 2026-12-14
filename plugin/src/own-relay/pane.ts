@@ -8,6 +8,7 @@ import { createIdentity } from '../identity/index'
 import { currentRelay } from '../route'
 import { afarLines } from '../log-lines'
 import { askAnywhere, askPhones } from '../mirror/asks'
+import { PHONE_DECLINED } from '../mirror/approvals'
 import type { Ask, FlowDeps, Said } from './flow'
 import { LAST_STEP, stepsView, type Stage } from './steps'
 
@@ -94,7 +95,8 @@ function rowAsker($: EngineInterface, canType: boolean): { ask: Ask; end: () => 
     if (isTypedQuestion(text) && !canType) return askAnywhere($, text, { options, header: 'Relay', phone })
     asking?.settle(undefined)
     const id = ++questions
-    const card = askPhones($, text, options, phone)
+    // The row's Cancel changes nothing, so a phone may press it too.
+    const card = askPhones($, text, options, phone, 'Relay', true)
     return new Promise<string>((resolve, reject) => {
       let isSettled = false
       const settle = (answer: string | undefined) => {
@@ -108,7 +110,10 @@ function rowAsker($: EngineInterface, canType: boolean): { ask: Ask; end: () => 
         else resolve(answer)
       }
       asking = { id, settle }
-      void card.answer.then(answer => { if (answer !== undefined) settle(answer) })
+      void card.answer.then(answer => {
+        if (answer === PHONE_DECLINED) settle(undefined)
+        else if (answer !== undefined) settle(answer)
+      })
       const question = { id, text, options: [...options], ...(isTypedQuestion(text) && { isTyped: true }) }
       void update($, relay, now => ({ ...now, question })).catch(() => {})
     })

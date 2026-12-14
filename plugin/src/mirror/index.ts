@@ -424,7 +424,9 @@ export function installMirror(on: On, deps: Dependencies = {}) {
     if (isOwn && !state.active && state.initializing) await mirrorStarted($, state.initializing)
     const active = state.active
     const phones = active && ((asked: Question, onComputer: Promise<unknown>, phone: PhoneMay) => active.question(
-      permissionDialog($, active.url, active.keys, state.deps.identity, next.budget), asked, onComputer, next.signal, phone))
+      // Every askAnywhere question the phones only show reads a refused dialog as no answer: a phone may cancel it.
+      permissionDialog($, active.url, active.keys, state.deps.identity, next.budget), asked, onComputer, next.signal, phone, false,
+      phone === 'show'))
     return answerAsk(e, isOwn, () => next(e), phones) as never
   })
   on('session.end', async ($, e, next) => {

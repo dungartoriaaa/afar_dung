@@ -320,6 +320,8 @@ export const ptBR: Record<MessageKey, string> = {
   "decision.in": "em {cwd}",
   "decision.answeredOn": "Respondido em {where}",
   "decision.answerOnComputer": "Responda em {computer}. Esta pergunta não pode ser respondida por este dispositivo.",
+  "decision.answerOnComputerOrCancel": "Responda em {computer}. Por este dispositivo, você só pode cancelá-la.",
+  "decision.cancelQuestion": "Cancelar esta pergunta",
   "decision.waitingSince": "Aguardando desde {time}",
   "decision.minimize": "Ocultar",
   "decision.newFile": "Novo arquivo",

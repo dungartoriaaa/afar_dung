@@ -318,6 +318,8 @@ export const en = {
   "decision.in": "in {cwd}",
   "decision.answeredOn": "Answered on {where}",
   "decision.answerOnComputer": "Answer this on {computer}. It can't be answered from this device.",
+  "decision.answerOnComputerOrCancel": "Answer this on {computer}. From this device you can only cancel it.",
+  "decision.cancelQuestion": "Cancel this question",
   "decision.waitingSince": "Waiting since {time}",
   "decision.minimize": "Hide",
   "decision.newFile": "New file",

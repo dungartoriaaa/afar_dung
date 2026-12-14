@@ -1,6 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 import type { Said } from '../src/own-relay/flow'
 import { deviceKeyCache } from '../src/bridge/device-keys'
+import { PHONE_DECLINED } from '../src/mirror/approvals'
 import { servePhoneCards, type PhoneMay } from '../src/mirror/asks'
 import { answerRelay, freeEndedSetup, freeRelayRow, setUpRelay } from '../src/own-relay/pane'
 import { BUILT_IN_STEPS, finalStep } from '../src/own-relay/steps'
@@ -216,11 +217,12 @@ test('a setup the person left ends its open question on the row', async () => {
 
 /** Paired phones as the mirror serves them: each card offered, answered by the test, cleared when the computer answers. */
 function phones() {
-  const cards: { question: string; options: string[]; phone: PhoneMay; isCleared: () => boolean; answer: (label: string) => void }[] = []
-  servePhoneCards(() => ({ url: 'https://relay.example', keys: deviceKeyCache(), question: async (_dialog, asked, _onComputer, signal, phone) =>
-    new Promise(resolve => {
-      cards.push({ question: asked.question, options: asked.options.map(o => o.label), phone, isCleared: () => signal.aborted,
-        answer: label => resolve({ [asked.question]: label }) })
+  const cards: { question: string; options: string[]; phone: PhoneMay; mayDecline: boolean; isCleared: () => boolean;
+    answer: (label: string) => void; decline: () => void }[] = []
+  servePhoneCards(() => ({ url: 'https://relay.example', keys: deviceKeyCache(),
+    question: async (_dialog, asked, _onComputer, signal, phone, _isQuiet, mayDecline) => new Promise(resolve => {
+      cards.push({ question: asked.question, options: asked.options.map(o => o.label), phone, mayDecline: mayDecline === true,
+        isCleared: () => signal.aborted, answer: label => resolve({ [asked.question]: label }), decline: () => resolve(PHONE_DECLINED) })
       signal.addEventListener('abort', () => resolve(undefined), { once: true })
     }) }))
   return cards
@@ -289,6 +291,29 @@ test('a question for the computer alone is shown on the phones, and a phone answ
       return { text: 'Nothing changed.' }
     }, undefined, { isInPane: true, canType: true })
     expect(answered).toBe('No')
+  } finally {
+    servePhoneCards(undefined)
+  }
+})
+
+test("a question for the computer alone can be cancelled from a phone, as the row's Cancel would", async () => {
+  const cards = phones()
+  try {
+    const r = await row()
+    let outcome = ''
+    await setUpRelay(r.$, async deps => {
+      const asking = deps.ask!('Type another relay for this computer under Other.', ['Cancel'], 'show')
+      await settle()
+      expect(cards.map(c => [c.phone, c.mayDecline])).toEqual([['show', true]])
+      cards[0]!.decline()
+      outcome = await asking.then(answer => 'answered ' + answer, () => 'cancelled')
+      await settle()
+      // The row is free again, and the card cleared on every phone.
+      expect(r.read()!.question).toBeUndefined()
+      expect(cards[0]!.isCleared()).toBe(true)
+      return { text: 'Nothing changed.' }
+    }, undefined, { isInPane: true, canType: true })
+    expect(outcome).toBe('cancelled')
   } finally {
     servePhoneCards(undefined)
   }

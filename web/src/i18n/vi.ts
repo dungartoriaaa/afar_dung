@@ -320,6 +320,8 @@ export const vi: Record<MessageKey, string> = {
   "decision.in": "trong {cwd}",
   "decision.answeredOn": "Đã trả lời trên {where}",
   "decision.answerOnComputer": "Hãy trả lời câu này trên {computer}. Không trả lời được từ thiết bị này.",
+  "decision.answerOnComputerOrCancel": "Hãy trả lời câu này trên {computer}. Từ thiết bị này chỉ hủy được.",
+  "decision.cancelQuestion": "Hủy câu hỏi này",
   "decision.waitingSince": "Đang chờ từ {time}",
   "decision.minimize": "Ẩn",
   "decision.newFile": "File mới",

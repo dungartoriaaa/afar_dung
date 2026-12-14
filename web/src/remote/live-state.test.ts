@@ -93,6 +93,15 @@ describe("a question from the computer", () => {
     // Either way the session waits on the person, so it is listed under Needs you.
     expect(s.sessions()[0]?.state).toBe("waiting");
   });
+
+  it("only shown here keeps the Cancel the computer offers, the one thing this phone may send for it", () => {
+    const { s, apply, summary } = state();
+    summary("idle");
+    apply({ type: "decision.request", sessionId: "d", decisionId: "c", kind: "question", text: "Move?", questions: [question],
+      choices: [{ choiceId: "decline", label: "Cancel" }], isComputerOnly: true });
+    expect(s.waiting().map(d => ["isComputerOnly" in d && d.isComputerOnly, "choices" in d && d.choices.map(c => c.id)]))
+      .toEqual([[true, ["decline"]]]);
+  });
 });
 
 describe("the turn a stop names", () => {

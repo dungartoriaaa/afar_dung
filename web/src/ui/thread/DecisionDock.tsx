@@ -138,7 +138,8 @@ export function DecisionDock(props: {
                     when={d().isComputerOnly}
                     fallback={<QuestionForm decisionId={d().id} questions={d().questions} choices={d().choices} onAnswer={props.onAnswer} />}
                   >
-                    <QuestionShown questions={d().questions} computer={props.computer} />
+                    <QuestionShown decisionId={d().id} questions={d().questions} choices={d().choices} computer={props.computer}
+                      onAnswer={props.onAnswer} />
                   </Show>
                 </>
               )}
