@@ -9,7 +9,6 @@ import type { ProjectFilter } from "../model/project-filter";
 import type { PhotoDraft } from "../model/photos";
 import type { ArchivedState, ChangeProgress, SessionAction } from "../model/session-actions";
 import type { StartSettings } from "../model/start-settings";
-import type { Heard, VoiceOffer, VoiceSetup } from "../model/voice";
 import type { PathView } from "./relay-paths";
 
 /** What a first message carries: photos shrunk on this device, and files sent as they are. */
@@ -264,12 +263,4 @@ export interface RemoteClient {
   afarUpdating: Accessor<UpdateProgress | undefined>;
   /** Asks the computer to update Afar now, as `/afar update` does there; only while `afarUpdate` offers a release. */
   updateAfar(): void;
-  /** The computer turns speech into text itself, or can once it is turned on; undefined from an older Afar. */
-  voice: Accessor<VoiceOffer | undefined>;
-  /** How turning voice typing on goes, asked from this device; undefined until it is. */
-  voiceSetup: Accessor<VoiceSetup | undefined>;
-  /** Asks the computer to fetch what voice typing needs, after the person read what that is. */
-  turnOnVoice(): void;
-  /** Sends a recording's files to the computer and resolves with what was said, which is never sent on by itself. */
-  hearRecording(files: readonly Blob[]): Promise<Heard>;
 }

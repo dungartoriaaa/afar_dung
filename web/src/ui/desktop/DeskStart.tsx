@@ -64,7 +64,6 @@ export function DeskStart() {
             openDraft(target()!, prompt, attachments.take(), explicit());
           }}
           attachments={attachments}
-          voice={remote}
           autofocus
         />
         {/* Always there: greyed, with why, when the computer's Afar offers no choices. */}

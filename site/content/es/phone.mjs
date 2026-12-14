@@ -23,7 +23,7 @@ export default {
       items: [
         { title: "Seguir", body: "Las sesiones en vivo de cada computadora vinculada, las respuestas mientras Claude las escribe, los pasos de las herramientas, las diferencias, las listas de tareas, los agentes en segundo plano y los archivos modificados." },
         { title: "Decidir", body: "Permite o rechaza un comando, contesta las preguntas de Claude, aprueba un plan. Se aplica la primera respuesta, venga del teléfono o de la computadora." },
-        { title: "Escribir", body: "Mensajes, fotos, archivos de hasta 25 MB y comandos de barra. El botón de detener termina el turno, igual que Esc en la terminal. También puedes dictar un mensaje: tu propia computadora lo convierte en texto, sin ningún servicio de voz." },
+        { title: "Escribir", body: "Mensajes, fotos, archivos de hasta 25 MB y comandos de barra. El botón de detener termina el turno, igual que Esc en la terminal." },
         { title: "Iniciar", body: "Sesiones nuevas en cualquier proyecto, en una terminal o en Claude Desktop. Las sesiones de Claude Desktop en reposo se reactivan cuando les escribes." },
         { title: "Ajustar", body: "Cambia el modelo y el esfuerzo, activa el modo Plan y consulta el uso del contexto y cada límite de tu plan, con el día en que se restablece." },
         { title: "Recibir avisos", body: "Una notificación cuando Claude te necesita o termina, y silencio mientras usas la computadora." },

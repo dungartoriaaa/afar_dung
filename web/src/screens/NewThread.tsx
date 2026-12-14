@@ -241,7 +241,6 @@ export function NewThread() {
         isFolderInHeader
         canExpand
         attachments={attachments}
-        voice={remote}
         isBusy={sent() !== undefined && refusal() === undefined}
         autofocus={!start.prompt}
         footer={

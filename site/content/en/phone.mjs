@@ -23,7 +23,7 @@ export default {
       items: [
         { title: "Watch", body: "Live sessions on each paired computer, replies as Claude writes them, tool steps, diffs, checklists, background agents and changed files." },
         { title: "Decide", body: "Allow or deny a command, answer Claude's questions, approve a plan. Whoever answers first, phone or computer, decides." },
-        { title: "Prompt", body: "Messages, photos, files up to 25 MB and slash commands. Stop ends the turn, as Esc does at the terminal. You can speak a message too: your own computer turns it into text, with no speech service." },
+        { title: "Prompt", body: "Messages, photos, files up to 25 MB and slash commands. Stop ends the turn, as Esc does at the terminal." },
         { title: "Start", body: "New sessions in any project, in a terminal or in Claude Desktop. Sleeping Claude Desktop sessions wake when you write to them." },
         { title: "Tune", body: "Change model and effort, switch to Plan mode, see context use and each plan limit with its reset day." },
         { title: "Get told", body: "A notification when Claude needs you or finishes, and silence while you are at the computer." },

@@ -9,8 +9,6 @@ import type { Attachments } from "../thread/attachments";
 import { AttachInputs, AttachmentTrays } from "../thread/AttachmentTrays";
 import { menuStep } from "../thread/composer-keys";
 import { createComposerExpand } from "../thread/composer-expand";
-import { createVoiceTyping, type VoiceClient } from "../thread/voice-typing";
-import { VoiceBar, VoiceButton, VoiceLine, VoiceSheet } from "../thread/VoiceTyping";
 
 /** Lines the field grows to before it scrolls. */
 const MAX_HEIGHT = 120;
@@ -38,8 +36,6 @@ export function StartComposer(props: {
   footer?: JSX.Element;
   /** The screen's header names the folder and changes it: the field reads as a plain message box, with no folder to tap. */
   isFolderInHeader?: boolean;
-  /** Speaking in place of typing, as in a thread; left out where the box only opens another screen. */
-  voice?: VoiceClient;
   /** A grabber on the box's top edge grows it into a tall editor (the New session screen). */
   canExpand?: boolean;
 }) {
@@ -60,7 +56,6 @@ export function StartComposer(props: {
   const draftTarget = () => props.onOpenDraft && !props.text && !props.attachments?.isHolding() && props.target;
   const canSend = () => (props.text.trim().length > 0 || carries()) && !isPreparing() && !props.isBusy;
   const expand = createComposerExpand({ field: () => box, wrap: () => dock, cap: () => MAX_HEIGHT, refit: () => fit() });
-  const voice = props.voice && createVoiceTyping(props.voice, { field: () => box, draft: () => props.text, setDraft: text => props.onText(text), fit });
   const send = () => {
     if (!canSend()) return;
     // No folder yet: picking one comes first, and the text waits.
@@ -132,7 +127,6 @@ export function StartComposer(props: {
         )}
       </Show>
       <Show when={props.attachments}>{attachments => <div class="start-trays"><AttachmentTrays attachments={attachments()} /></div>}</Show>
-      <Show when={voice}>{voice => <VoiceLine voice={voice()} />}</Show>
       <form
         class="start-pill"
         classList={{ "is-expanded": expand.isExpanded(), "is-growing": expand.isGrowing() }}
@@ -244,13 +238,11 @@ export function StartComposer(props: {
             </span>
           </Show>
         </div>
-        <Show when={!props.isBusy && voice}>{voice => <><VoiceButton voice={voice()} /><VoiceBar voice={voice()} /></>}</Show>
         <button class="start-send" aria-label={t("composer.send")} disabled={!canSend()}>
           <Icon name="arrowUp" size={18} />
         </button>
       </form>
       {props.footer}
-      <Show when={voice}>{voice => <VoiceSheet voice={voice()} />}</Show>
     </div>
   );
 }

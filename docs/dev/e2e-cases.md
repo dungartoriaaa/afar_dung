@@ -213,17 +213,6 @@ One computer, one relay, several devices at once ([architecture.md](architecture
 | HIDE-01 | `/afar hide` in a session, check the phone's home, then `/afar show`. | The session leaves the phones' lists (the computer still has it); `/afar show` brings it back. | Linux auto |
 | HIDE-02 | On the phone open a session's sheet and choose Hide from phones. | The session disappears from the phones' lists. `/afar show` on the computer brings it back. | Desktop manual, iPhone manual |
 
-## Voice typing
-
-| ID | Steps | Expected | Where |
-| --- | --- | --- | --- |
-| VOICE-01 | On a computer where it is off, open a session on the phone and tap the microphone. Tap Turn on, close the sheet, open it again. | The sheet says it runs on that computer, what it downloads, and then how far it is. After a few minutes the microphone records instead of opening the sheet. `/afar voice status` agrees at every step. | iPhone manual, demo (`&voice=off`) |
-| VOICE-02 | Type half a message, put the caret in the middle, record a sentence and tap the check mark. | The sentence appears at the caret with a space on each side. Nothing is sent. The browser's recording mark goes as soon as the check mark is tapped. | iPhone manual, demo |
-| VOICE-03 | Record in the Home Screen app and lock the iPhone; then record and go back to the home screen of the app. | Locking ends the recording and its text appears on return. Leaving the session drops the recording. | iPhone manual |
-| VOICE-04 | Record for 2 minutes without stopping. | It ends by itself and all of it becomes text, the last sentence included. | iPhone manual, Desktop manual |
-| VOICE-05 | Cut the computer's network during the download, then tap Retry. | The phone says the download was cut; the second try goes on from there instead of from zero. | Desktop manual |
-| VOICE-06 | `/afar voice off`, then tap the microphone. | The `voice` folder in the plugin's data folder is gone and the tap opens the sheet again. | Desktop manual |
-
 ## Running the Linux cases
 
 The harness lives outside the repo (it carries the test machine's address). It copies the plugin as it ships (`plugin/hooks`, `.claude-plugin`, `skills`, `types`, its README and the repository's LICENSE) from a checkout to the machine, starts the sessions, pairs the headless phone, runs the cases and always cleans up, then prints a cleanup report and a results table with evidence (terminal screens and phone screenshots).

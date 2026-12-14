@@ -32,7 +32,6 @@ Afar gives you tools for each setup step. If they are deferred, load them in one
 - Allow or deny tool calls, answer Claude's questions, approve plans. Whichever answers first, phone or computer, decides.
 - Send prompts and photos, start a session in a folder, resume a recent one, switch the model, effort and fast mode.
 - Watch replies and tool steps live, with notifications when Claude needs them or finishes.
-- Take a message by voice: the first tap on the microphone in the message box, or `/afar voice on` here, downloads a speech model to this computer (about 920 MB, once); recordings become text on it, for the person to read and send. You cannot turn it on: tell them. `/afar voice off` removes it.
 - It never widens what Claude may do. It can switch a session to Plan mode where Claude Code allows it (terminal sessions); the other permission modes, permission rules, settings, plugins and MCP servers stay on the computer. On an error or a lost link, Claude Code's own prompt stays on the computer.
 
 ## Leaving the computer running

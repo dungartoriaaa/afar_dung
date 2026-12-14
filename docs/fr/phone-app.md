@@ -64,17 +64,6 @@ Lorsque Claude vous pose une question à choix multiples, choisissez une répons
 - **Modifier** et **Retirer** ne sont disponibles que tant que l’ordinateur retient le message. Une fois le message transmis à Claude Code, il ne peut plus être repris. Après **Retirer**, la bulle indique **Retrait en cours** jusqu’à la confirmation de l’ordinateur. S’il est trop tard, elle vous indique que Claude Code a déjà reçu le message.
 - Le bouton d’arrêt interrompt le tour comme la touche Échap dans le terminal. Il met également fin à une commande shell que cet arrêt aurait laissée tourner en arrière-plan. Les commandes lancées dès le départ en arrière-plan continuent de s’exécuter. Vous pouvez les arrêter depuis le panneau [Agents](#agents).
 
-## Saisie vocale
-
-Dictez un message au lieu de le taper. Votre ordinateur convertit lui-même l’enregistrement en texte, dans toutes les langues de l’app. Le texte arrive dans le champ de message, où vous pouvez le relire, le modifier et l’envoyer. Il n’est jamais envoyé tout seul.
-
-- **Activez-la une fois.** La première fois que vous touchez le micro, à côté du bouton d’envoi, l’app explique ce qu’elle va faire et vous demande votre accord. L’ordinateur télécharge ensuite un modèle vocal et le programme qui l’exécute, environ 920 Mo. Le téléphone affiche la progression ; vous pouvez fermer ce panneau et continuer. Il faut 2,3 Go d’espace libre pendant la décompression, puis les fichiers occupent environ 1 Go. Sur l’ordinateur, `/afar voice on` fait la même chose, `/afar voice status` indique où cela en est et `/afar voice off` supprime les fichiers.
-- **Enregistrez.** Touchez le micro, parlez, puis touchez la coche. La croix abandonne l’enregistrement. Il s’arrête de lui-même au bout de 2 minutes ou lorsque vous quittez l’app, et ce que vous avez dit jusque-là est quand même converti.
-- **Patientez un instant.** Une phrase courte prend environ 5 à 10 secondes sur un ordinateur portable récent, et 2 minutes de parole moins d’une minute. Un ordinateur de 2018 environ peut mettre deux fois plus de temps que vous n’avez parlé. Votre brouillon reste intact pendant ce temps.
-- L’enregistrement est envoyé à votre ordinateur avec un chiffrement de bout en bout, puis supprimé dès qu’il est converti en texte. Aucun service vocal n’intervient et la reconnaissance vocale du navigateur n’est pas utilisée.
-
-Le micro s’affiche lorsque le navigateur peut enregistrer et que l’Afar de l’ordinateur propose cette fonction, sous Windows, macOS ou Linux 64 bits avec Claude Code 2.1.328 ou une version plus récente. Sous Linux, la décompression nécessite `bzip2`. Le modèle est [Qwen3-ASR 0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B), exécuté par [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) ; tous deux sont sous licence Apache 2.0.
-
 ## Modèle, effort et mode d’autorisation
 
 <img src="../media/screens/phone-session-sheet.webp" width="300" alt="Release notes 0.4 utilise Opus 5.5 en mode Manuel avec un effort Élevé. Le mode rapide indique Inconnu. Le contexte atteint 42 %, la limite de 5 heures 83 % et la limite hebdomadaire 31 %. Les dates de réinitialisation figurent sous les barres.">

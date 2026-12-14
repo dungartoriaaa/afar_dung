@@ -74,7 +74,7 @@ Comece uma tarefa longa no computador e continue acompanhando pelo celular quand
 | --- | --- |
 | **Acompanhar** | Veja as sessões de cada computador ao vivo, as respostas chegando, as etapas das ferramentas, os diffs, as listas de tarefas, os agentes e comandos em segundo plano e os arquivos alterados. Role para cima para carregar mensagens antigas. |
 | **Decidir** | Permita ou negue ações com as opções do Claude Code, inclusive a de não perguntar de novo. Responda às perguntas do Claude e aprove planos. Se ocorrer um erro ou o prazo expirar, a solicitação fica sem aprovação. |
-| **Enviar prompts** | Envie mensagens, fotos, arquivos e comandos com barra. **Parar o turno atual** encerra o turno como a tecla Esc no terminal. Se você enviar uma mensagem enquanto o Claude trabalha, ela entra na fila como se tivesse sido digitada no terminal. Você também pode falar a mensagem, que o seu próprio computador transforma em texto, e ouvir uma resposta em voz alta. |
+| **Enviar prompts** | Envie mensagens, fotos, arquivos e comandos com barra. **Parar o turno atual** encerra o turno como a tecla Esc no terminal. Se você enviar uma mensagem enquanto o Claude trabalha, ela entra na fila como se tivesse sido digitada no terminal. Você também pode ouvir uma resposta em voz alta, no idioma dela. |
 | **Iniciar e gerenciar** | Abra novas sessões em qualquer projeto, no terminal ou no Claude Desktop. Fixe, renomeie, arquive, restaure e exclua sessões. |
 | **Receber avisos** | Receba notificações push quando o Claude precisar de você ou terminar. Bloqueie o app com Face ID, impressão digital ou código de acesso. |
 
@@ -189,7 +189,6 @@ Uma vez por dia, o Afar verifica se há uma nova versão. Quando há, você rece
 | `/afar account` | Lista, adiciona e troca contas do Claude Code |
 | `/afar hide` / `show` | Oculta uma sessão nos seus celulares ou volta a exibi-la |
 | `/afar update` | Atualiza o Afar imediatamente |
-| `/afar voice on` | Digitação por voz no app do celular, convertida em texto neste computador; `/afar voice off` remove |
 
 Você raramente precisa digitar esses comandos. Pedidos como "pareie meu celular", "conecte meu Chrome" ou "deixe isso rodando enquanto estou fora" também funcionam.
 

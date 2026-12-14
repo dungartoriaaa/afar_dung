@@ -27,9 +27,9 @@ export async function host($: EngineInterface): Promise<Host> {
  * tools and curl are named by full path all the same (systemTool, curlPath):
  * no other build, or a PATH with a relative entry, has to agree.
  */
-export async function exitCode($: EngineInterface, argv: readonly string[], timeoutMs = 15_000, cwd?: string): Promise<number | undefined> {
+export async function exitCode($: EngineInterface, argv: readonly string[], timeoutMs = 15_000): Promise<number | undefined> {
   try {
-    return (await $.process.run(argv, { timeoutMs, ...(cwd !== undefined && { cwd }) })).exitCode
+    return (await $.process.run(argv, { timeoutMs })).exitCode
   } catch {
     return undefined
   }

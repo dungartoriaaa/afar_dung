@@ -139,18 +139,6 @@ function version(value: unknown): string {
   return v;
 }
 
-/** Turning speech into text on the computer itself: `isOn` once its model is there, else `download`, the bytes turning it on fetches once. */
-function voiceOffer(value: unknown) {
-  const v = record(value);
-  return { isOn: flag(v.isOn), ...(v.download !== undefined && { download: count(v.download) }) };
-}
-
-/** One piece of a recording: sent before its ask in `file.chunk` parts under `fileId`. */
-function recordedPiece(value: unknown) {
-  const p = record(value);
-  return { fileId: id(p.fileId), size: count(p.size) };
-}
-
 function task(value: unknown) {
   const t = record(value);
   return { taskId: id(t.taskId), text: text(t.text), status: id(t.status) };
@@ -539,12 +527,10 @@ const readers = {
   // `canArchive`: it also archives and restores Claude Desktop sessions and lists the archived ones (`archived.get`).
   // `update`: a newer Afar is released and this computer updates itself in one step when a device asks (`afar.update`);
   // `running` is the Afar it runs now, `latest` the newest released. Absent when it is up to date, or installed another way.
-  // `voice`: this computer can turn a recording into text (`voice.send`), or be made ready to (`voice.on`). Absent where it cannot.
   'session.list': variant('session.list', m => ({
     sessions: list(m.sessions, session), ...(m.canManage !== undefined && { canManage: flag(m.canManage) }),
     ...(m.canArchive !== undefined && { canArchive: flag(m.canArchive) }),
     ...(m.update !== undefined && { update: afarUpdate(m.update) }),
-    ...(m.voice !== undefined && { voice: voiceOffer(m.voice) }),
   })),
   'session.update': variant('session.update', m => ({ session: session(m.session) })),
   // `isCommand`: the text is a slash command as typed (`/review src`), drawn in the command's face.
@@ -793,25 +779,6 @@ const readers = {
     requestId: id(m.requestId), step: id(m.step),
     ...(m.reason !== undefined && { reason: id(m.reason) }),
     ...(m.version !== undefined && { version: id(m.version) }),
-  })),
-  // Voice typing (docs/phone-app.md), only for a computer whose `session.list` offers `voice`. The person turned it on
-  // on a device: the computer fetches its program and model and says how it goes with `voice.step`, every few seconds.
-  'voice.on': variant('voice.on', m => ({ requestId: id(m.requestId) })),
-  // `getting` (`received` of `total` bytes), `unpacking`, `ready`, or `failed` with a `reason`: `unsupported`,
-  // `no-unpacker` (no tar or bzip2 there), `no-space`, `offline`, `failed`. Asked again, it goes on from where it stopped.
-  'voice.step': variant('voice.step', m => ({
-    requestId: id(m.requestId), step: id(m.step),
-    ...(m.received !== undefined && { received: count(m.received) }),
-    ...(m.total !== undefined && { total: count(m.total) }),
-    ...(m.reason !== undefined && { reason: id(m.reason) }),
-  })),
-  // A recording to turn into text: its pieces in order, each a 16 kHz mono 16-bit WAV of half a minute or so, cut where
-  // the person paused and sent before this in `file.chunk` parts. The computer deletes them whatever comes of it.
-  'voice.send': variant('voice.send', m => ({ requestId: id(m.requestId), files: list(m.files, recordedPiece) })),
-  // What was said, for the person to read and send: empty when nothing was heard. Or `reason` without it: `off`,
-  // `busy` (others wait already), `missing` (a piece did not arrive whole) or `failed`.
-  'voice.text': variant('voice.text', m => ({
-    requestId: id(m.requestId), ...(m.text !== undefined && { text: text(m.text) }), ...(m.reason !== undefined && { reason: id(m.reason) }),
   })),
   'push.note': variant('push.note', m => ({ ...scope(m), kind: id(m.kind), title: text(m.title), text: text(m.text) })),
   'ping': variant('ping', () => ({})),

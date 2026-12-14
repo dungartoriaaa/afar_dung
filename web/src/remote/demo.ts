@@ -51,7 +51,6 @@ import { demoEarlierTurns } from "./demo-thread";
 import { FILTER_WAIT_MS, lastSeen, NO_FOLDERS } from "./new-session";
 import type { Outgoing } from "./wire";
 import { demoAfarUpdate } from "./demo-afar-update";
-import { demoVoice } from "./demo-voice";
 import { demoSessionActions } from "./demo-session-actions";
 import { newId } from "../model/ids";
 import { inFilter, keepProjectFilter, readProjectFilter, type ProjectFilter } from "../model/project-filter";
@@ -1098,8 +1097,6 @@ export function createDemoClient(computerName: string = DEMO_COMPUTERS[0]): Remo
 
   // `&update`: the demo computer offers a newer Afar and installs it when asked (demo-afar-update.ts).
   const afarUpdate = demoAfarUpdate(search.get("update") ?? undefined);
-  // Voice typing, on; `&voice=off` turns it on at the first tap (demo-voice.ts).
-  const voice = demoVoice(search.get("voice") ?? undefined);
 
   return {
     connection,
@@ -1427,9 +1424,5 @@ export function createDemoClient(computerName: string = DEMO_COMPUTERS[0]): Remo
     afarUpdate: afarUpdate.offer,
     afarUpdating: afarUpdate.progress,
     updateAfar: afarUpdate.update,
-    voice: voice.offer,
-    voiceSetup: voice.setup,
-    turnOnVoice: voice.turnOn,
-    hearRecording: voice.hear,
   };
 }

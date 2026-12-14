@@ -37,12 +37,6 @@ The helper runs on your computer. When you connect a browser profile, the browse
 
 `/afar chrome connect` downloads the helper from this project's GitHub releases over HTTPS and checks its SHA-256 against the value pinned in the plugin before running it. GitHub sees that download as it sees any other.
 
-## Voice typing
-
-Off until you turn it on, from the phone or with `/afar voice on`. Your computer then downloads two files from the [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) project's GitHub releases, about 920 MB in all: the sherpa-onnx speech program and the Qwen3-ASR speech model (both Apache License 2.0). Each is checked against a SHA-256 value pinned in the plugin before it is unpacked, and the program again before each run. GitHub sees those downloads as it sees any other. The files stay in the plugin's data folder until `/afar voice off` removes them.
-
-A recording is made in the phone's browser only after you tap the microphone. It is kept in the page's memory, sent end-to-end encrypted to your computer, turned into text there without any network connection, and deleted as soon as that ends, also when it fails. The text goes back to the phone's message box and nowhere else until you send it. No recording or text reaches the Afar project, a speech service or the relay in readable form.
-
 ## Claude Code and your model provider
 
 What Claude reads through Afar (page text, screenshots, tab titles and addresses, the profile's name and email, and with Full DevTools access on, console, network and script results) becomes part of your Claude Code conversation, like anything else Claude reads. Claude Code sends the conversation to the model provider you have set up (for example Anthropic, Amazon Bedrock, Google Vertex AI or Microsoft Foundry), under that provider's terms. Afar never calls a model itself and never sees your Claude credentials.

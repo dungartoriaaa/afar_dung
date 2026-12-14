@@ -64,17 +64,6 @@ Wenn Claude eine Frage mit mehreren Antwortmöglichkeiten stellt, wähle eine da
 - **Bearbeiten** und **Entfernen** stehen nur zur Verfügung, solange der Computer die Nachricht noch zurückhält. Claude Code kann eine übernommene Nachricht nicht zurückgeben. Nach **Entfernen** steht dort **Wird entfernt**, bis der Computer bestätigt. Ist es dafür zu spät, steht an der Nachricht, dass Claude Code sie bereits hat.
 - Mit **Aktuelle Antwort stoppen** beendest du den laufenden Durchgang wie mit Esc im Terminal. Damit beendest du auch einen Shell-Befehl, der durch Esc im Hintergrund weiterlaufen würde. Befehle, die Claude ausdrücklich im Hintergrund gestartet hat, laufen weiter. Du kannst sie unter [Agenten](#agenten) stoppen.
 
-## Spracheingabe
-
-Sprich eine Nachricht, statt sie zu tippen. Dein Computer wandelt die Aufnahme selbst in Text um, in jeder Sprache der App. Der Text landet im Nachrichtenfeld, wo du ihn liest, änderst und sendest. Von allein wird er nie gesendet.
-
-- **Einmal einschalten.** Beim ersten Tippen auf das Mikrofon neben dem Senden-Knopf erklärt die App, was passiert, und fragt nach. Danach lädt dein Computer ein Sprachmodell und das Programm dafür herunter, etwa 920 MB. Das Handy zeigt den Fortschritt, und du kannst die Anzeige schließen und weitermachen. Beim Entpacken braucht der Computer 2,3 GB freien Speicher, danach belegen die Dateien etwa 1 GB. Am Computer bewirkt `/afar voice on` dasselbe, `/afar voice status` zeigt den Stand und `/afar voice off` löscht die Dateien.
-- **Aufnehmen.** Tippe auf das Mikrofon, sprich und tippe dann auf das Häkchen. Das X verwirft die Aufnahme. Nach 2 Minuten oder wenn du die App verlässt, endet die Aufnahme von selbst. Was du bis dahin gesagt hast, wird trotzdem zu Text.
-- **Kurz warten.** Ein kurzer Satz dauert auf einem neueren Laptop etwa 5 bis 10 Sekunden, 2 Minuten Sprache weniger als eine Minute. Ein Computer von etwa 2018 kann doppelt so lange brauchen, wie du gesprochen hast. Dein Entwurf bleibt dabei, wie er ist.
-- Die Aufnahme geht Ende-zu-Ende-verschlüsselt an deinen Computer und wird dort gelöscht, sobald sie Text ist. Kein Sprachdienst ist beteiligt, und die Spracherkennung des Browsers wird nicht verwendet.
-
-Das Mikrofon erscheint, wenn der Browser aufnehmen kann und das Afar auf dem Computer diese Funktion anbietet: unter 64-Bit-Windows, macOS oder Linux mit Claude Code 2.1.328 oder neuer. Unter Linux wird zum Entpacken `bzip2` benötigt. Das Modell ist [Qwen3-ASR 0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B), ausgeführt von [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). Beide stehen unter der Apache-2.0-Lizenz.
-
 ## Modell, Aufwand und Berechtigungsmodus
 
 <img src="../media/screens/phone-session-sheet.webp" width="300" alt="Die Sitzung für die Versionshinweise 0.4 nutzt Opus 5.5, den Modus Manuell und den Aufwand Hoch. Der Schnellmodus ist Unbekannt. Der Kontext ist zu 42 % genutzt, das 5-Stunden-Limit zu 83 % und das Wochenlimit zu 31 %. Unter den Balken stehen die nächsten Rücksetzzeiten.">

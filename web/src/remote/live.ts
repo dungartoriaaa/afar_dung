@@ -11,7 +11,6 @@ import { sessionControls } from "./controls";
 import { agentDetails } from "./agents";
 import { backgroundControls } from "./background";
 import { afarUpdateControls } from "./afar-update";
-import { voiceControls } from "./voice";
 import { mediaControls } from "./media";
 import type { RemoteClient, SessionView } from "./client";
 import type { PairedComputer } from "./device-store";
@@ -294,7 +293,7 @@ export function createLiveClient(pairing: PairedComputer, snapshot: Snapshot | u
     // Hand-off answers first: a `session.refused` for anything else is the new-session ask's.
     if (controls.receive(parsed.message) || agents.receive(parsed.message) || backgroundTasks.receive(parsed.message) || media.receive(parsed.message) || files.receive(parsed.message) || handOff.receive(parsed.message) ||
       newSession.receive(parsed.message) || phones.receive(parsed.message) || sessionActions.receive(parsed.message) ||
-      afarUpdate.receive(parsed.message) || voice.receive(parsed.message)) return;
+      afarUpdate.receive(parsed.message)) return;
     if (parsed.message.type === "session.list") {
       listed.isListed = true;
       roundTrips.answered();
@@ -433,8 +432,6 @@ export function createLiveClient(pairing: PairedComputer, snapshot: Snapshot | u
   }, newSession.loadConversations);
   for (const sessionId of sessionActions.deleted()) state.drop(sessionId);
   const afarUpdate = afarUpdateControls(send);
-  // Parts are kept by whichever process reads this device's mail, whatever session they name: a recording has none.
-  const voice = voiceControls(send, parts => sendFileParts(send, newId(), parts, undefined, pace));
 
   const handlers: SocketHandlers = {
     receive,
@@ -989,9 +986,5 @@ export function createLiveClient(pairing: PairedComputer, snapshot: Snapshot | u
     afarUpdate: afarUpdate.offer,
     afarUpdating: afarUpdate.progress,
     updateAfar: afarUpdate.update,
-    voice: voice.offer,
-    voiceSetup: voice.setup,
-    turnOnVoice: voice.turnOn,
-    hearRecording: voice.hear,
   };
 }

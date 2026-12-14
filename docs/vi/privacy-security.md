@@ -35,10 +35,6 @@ Nếu xảy ra lỗi, hết thời gian chờ hoặc mất kết nối, yêu c�
 
 Afar không đọc, gửi hay chuyển tiếp OAuth token hoặc API key của bạn, cũng không tự gọi model. Claude Code xử lý prompt từ điện thoại giống như khi bạn gõ trên máy tính.
 
-## Nhập bằng giọng nói
-
-Tắt cho đến khi bạn bật. Khi đó, máy tính tải mô hình nhận giọng nói và chương trình chạy nó từ GitHub, đối chiếu cả hai với mã SHA-256 ghi sẵn trong Afar và giữ chúng đến khi bạn gõ `/afar voice off`. Bản ghi được mã hóa khi gửi đến máy tính, chuyển thành chữ ngay tại đó rồi bị xóa. Âm thanh không bao giờ đến dịch vụ giọng nói nào.
-
 ## Thông báo
 
 Máy tính gửi thông báo thẳng đến dịch vụ push của trình duyệt. Relay không tham gia. Màn hình khóa chỉ hiển thị thông báo chung, trừ khi bạn bật hiển thị chi tiết.

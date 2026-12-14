@@ -35,10 +35,6 @@ On an error, a timeout or a lost connection, Claude Code's own prompt stays on t
 
 Afar never reads, sends or proxies your OAuth tokens or API keys, and never calls a model itself. A prompt from the phone runs in Claude Code exactly as if you typed it.
 
-## Voice typing
-
-Off until you turn it on. Your computer then downloads a speech model and the program that runs it from GitHub, checks both against SHA-256 values pinned in Afar, and keeps them until `/afar voice off`. Recordings go encrypted to your computer, become text there and are deleted right after. The audio never reaches a speech service.
-
 ## Notifications
 
 Notifications go from your computer to your browser's push service directly, not through the relay. The lock screen shows generic text unless you turn on details.

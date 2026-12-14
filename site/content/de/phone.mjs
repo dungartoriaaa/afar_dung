@@ -23,7 +23,7 @@ export default {
       items: [
         { title: "Zusehen", body: "Laufende Sitzungen auf jedem gekoppelten Computer, Antworten, während Claude sie schreibt, Tool-Schritte, Diffs, Checklisten, Hintergrundagenten und geänderte Dateien." },
         { title: "Entscheiden", body: "Einen Befehl zulassen oder ablehnen, Claudes Fragen beantworten, einen Plan freigeben. Die erste Antwort zählt, egal ob vom Handy oder vom Computer." },
-        { title: "Prompts senden", body: "Nachrichten, Fotos, Dateien bis 25 MB und Slash-Befehle. Die Stopptaste beendet den Durchgang wie Esc im Terminal. Du kannst eine Nachricht auch sprechen: Dein eigener Computer macht daraus Text, ohne Sprachdienst." },
+        { title: "Prompts senden", body: "Nachrichten, Fotos, Dateien bis 25 MB und Slash-Befehle. Die Stopptaste beendet den Durchgang wie Esc im Terminal." },
         { title: "Starten", body: "Neue Sitzungen in jedem Projekt, im Terminal oder in Claude Desktop. Ruhende Sitzungen in Claude Desktop wachen auf, wenn du ihnen schreibst." },
         { title: "Anpassen", body: "Modell und Aufwand ändern, zu „Planen“ wechseln, die Kontextnutzung sehen und zu jedem Limit deines Abos den Tag, an dem es zurückgesetzt wird." },
         { title: "Bescheid bekommen", body: "Eine Benachrichtigung, wenn Claude dich braucht oder fertig ist. Solange du am Computer arbeitest, bleibt das Handy still." },

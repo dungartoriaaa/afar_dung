@@ -78,9 +78,5 @@ export function createIdleClient(): RemoteClient {
     afarUpdate: () => undefined,
     afarUpdating: () => undefined,
     updateAfar() {},
-    voice: () => undefined,
-    voiceSetup: () => undefined,
-    turnOnVoice() {},
-    hearRecording: async () => ({ reason: "failed" }),
   };
 }

@@ -23,7 +23,7 @@ export default {
       items: [
         { title: "Acompanhar", body: "As sessões ao vivo de cada computador pareado, as respostas enquanto o Claude escreve, as etapas das ferramentas, os diffs, as listas de tarefas, os agentes em segundo plano e os arquivos alterados." },
         { title: "Decidir", body: "Permita ou negue um comando, responda às perguntas do Claude, aprove um plano. Vale a primeira resposta, seja no celular ou no computador." },
-        { title: "Enviar prompts", body: "Mensagens, fotos, arquivos de até 25 MB e comandos de barra. O botão de parar encerra o turno, como a tecla Esc no terminal. Você também pode falar a mensagem: o seu próprio computador a transforma em texto, sem nenhum serviço de voz." },
+        { title: "Enviar prompts", body: "Mensagens, fotos, arquivos de até 25 MB e comandos de barra. O botão de parar encerra o turno, como a tecla Esc no terminal." },
         { title: "Iniciar", body: "Novas sessões em qualquer projeto, no terminal ou no Claude Desktop. As sessões do Claude Desktop em repouso são retomadas quando você escreve para elas." },
         { title: "Ajustar", body: "Troque o modelo e o esforço, ative o modo Planejar e veja o uso do contexto e cada limite do plano, com o dia em que ele é renovado." },
         { title: "Receber avisos", body: "Uma notificação quando o Claude precisa de você ou termina, e silêncio enquanto você está no computador." },

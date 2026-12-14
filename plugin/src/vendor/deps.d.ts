@@ -170,13 +170,9 @@ export type Message =
   | { v: 1; type: 'rtc.bye'; linkId?: string; reason: string }
   | (Scoped<'push.note'> & { kind: string; title: string; text: string })
   | { v: 1; type: 'session.list'; sessions: Summary[]; canManage?: boolean; canArchive?: boolean
-      update?: { running: string; latest: string }; voice?: { isOn: boolean; download?: number } }
+      update?: { running: string; latest: string } }
   | { v: 1; type: 'afar.update'; requestId: string }
   | { v: 1; type: 'afar.updating'; requestId: string; step: string; reason?: string; version?: string }
-  | { v: 1; type: 'voice.on'; requestId: string }
-  | { v: 1; type: 'voice.step'; requestId: string; step: string; received?: number; total?: number; reason?: string }
-  | { v: 1; type: 'voice.send'; requestId: string; files: { fileId: string; size: number }[] }
-  | { v: 1; type: 'voice.text'; requestId: string; text?: string; reason?: string }
   | { v: 1; type: 'session.update'; session: Summary }
   | { v: 1; type: 'device.revoked'; deviceId: string }
   | { v: 1; type: 'devices.get' }

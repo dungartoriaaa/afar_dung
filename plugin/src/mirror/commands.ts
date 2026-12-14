@@ -43,7 +43,6 @@ import { accountRoots } from '../accounts/roots'
 import { changeClosed, changeLive, deleteOpen, type Reply } from '../manage'
 import { archivedList, keptArchived } from '../manage/archived'
 import { knownOffer, offerNow, updateFromPhone } from '../update/index'
-import { refreshVoice, voiceFromPhone, voiceNow } from '../voice/index'
 
 type Session = {
   summary(): Summary
@@ -109,18 +108,16 @@ const IMAGES_KEEP_MS = 10_000
 
 /**
  * The session list a device is sent, saying this computer renames, deletes and
- * archives sessions (manage/), with a newer Afar to update to when there is one (update/) and whether it turns
- * speech into text (voice/).
+ * archives sessions (manage/), and with a newer Afar to update to when there is one (update/).
  */
 function sessionList(sessions: Summary[]): Message {
   const update = offerNow()
-  const voice = voiceNow()
-  return { v: 1, type: 'session.list', sessions, canManage: true, canArchive: true, ...(update && { update }), ...(voice && { voice }) }
+  return { v: 1, type: 'session.list', sessions, canManage: true, canArchive: true, ...(update && { update }) }
 }
 
 /** What a device was last sent, to skip sending the same list again. */
 function listKey(sessions: Summary[]): string {
-  return JSON.stringify([sessions, offerNow(), voiceNow()])
+  return JSON.stringify(sessions) + JSON.stringify(offerNow() ?? null)
 }
 
 /** How long a prompt sent into the running turn may wait for Claude Code's refusal before the phone hears it has it. */
@@ -612,9 +609,6 @@ export function sessionCommands($: EngineInterface, identity: Identity, owner: s
   const extrasFor = new Set<string>()
   /** What a ping's answer adds after the list: the push key, the plan meter, the accounts and the relay's load. */
   async function pingExtras(deviceId: string) {
-    // Whether speech becomes text here takes a file to say, so the list goes first, and again where that is news.
-    const sessions = await refreshVoice($).catch(() => false) && book.known()
-    if (sessions && !state.ended()) state.send(sessionList(sessions), deviceId)
     const [key, usage, latest] = await Promise.all([vapidKey($), state.controls.usage(), latestPlan($).catch(() => undefined)])
     if (state.ended()) return
     state.send({ v: 1, type: 'push.key', publicKey: key.publicKey }, deviceId)
@@ -708,10 +702,6 @@ export function sessionCommands($: EngineInterface, identity: Identity, owner: s
       const asker = (await identity.devices().catch(() => [])).find(d => d.deviceId === deviceId)
       void updateFromPhone($, m.requestId, phoneName(asker?.label), answer => { if (!state.ended()) state.send(answer, deviceId) })
         .catch(() => {})
-    } else if (m.type === 'voice.on' || m.type === 'voice.send') {
-      // Not awaited: fetching the model takes minutes, turning a recording into text several seconds.
-      const asker = (await identity.devices().catch(() => [])).find(d => d.deviceId === deviceId)
-      void voiceFromPhone($, m, phoneName(asker?.label), replyTo(deviceId)).catch(() => {})
     } else if (m.type === 'devices.get') {
       if (state.revokePhone) state.send(phonesList(await identity.devices()), deviceId)
     } else if (m.type === 'device.revoke') {

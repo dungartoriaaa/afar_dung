@@ -23,7 +23,7 @@ export default {
       items: [
         { title: "Suivre", body: "Les sessions en direct de chaque ordinateur associé, les réponses à mesure que Claude les écrit, les étapes des outils, les diffs, les listes de tâches, les agents en arrière-plan et les fichiers modifiés." },
         { title: "Décider", body: "Autorisez ou refusez une commande, répondez aux questions de Claude, approuvez un plan. La première réponse, du téléphone ou de l’ordinateur, fait foi." },
-        { title: "Envoyer", body: "Messages, photos, fichiers jusqu’à 25 Mo et commandes slash. Le bouton d’arrêt interrompt le tour, comme Échap dans le terminal. Vous pouvez aussi dicter un message : votre propre ordinateur le transforme en texte, sans service vocal." },
+        { title: "Envoyer", body: "Messages, photos, fichiers jusqu’à 25 Mo et commandes slash. Le bouton d’arrêt interrompt le tour, comme Échap dans le terminal." },
         { title: "Démarrer", body: "De nouvelles sessions dans n’importe quel projet, dans un terminal ou dans Claude Desktop. Une session Claude Desktop en veille se réveille quand vous lui écrivez." },
         { title: "Régler", body: "Changez de modèle et d’effort, passez en mode Plan, consultez l’utilisation du contexte et chaque limite de votre forfait avec son jour de réinitialisation." },
         { title: "Être prévenu", body: "Une notification quand Claude a besoin de vous ou a terminé, et aucune tant que vous utilisez l’ordinateur." },

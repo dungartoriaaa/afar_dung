@@ -29,8 +29,7 @@ export const SECURITY_HEADERS: Record<string, string> = {
   "Cross-Origin-Opener-Policy": "same-origin",
   // The camera for this page alone: Scan reads the pairing QR in the app itself,
   // so the keys land in the browser or Home Screen app the person will use.
-  // The microphone too, for voice typing: what it records goes to the person's own computer.
-  "Permissions-Policy": "camera=(self), microphone=(self), geolocation=(), payment=(), usb=()",
+  "Permissions-Policy": "camera=(self), microphone=(), geolocation=(), payment=(), usb=()",
   "Strict-Transport-Security": "max-age=31536000",
 };
 
