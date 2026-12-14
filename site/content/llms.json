@@ -6,7 +6,7 @@
       "title": "Getting started",
       "page": "home",
       "facts": [
-        "Afar 0.1.5 requires Claude Code 2.1.287 or newer.",
+        "Afar requires Claude Code 2.1.287 or newer.",
         "Scan the QR code in /afar, then enter the phone’s six digits on the computer. The paired browser needs no Afar account or Claude login.",
         "Afar is free and MIT licensed. Usage of Claude Code still follows the account or provider used in the session."
       ]
