@@ -6,14 +6,14 @@ const ISSUES = "https://github.com/nk-batman21/afar/issues";
 
 export default {
   path: "/vi/claude-code-tu-xa-voi-api-key/",
-  updated: "2026-12-14",
-  title: "Điều khiển Claude Code từ xa khi dùng API key | Afar",
-  description: "Claude Code chạy bằng API key hay ANTHROPIC_BASE_URL riêng vẫn theo dõi được từ điện thoại. Cái gì cần tài khoản claude.ai, cái gì không, đã thử những gì.",
+  updated: "2026-12-15",
+  title: "Điều khiển từ xa bằng API key | Afar for Claude Code",
+  description: "Điều khiển Claude Code từ điện thoại khi dùng API key hoặc base URL riêng. Xem những thao tác đã thử trên Linux với máy chủ giả lập và các dịch vụ chưa thử.",
   sections: [
     {
       type: "hero",
       title: "Điều khiển Claude Code từ xa khi dùng API key",
-      lead: "Afar chạy bên trong Claude Code và không đụng đến cách đăng nhập, nên dùng API key hay base URL riêng cũng được.",
+      lead: "Afar dùng phiên Claude Code hiện có. Trên Linux, thử nghiệm với API key và base URL tùy chỉnh dùng máy chủ thử nghiệm cục bộ.",
       visual: { kind: "shell", command: "export ANTHROPIC_API_KEY=...\nclaude\n/afar", phone: "approve" },
     },
     {
@@ -40,7 +40,7 @@ export default {
       title: "Đã thử những gì",
       list: [
         "**API key hoặc base URL riêng:** thử ngày 14/12/2026 với Claude Code 2.1.346 trên Linux, bằng `ANTHROPIC_API_KEY` và bằng `ANTHROPIC_AUTH_TOKEN`. `ANTHROPIC_BASE_URL` trỏ tới một máy chủ thử nghiệm, không phải nhà cung cấp thật. Ghép máy, xem phiên, gửi prompt, duyệt và từ chối lệnh đều chạy được từ trình duyệt cỡ điện thoại.",
-        `**Amazon Bedrock, Agent Platform của Google Cloud và Microsoft Foundry:** chưa thử. Afar không nói chuyện với nhà cung cấp model, nên nhiều khả năng cũng chạy như vậy. Nếu không chạy, hãy [báo lỗi cho chúng tôi](${ISSUES}).`,
+        `**Amazon Bedrock, Agent Platform của Google Cloud và Microsoft Foundry:** Chưa thử nghiệm. Nếu gặp sự cố, hãy [báo lỗi](${ISSUES}).`,
         "**Chrome:** kết nối Chrome của Afar cũng không có tài khoản. Cần Claude Code 2.1.328 trở lên và tiện ích Afar Browser Link ([cách hoạt động](page:chrome)).",
       ],
     },
@@ -61,7 +61,7 @@ export default {
       type: "faq",
       items: [
         { docs: "Afar có yêu cầu gói Claude cụ thể không? Dùng API key có được không?" },
-        { docs: "Có cách nào thay Remote Control của Claude Code không?" },
+        { docs: "Afar tốn bao nhiêu tiền?" },
         { q: "Gateway của tôi có thấy gì từ Afar không?", a: "Chỉ thấy những yêu cầu Claude Code tự gửi. Dữ liệu giữa điện thoại và máy tính đi qua relay bạn chọn, mã hóa đầu cuối, không đi qua nhà cung cấp model." },
         { docs: "Dùng Afar có cần VPN, mở cổng hay thuê máy chủ riêng không?" },
         { docs: "Có cách nào thay Claude in Chrome mà không phải đăng nhập thêm không?" },

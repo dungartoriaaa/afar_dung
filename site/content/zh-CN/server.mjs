@@ -3,14 +3,14 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/zh-CN";
 
 export default {
   path: "/zh-cn/claude-code-on-a-server/",
-  updated: "2026-12-14",
-  title: "用手机操控服务器上的 Claude Code | Afar",
-  description: "通过 SSH 在 Linux 服务器上运行 Claude Code，用手机或浏览器操控。关闭 SSH 后会话继续运行，不需要 VPN，也不用开放端口。",
+  updated: "2026-12-15",
+  title: "断开 SSH 后用手机接管服务器会话 | Afar for Claude Code",
+  description: "通过 SSH 在 Linux 服务器的 tmux 会话里运行 Claude Code。断开 SSH 后，仍可用手机或浏览器继续控制会话，无需 VPN。",
   sections: [
     {
       type: "hero",
       title: "服务器上的 Claude Code，用手机操控",
-      lead: "在服务器上运行 Claude Code，关掉 SSH，再用手机或任意浏览器继续操控会话。",
+      lead: "在服务器的 tmux 会话里启动 Claude Code。断开 SSH 后，用手机或浏览器继续操作。",
       visual: { kind: "shell", command: "ssh you@build-server\ntmux new -s afar\nclaude", phone: "server" },
     },
     {
@@ -36,12 +36,12 @@ export default {
     {
       type: "prose",
       title: "让服务器随时可用",
-      body: "如果只通过浏览器或手机使用服务器，并且需要 Claude Code 在注销和重启后继续运行，可以使用设置脚本，支持 Ubuntu 22.04、Ubuntu 24.04 和 Debian 12。请以实际使用者的身份运行，不要用 root：",
+      body: "如果只通过浏览器或手机使用服务器，可以使用设置脚本，支持 Ubuntu 22.04、Ubuntu 24.04 和 Debian 12。请以实际使用者的身份运行，不要用 root：",
       docsCommand: ["docs/server.md", "sha256sum -c"],
       list: [
         "脚本会安装缺少的 `curl`、`tmux`、Claude Code 和 Afar 插件。",
         "它以 systemd 用户服务的形式在后台运行 Claude Code，开机自动启动。",
-        "它会显示一个配对链接，10 分钟内有效，只能用一次。",
+        "它会显示一个一次性配对链接，有效期最长为 10 分钟。",
       ],
       after: `脚本可以放心重复运行，再次运行时只补齐缺少的部分。多台服务器、团队中继和从源码安装的方法见[服务器指南](${GUIDE}/server.md)。`,
     },
@@ -61,9 +61,9 @@ export default {
       title: "团队使用",
       body: "团队可以让所有服务器连接到自己的同一个中继，中继可以放在域名下，也可以放在内网里。每个人仍然使用自己的服务器账号和自己的 Claude 登录。",
       list: [
-        "访问密钥决定哪些电脑可以使用中继。手机不需要密钥。",
-        "中继只传输加密消息，读不到任何人的会话。",
-        "在内网里可以用普通 http，但通知、添加到主屏幕以及用面容 ID 或指纹解锁需要 https。",
+        "中继访问密钥用于限制谁能创建新房间。手机不需要此密钥。",
+        "会话消息采用端到端加密。即使在内网，HTTP 也会明文传输中继访问密钥。",
+        "请使用 HTTPS 保护密钥。通知、添加到主屏幕以及使用面容 ID 或指纹解锁也需要 HTTPS。",
       ],
       after: `可以先看[在服务器上运行自己的中继](${GUIDE}/self-hosted-relay.md)。`,
     },
@@ -73,7 +73,7 @@ export default {
         { docs: "怎么用手机操作 SSH 服务器上运行的 Claude Code？" },
         { docs: "使用 Afar 需要 VPN、开放端口或自建服务器吗？" },
         { q: "没有 systemd 的服务器能用吗？", a: "能。这时设置脚本会自行启动后台的 Claude Code，并在使用者的 crontab 中添加一行 `@reboot`。脚本只通过 apt 安装软件包，所以在其他 Linux 发行版上，请先装好 `curl` 和 `tmux`。" },
-        { q: "配对链接被别人打开了怎么办？", a: "第一个打开链接的人可以配对一个浏览器，从而使用这台服务器上的 Claude Code，所以请只通过私信发送链接。链接在 10 分钟内有效，只能用一次。每次通过链接配对都会写入服务器上的日志，并显示在已配对的设备上。你可以随时移除设备。" },
+        { q: "配对链接被别人打开了怎么办？", a: "仅打开链接不会配对。链接过期前，第一个点击**配对这个浏览器**的人就能使用服务器上的 Claude Code。请私下发送链接。请移除陌生设备。" },
         { docs: "手机断网后，Claude Code 会话会怎样？" },
       ],
     },

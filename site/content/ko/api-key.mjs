@@ -6,14 +6,14 @@ const ISSUES = "https://github.com/nk-batman21/afar/issues";
 
 export default {
   path: "/ko/claude-code-remote-with-api-key/",
-  updated: "2026-12-14",
-  title: "API 키로 쓰는 Claude Code 원격 제어하기 | Afar",
-  description: "API 키나 직접 지정한 ANTHROPIC_BASE_URL로 쓰는 Claude Code를 휴대폰에서 확인하세요. claude.ai 로그인이 필요한 기능과 아닌 기능, 테스트한 환경을 정리했습니다.",
+  updated: "2026-12-15",
+  title: "API 키로 휴대폰에서 원격 제어 | Afar for Claude Code",
+  description: "API 키나 직접 지정한 베이스 URL로 Claude Code를 실행하고 휴대폰에서 제어하는 방법입니다. Linux 로컬 테스트 서버로 확인한 동작과 미검증 환경을 살펴보세요.",
   sections: [
     {
       type: "hero",
       title: "API 키로 쓰는 Claude Code를 휴대폰으로 제어하기",
-      lead: "Afar는 Claude Code 안에서 실행되고 로그인에는 손대지 않습니다. 그래서 API 키나 직접 지정한 base URL을 쓸 때도 작동합니다.",
+      lead: "Afar는 기존 Claude Code 세션을 사용합니다. API 키와 사용자 지정 기본 URL은 Linux의 로컬 테스트 서버로 확인했습니다.",
       visual: { kind: "shell", command: "export ANTHROPIC_API_KEY=...\nclaude\n/afar", phone: "approve" },
     },
     {
@@ -40,7 +40,7 @@ export default {
       title: "테스트 현황",
       list: [
         "**API 키 또는 직접 지정한 base URL:** 2026년 12월 14일에 Linux의 Claude Code 2.1.346에서 `ANTHROPIC_API_KEY`와 `ANTHROPIC_AUTH_TOKEN`으로 각각 시험했습니다. `ANTHROPIC_BASE_URL`은 실제 제공업체가 아닌 테스트 서버를 가리켰습니다. 휴대폰 크기의 브라우저에서 페어링, 세션 보기, 프롬프트 보내기, 명령어 승인과 거부가 모두 동작했습니다.",
-        `**Amazon Bedrock, Google Cloud의 Agent Platform, Microsoft Foundry:** 아직 테스트하지 않았습니다. Afar는 모델 제공업체와 통신하지 않으므로 똑같이 작동할 것으로 예상합니다. 작동하지 않으면 [이슈를 등록해 주세요](${ISSUES}).`,
+        `**Amazon Bedrock, Google Cloud의 Agent Platform, Microsoft Foundry:** 아직 테스트하지 않았습니다. 문제가 있으면 [이슈를 등록해 주세요](${ISSUES}).`,
         "**Chrome:** Afar의 Chrome 연결에도 계정이 없습니다. Claude Code 2.1.328 이상과 Afar Browser Link 확장 프로그램이 필요합니다([작동 방식](page:chrome)).",
       ],
     },
@@ -61,7 +61,7 @@ export default {
       type: "faq",
       items: [
         { docs: "Afar를 쓰려면 특정 Claude 요금제가 필요한가요? API 키로도 쓸 수 있나요?" },
-        { docs: "Claude Code Remote Control을 대신할 수 있는 도구가 있나요?" },
+        { docs: "비용이 드나요?" },
         { q: "내 게이트웨이에 Afar의 통신 내용이 보이나요?", a: "Claude Code가 직접 보내는 요청만 보입니다. 휴대폰과 컴퓨터가 주고받는 내용은 종단 간 암호화되어 내가 고른 릴레이를 거치며, 모델 제공업체를 거치는 일은 없습니다." },
         { docs: "Afar를 쓰려면 VPN이나 포트 개방, 개인 서버가 필요한가요?" },
         { docs: "추가 로그인 없이 Claude in Chrome을 대신할 수 있는 도구가 있나요?" },

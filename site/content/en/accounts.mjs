@@ -3,7 +3,7 @@ const DOCS = "https://code.claude.com/docs/en";
 export default {
   path: "/multiple-claude-code-accounts/",
   updated: "2026-12-14",
-  title: "Use multiple Claude Code accounts on one computer | Afar",
+  title: "Use multiple accounts on one computer | Afar for Claude Code",
   description: "Keep your work and personal Claude Code accounts on one computer. Each has its own folder and sign-in. Pick one per session, on the computer or your phone.",
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
       title: "What you can do",
       items: [
         { title: "Add an account", body: "Type `/afar account add Personal`. Afar makes a profile folder and opens a terminal on it, where you sign in with `/login`." },
-        { title: "Open a project under it", body: "`/afar account Personal` opens a new terminal in the same project under that account. The session you are in keeps running." },
+        { title: "Open a project under it", body: "`/afar account Personal` resumes an eligible conversation in a new terminal under that account. The original ends after it resumes. If the account needs a sign-in, use `/login` in the new terminal." },
         { title: "Ask in plain words", body: "Tell Claude \"open this project under my personal account\". There is no command to remember." },
         { title: "See them all in one place", body: "`/afar dashboard` opens a page on this computer with every account, its live sessions, and the one that new sessions from your phone use." },
       ],

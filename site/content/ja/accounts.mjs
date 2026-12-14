@@ -3,7 +3,7 @@ const DOCS = "https://code.claude.com/docs/en";
 export default {
   path: "/ja/multiple-claude-code-accounts/",
   updated: "2026-12-14",
-  title: "Claude Code の複数アカウントを 1 台で使い分ける | Afar",
+  title: "1 台の PC で複数アカウントを使い分ける | Afar for Claude Code",
   description: "仕事用と個人用の Claude Code アカウントを 1 台のコンピューターに。フォルダーもログインも別々で、使うほうをセッションごとにコンピューターかスマホで選べます。",
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
       title: "できること",
       items: [
         { title: "アカウントを追加する", body: "`/afar account add Personal` と入力します。Afar がプロファイルフォルダーを作り、そのプロファイルでターミナルを開くので、`/login` でログインします。" },
-        { title: "そのアカウントでプロジェクトを開く", body: "`/afar account Personal` と入力すると、同じプロジェクトがそのアカウントの新しいターミナルで開きます。今のセッションはそのまま動き続けます。" },
+        { title: "そのアカウントでプロジェクトを開く", body: "対象の会話は `/afar account Personal` でそのアカウントの新しいターミナルに引き継げます。再開すると元のセッションは終了します。ログインが必要なら新しいターミナルで `/login` を使います。" },
         { title: "普段の言葉で頼む", body: "Claude に「このプロジェクトを個人用アカウントで開いて」と頼めます。コマンドを覚える必要はありません。" },
         { title: "まとめて確認する", body: "`/afar dashboard` と入力すると、このコンピューターでページが開きます。すべてのアカウント、それぞれの実行中のセッション、スマホから始める新しいセッションに使うアカウントがわかります。" },
       ],

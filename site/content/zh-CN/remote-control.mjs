@@ -6,8 +6,8 @@ const RC = `${DOCS}/remote-control`;
 
 export default {
   path: "/zh-cn/claude-code-remote-control-alternative/",
-  updated: "2026-12-14",
-  title: "Claude Code Remote Control 替代方案 | Afar",
+  updated: "2026-12-15",
+  title: "与 Claude Code Remote Control 对比 | Afar for Claude Code",
   description: "Afar 与 Claude Code Remote Control 对比：登录方式、谁能打开会话、中间的服务器能读到什么、权限模式和设置方法，均附来源。",
   sections: [
     {
@@ -76,9 +76,9 @@ export default {
     {
       type: "faq",
       items: [
-        { docs: "有没有 Claude Code Remote Control 的替代方案？" },
+        { docs: "需要账号吗？" },
         { docs: "用 Afar 需要哪种 Claude 套餐？API 密钥也能用吗？" },
-        { docs: "怎么在手机上批准 Claude Code 的权限请求？" },
+        { docs: "Claude Code 需要我确认或完成任务时，手机怎么收到通知？" },
         { docs: "手机断网后，Claude Code 会话会怎样？" },
         { docs: "手机会收到我的代码吗？" },
         { docs: "在哪些环境里测试了什么？" },

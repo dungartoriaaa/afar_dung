@@ -2,7 +2,7 @@
 export default {
   language: "Deutsch",
   ogLocale: "de_DE",
-  about: "Afar ist ein kostenloses Open-Source-Plugin für Claude Code. Damit verfolgst und steuerst du deine Claude-Code-Sitzungen vom Handy oder einem anderen Browser aus und lässt Claude in deinem eigenen Chrome arbeiten, mit deinen bestehenden Anmeldungen.",
+  about: "Afar for Claude Code ist ein Open-Source-Plugin für Claude Code. Es steuert Sitzungen vom Handy und automatisiert Aufgaben in deinem angemeldeten Chrome-Profil.",
   socialAlt: "Claude Code vom Handy aus steuern. Eine Claude-Code-Sitzung im Terminal und dieselbe Sitzung auf einem Handy.",
   keepTogether: ["Claude Code", "Remote Control", "Claude in Chrome"],
   skip: "Zum Inhalt springen",

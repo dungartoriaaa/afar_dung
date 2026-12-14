@@ -3,14 +3,14 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/de";
 
 export default {
   path: "/de/claude-code-auf-einem-server/",
-  updated: "2026-12-14",
-  title: "Claude Code auf einem Server vom Handy aus steuern | Afar",
-  description: "Claude Code per SSH auf einem Linux-Server starten und vom Handy oder Browser aus steuern. Sitzungen laufen ohne SSH weiter. Kein VPN, keine offenen Ports.",
+  updated: "2026-12-15",
+  title: "Serversitzungen nach SSH-Logout steuern | Afar for Claude Code",
+  description: "Starte Claude Code über SSH in tmux auf einem Linux-Server. Nach dem Abmelden steuerst du die Sitzung vom Handy oder Browser aus weiter, auch ohne VPN.",
   sections: [
     {
       type: "hero",
       title: "Claude Code auf einem Server vom Handy aus steuern",
-      lead: "Starte Claude Code auf dem Server, schließ SSH und steuere die Sitzung vom Handy oder einem beliebigen Browser aus weiter.",
+      lead: "Starte Claude Code auf dem Server in tmux. Nach dem SSH-Logout steuerst du die Sitzung vom Handy oder Browser aus weiter.",
       visual: { kind: "shell", command: "ssh you@build-server\ntmux new -s afar\nclaude", phone: "server" },
     },
     {
@@ -36,12 +36,12 @@ export default {
     {
       type: "prose",
       title: "Ein Server, der immer bereit ist",
-      body: "Für einen Server, den du nur im Browser oder auf dem Handy nutzt und auf dem Claude Code auch nach Abmeldung und Neustart weiterlaufen soll, gibt es ein Einrichtungsskript für Ubuntu 22.04, Ubuntu 24.04 und Debian 12. Führe es mit dem Konto der Person aus, die den Server nutzen wird, nicht als root:",
+      body: "Für einen Server, den du nur im Browser oder auf dem Handy nutzt, gibt es ein Einrichtungsskript für Ubuntu 22.04, Ubuntu 24.04 und Debian 12. Führe es mit dem Konto der Person aus, die den Server nutzen wird, nicht als root:",
       docsCommand: ["docs/server.md", "sha256sum -c"],
       list: [
         "Es installiert `curl`, `tmux`, Claude Code und das Afar-Plugin, falls sie fehlen.",
         "Es hält Claude Code im Hintergrund am Laufen, als systemd-Benutzerdienst, der beim Booten startet.",
-        "Es gibt einen Kopplungslink aus, der innerhalb von 10 Minuten genau einmal funktioniert.",
+        "Es gibt einen einmaligen Kopplungslink aus, der höchstens 10 Minuten gültig ist.",
       ],
       after: `Du kannst es gefahrlos erneut ausführen: Ein zweiter Lauf ergänzt nur, was fehlt. Mehrere Server, ein Relay fürs Team und die Installation aus dem Quellcode beschreibt die [Server-Anleitung](${GUIDE}/server.md).`,
     },
@@ -61,9 +61,9 @@ export default {
       title: "Für ein Team",
       body: "Ein Team kann seine Server mit einem einzigen eigenen Relay verbinden, unter einer Domain oder in einem privaten Netz. Jede Person hat weiterhin ihr eigenes Serverkonto und ihre eigene Claude-Anmeldung.",
       list: [
-        "Ein Zugangsschlüssel bestimmt, welche Computer das Relay nutzen dürfen. Handys brauchen ihn nie.",
-        "Das Relay überträgt nur verschlüsselte Nachrichten. Es kann keine Sitzung lesen.",
-        "In einem privaten Netz reicht einfaches HTTP, aber Benachrichtigungen, das Hinzufügen zum Home-Bildschirm und die Sperre per Face ID oder Fingerabdruck brauchen HTTPS.",
+        "Ein Zugangsschlüssel regelt, wer neue Räume auf dem Relay anlegen darf. Handys brauchen ihn nicht.",
+        "Sitzungsnachrichten sind Ende-zu-Ende verschlüsselt. Über HTTP wird der Relay-Schlüssel auch im privaten Netz im Klartext übertragen.",
+        "Nutze HTTPS zum Schutz des Schlüssels sowie für Benachrichtigungen, Installation auf dem Home-Bildschirm und die Sperre per Face ID oder Fingerabdruck.",
       ],
       after: `Der erste Schritt: [ein eigenes Relay auf einem Server betreiben](${GUIDE}/self-hosted-relay.md).`,
     },
@@ -73,7 +73,7 @@ export default {
         { docs: "Kann ich Claude Code auf einem Server ohne Bildschirm per SSH starten und vom Handy aus bedienen?" },
         { docs: "Brauche ich ein VPN, offene Ports oder einen eigenen Server?" },
         { q: "Funktioniert es auf einem Server ohne systemd?", a: "Ja. Das Einrichtungsskript startet Claude Code dann selbst im Hintergrund und ergänzt die crontab der Person um eine Zeile mit `@reboot`. Pakete installiert das Skript nur mit apt. Auf anderen Linux-Distributionen installierst du `curl` und `tmux` deshalb vorher selbst." },
-        { q: "Was, wenn jemand anderes den Kopplungslink öffnet?", a: "Wer ihn zuerst öffnet, koppelt einen Browser, der Claude Code auf diesem Server nutzen kann. Schick den Link deshalb nur in einer privaten Nachricht. Er funktioniert einmal, 10 Minuten lang. Jede Kopplung per Link wird auf dem Server protokolliert und auf den bereits gekoppelten Geräten angezeigt, und du kannst ein Gerät jederzeit entfernen." },
+        { q: "Was, wenn jemand anderes den Kopplungslink öffnet?", a: "Öffnen allein koppelt keinen Browser. Wer vor Ablauf zuerst auf **Diesen Browser koppeln** klickt, kann Claude Code auf dem Server nutzen. Teile den Link nur privat. Entferne unbekannte Geräte." },
         { docs: "Was passiert mit meiner Sitzung in Claude Code, wenn mein Handy die Verbindung verliert?" },
       ],
     },

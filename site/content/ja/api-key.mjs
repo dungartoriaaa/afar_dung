@@ -6,14 +6,14 @@ const ISSUES = "https://github.com/nk-batman21/afar/issues";
 
 export default {
   path: "/ja/claude-code-remote-with-api-key/",
-  updated: "2026-12-14",
-  title: "Claude Code を API キーのままリモート操作 | Afar",
-  description: "API キーや独自の ANTHROPIC_BASE_URL で動く Claude Code をスマホから操作。claude.ai へのログインが必要なものと不要なもの、テスト済みの範囲をまとめました。",
+  updated: "2026-12-15",
+  title: "API キーでスマホからリモート操作 | Afar for Claude Code",
+  description: "API キーや独自のベース URL で Claude Code を使いながら、スマホから操作する方法。Linux のローカルテストサーバーで確認した操作と未検証の環境を紹介します。",
   sections: [
     {
       type: "hero",
       title: "API キーのまま、Claude Code をスマホから操作する",
-      lead: "Afar は Claude Code の中で動き、ログイン方法には手を加えません。そのため、API キーでも独自のベース URL でも使えます。",
+      lead: "Afar は今の Claude Code セッションを使います。API キーと独自のベース URL は、Linux 上のローカルテストサーバーで検証しました。",
       visual: { kind: "shell", command: "export ANTHROPIC_API_KEY=...\nclaude\n/afar", phone: "approve" },
     },
     {
@@ -40,7 +40,7 @@ export default {
       title: "テスト済みの範囲",
       list: [
         "**API キーまたは独自のベース URL：** 2026 年 12 月 14 日に、Linux の Claude Code 2.1.346 で、`ANTHROPIC_API_KEY` と `ANTHROPIC_AUTH_TOKEN` のそれぞれを使って試しました。`ANTHROPIC_BASE_URL` の接続先はテスト用サーバーで、実際のプロバイダーではありません。スマホサイズのブラウザーから、ペアリング、セッションの表示、プロンプトの送信、コマンドの許可と拒否ができました。",
-        `**Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry：** まだテストしていません。Afar がモデルのプロバイダーと通信することはないので、同じように動くはずです。動かない場合は、[問題を報告](${ISSUES})してください。`,
+        `**Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry：** 未検証です。問題があれば[こちらで報告してください](${ISSUES})。`,
         "**Chrome：** Afar で Chrome につなぐときも、アカウントは不要です。Claude Code 2.1.328 以降と、拡張機能の Afar Browser Link が必要です（[仕組み](page:chrome)）。",
       ],
     },
@@ -61,7 +61,7 @@ export default {
       type: "faq",
       items: [
         { docs: "Afar を使うには Claude の特定のプランが必要？ API キーでも使える？" },
-        { docs: "Claude Code の Remote Control の代わりになるものはある？" },
+        { docs: "料金はかかりますか？" },
         { q: "Afar の通信はゲートウェイから見える？", a: "ゲートウェイから見えるのは、Claude Code 自体が送るリクエストだけです。スマホとコンピューターの間の通信は、エンドツーエンドで暗号化されて自分で選んだリレーを通り、モデルのプロバイダーを経由することはありません。" },
         { docs: "VPN やポート開放、自分専用のサーバーは必要？" },
         { docs: "追加のログインなしで Claude in Chrome の代わりに使えるものはある？" },

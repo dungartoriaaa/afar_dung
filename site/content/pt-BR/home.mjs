@@ -1,8 +1,8 @@
 export default {
   path: "/pt-br/",
-  updated: "2026-12-14",
-  title: "Afar: Claude Code no celular e Claude no Chrome que você usa",
-  description: "Plugin gratuito e de código aberto do Claude Code. Acompanhe sessões, aprove comandos e envie prompts pelo celular. O Claude trabalha no Chrome que você já usa.",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | Controle no celular e tarefas no Chrome",
+  description: "Afar for Claude Code é um plugin de código aberto para controlar o Claude Code pelo celular e automatizar tarefas no Chrome em que você já fez login.",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "O que você vê no celular",
       items: [
         { picture: "home", title: "Todas as sessões", body: "Primeiro as que precisam de você, depois as recentes e os projetos." },
-        { picture: "approve", title: "Comandos para aprovar", body: "As mesmas opções que o Claude Code mostra no computador. Vale a primeira resposta." },
+        { picture: "approve", title: "Comandos para aprovar", body: "Aprove ou recuse comandos pelo celular. Vale a primeira resposta." },
         { picture: "thread", title: "O trabalho ao vivo", body: "As respostas aparecem enquanto o Claude escreve. As edições mostram o diff." },
         { picture: "chromeSteps", title: "As etapas no navegador", body: "O perfil que o Claude escolheu, cada página e cada clique, além das capturas de tela." },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "Sem novo login", body: "A extensão não tem conta própria. Seus sites continuam conectados como estavam." },
         { icon: "laptop", title: "Só neste computador", body: "A extensão só se comunica com o Afar no mesmo computador. Nada passa por um serviço na nuvem." },
-        { icon: "tabs", title: "Um grupo de guias próprio", body: "O Claude nunca move as suas guias. Se você digitar em uma que ele está usando, ele espera até você devolver o controle." },
+        { icon: "tabs", title: "Um grupo de guias próprio", body: "Cada sessão tem seu próprio grupo de guias. Se você digitar em uma que ele está usando, ele espera até você devolver o controle." },
         { icon: "password", title: "As senhas ficam com você", body: "O Afar orienta o Claude a deixar com você as senhas, os códigos de uso único e os números de cartão." },
       ],
       more: "Configuração, limites e diferenças em relação à extensão da Anthropic: [Afar e Claude in Chrome](page:chrome).",

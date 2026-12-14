@@ -2,8 +2,8 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/vi";
 
 export default {
   path: "/vi/dieu-khien-claude-code-tu-dien-thoai/",
-  updated: "2026-12-14",
-  title: "Điều khiển Claude Code từ điện thoại | Afar",
+  updated: "2026-12-15",
+  title: "Duyệt lệnh từ iPhone hoặc Android | Afar for Claude Code",
   description: "Theo dõi phiên Claude Code, duyệt lệnh, trả lời câu hỏi và gửi prompt từ điện thoại. Không cần đăng nhập trên điện thoại, không VPN, mã hóa đầu cuối.",
   sections: [
     {
@@ -33,7 +33,7 @@ export default {
       type: "feature",
       title: "Duyệt lệnh mà không phải quay lại bàn",
       body: [
-        "Khi Claude Code xin quyền, điện thoại hiện đúng yêu cầu đó với các lựa chọn của Claude Code, kể cả \"don't ask again\" khi Claude Code đề xuất một quy tắc.",
+        "Bạn có thể duyệt hoặc từ chối lệnh Claude Code trên điện thoại. Với một số yêu cầu riêng của Claude Desktop, bạn chỉ có thể từ chối trên điện thoại và phải duyệt trên máy tính.",
         "Lựa chọn lưu quy tắc lâu dài phải nhấn giữ một chút, nên lỡ chạm cũng không sao. Khi có lỗi, hết thời gian chờ hay mất mạng, không yêu cầu nào tự được duyệt: lời nhắc vẫn nằm trên máy tính.",
       ],
       pictures: ["home", "approve"],

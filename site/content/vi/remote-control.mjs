@@ -6,8 +6,8 @@ const RC = `${DOCS}/remote-control`;
 
 export default {
   path: "/vi/thay-the-remote-control-claude-code/",
-  updated: "2026-12-14",
-  title: "Công cụ thay thế Remote Control của Claude Code | Afar",
+  updated: "2026-12-15",
+  title: "So sánh với Claude Code Remote Control | Afar for Claude Code",
   description: "So sánh Afar với Remote Control của Claude Code: đăng nhập, ai mở được phiên, máy chủ ở giữa đọc được gì, chế độ quyền và cách cài, kèm nguồn.",
   sections: [
     {
@@ -76,9 +76,9 @@ export default {
     {
       type: "faq",
       items: [
-        { docs: "Có cách nào thay Remote Control của Claude Code không?" },
+        { docs: "Có cần tài khoản không?" },
         { docs: "Afar có yêu cầu gói Claude cụ thể không? Dùng API key có được không?" },
-        { docs: "Làm sao duyệt yêu cầu cấp quyền của Claude Code trên điện thoại?" },
+        { docs: "Làm sao nhận thông báo khi Claude Code cần mình trả lời hoặc đã làm xong?" },
         { docs: "Điện thoại mất mạng thì phiên Claude Code có bị mất không?" },
         { docs: "Điện thoại có nhận được code của tôi không?" },
         { docs: "Afar được kiểm thử những gì, và ở đâu?" },

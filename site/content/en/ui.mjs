@@ -2,7 +2,7 @@
 export default {
   language: "English",
   ogLocale: "en_US",
-  about: "Afar is a free, open-source plugin for Claude Code. It lets you watch and control your Claude Code sessions from a phone or another browser, and lets Claude work in your own signed-in Chrome.",
+  about: "Afar for Claude Code: an open-source Claude Code plugin for remote control from your phone and automation in your own signed-in Chrome.",
   socialAlt: "Control Claude Code from your phone. A Claude Code session in a terminal and the same session on a phone.",
   keepTogether: ["Claude Code", "Remote Control", "Claude in Chrome"],
   skip: "Skip to content",

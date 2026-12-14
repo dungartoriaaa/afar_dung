@@ -2,8 +2,8 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/fr";
 
 export default {
   path: "/fr/controler-claude-code-depuis-son-telephone/",
-  updated: "2026-12-14",
-  title: "Contrôler Claude Code depuis son téléphone | Afar",
+  updated: "2026-12-15",
+  title: "Approuver depuis un iPhone ou Android | Afar for Claude Code",
   description: "Suivez Claude Code en direct, approuvez ses commandes, répondez et écrivez depuis votre téléphone. Sans vous y identifier, sans VPN, chiffré de bout en bout.",
   sections: [
     {
@@ -33,7 +33,7 @@ export default {
       type: "feature",
       title: "Approuver sans revenir à l’ordinateur",
       body: [
-        "Quand Claude Code demande une autorisation, le téléphone affiche la même demande avec les choix de Claude Code, y compris « don't ask again » lorsque Claude Code propose une règle.",
+        "Vous pouvez accepter ou refuser une commande Claude Code sur le téléphone. Pour certaines demandes de Claude Desktop, seul le refus est possible sur le téléphone. Il faut les approuver sur l’ordinateur.",
         "Pour un choix qui enregistre une règle durable, il faut maintenir le doigt un court instant : un toucher accidentel ne suffit pas. Une erreur, un délai dépassé ou une connexion perdue ne valent jamais approbation : la demande reste affichée sur l’ordinateur.",
       ],
       pictures: ["home", "approve"],
