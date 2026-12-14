@@ -2,11 +2,12 @@ import type { EngineInterface } from 'claude-code'
 import type { Message } from '../vendor/deps.js'
 import { hiddenIds } from '../mirror/hidden'
 import { registry, shortenFolder } from '../mirror/registry'
+import { withoutPriors } from './desktop-priors'
 import { headlessIds } from './headless'
 import { isPlainAbsolute, isTrustedPath, normalPath, pathKey, projectOf, shownPath } from './places'
 import { claudeHome, recordedFolders, type ClaudeHome } from './projects'
 import { RUNNING_MS } from './resume'
-import { indexed, refreshIndex, type Indexed } from './transcript-index'
+import { indexed, refreshIndex, type Indexed, type Refresh } from './transcript-index'
 
 // Every conversation of this session's profile for a phone: newest first, a
 // page at a time, or those matching a search; the ones open in Afar marked so
@@ -33,8 +34,9 @@ export const FIRST_WAIT_MS = 1500
 export async function conversationsList($: EngineInterface, m: ConversationsGet = { v: 1, type: 'conversations.get' }): Promise<ConversationsList> {
   const where = await claudeHome($)
   if (!where) return noConversations(m)
-  await refreshIndex($, where, m.paths).finished
-  return listed($, where, m)
+  const refresh = refreshIndex($, where, m.paths)
+  await refresh.finished
+  return listed($, where, m, refresh)
 }
 
 /**
@@ -52,19 +54,19 @@ export async function answerConversations($: EngineInterface, m: ConversationsGe
   const refresh = refreshIndex($, where, m.paths)
   if (m.before !== undefined) {
     await refresh.finished
-    return send(await listed($, where, m))
+    return send(await listed($, where, m, refresh))
   }
   const started = Date.now()
   do await Promise.race([refresh.next, refresh.finished])
   while (!refresh.done && Date.now() - started < waitMs)
   const wasDone = refresh.done
-  send(await listed($, where, m))
+  send(await listed($, where, m, refresh))
   if (wasDone) return
   await refresh.finished
-  send(await listed($, where, m))
+  send(await listed($, where, m, refresh))
 }
 
-async function listed($: EngineInterface, where: ClaudeHome, m: ConversationsGet): Promise<ConversationsList> {
+async function listed($: EngineInterface, where: ClaudeHome, m: ConversationsGet, refresh: Refresh): Promise<ConversationsList> {
   const [rows, closed, hidden, headless, recorded] = await Promise.all([
     registry($).list().catch(() => undefined),
     registry($).closed().catch(() => new Set<string>()),
@@ -89,7 +91,7 @@ async function listed($: EngineInterface, where: ClaudeHome, m: ConversationsGet
     const isActive = !shown.isOpen && known !== undefined && !known.has(e.sessionId) && now - e.usedAt < RUNNING_MS
     return [isActive ? { ...shown, isActive } : shown]
   })
-  return answer(m, pageOf(all, m))
+  return answer(m, pageOf(rows ? await withoutPriors($, where, refresh, all) : all, m))
 }
 
 /**

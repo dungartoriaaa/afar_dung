@@ -6,7 +6,8 @@ import type { EngineInterface } from 'claude-code'
 // Code runs from a copy it keeps inside that folder
 // (`<data>/claude-code/<version>/.../claude`), which CLAUDE_CODE_EXECPATH names
 // in every Desktop session: the data folder is the one that holds `claude-code`,
-// on every system, whatever Desktop calls it. Afar never reads a file in it.
+// on every system, whatever Desktop calls it. The sidebar reads session ids
+// under claude-code-sessions only (launch/desktop-priors.ts).
 
 export type DesktopPaths = {
   /** Desktop's data folder, in full. */
