@@ -2,7 +2,7 @@
 export default {
   language: "Tiếng Việt",
   ogLocale: "vi_VN",
-  about: "Afar là plugin miễn phí, mã nguồn mở cho Claude Code. Bạn theo dõi và điều khiển các phiên Claude Code từ điện thoại hoặc trình duyệt khác, và cho Claude làm việc ngay trong Chrome bạn đã đăng nhập.",
+  about: "Afar for Claude Code là plugin mã nguồn mở cho Claude Code. Bạn điều khiển phiên từ điện thoại và tự động hóa thao tác ngay trong Chrome đã đăng nhập.",
   socialAlt: "Điều khiển Claude Code từ điện thoại. Một phiên Claude Code trong terminal và cùng phiên đó trên điện thoại.",
   keepTogether: ["Claude Code", "Remote Control", "Claude in Chrome", "máy chủ", "điện thoại", "của bạn"],
   skip: "Đến nội dung chính",

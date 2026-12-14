@@ -1,8 +1,8 @@
 export default {
   path: "/vi/",
-  updated: "2026-12-14",
-  title: "Afar: dùng Claude Code trên điện thoại và trong Chrome của bạn",
-  description: "Plugin Claude Code miễn phí, mã nguồn mở. Theo dõi phiên, duyệt lệnh và gửi prompt từ điện thoại, cho Claude làm việc trong Chrome bạn đã đăng nhập.",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | Điều khiển từ điện thoại và dùng Chrome",
+  description: "Afar for Claude Code là plugin mã nguồn mở cho Claude Code. Bạn điều khiển phiên từ điện thoại và tự động hóa thao tác ngay trong Chrome đã đăng nhập.",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "Bạn thấy gì trên điện thoại",
       items: [
         { picture: "home", title: "Mọi phiên", body: "Phiên cần bạn trả lời nằm trên cùng, rồi đến phiên gần đây và dự án." },
-        { picture: "approve", title: "Lệnh đang chờ duyệt", body: "Đúng các lựa chọn Claude Code đưa ra trên máy tính. Trả lời ở đâu trước thì câu đó có hiệu lực." },
+        { picture: "approve", title: "Lệnh đang chờ duyệt", body: "Duyệt hoặc từ chối lệnh từ điện thoại. Câu trả lời đầu tiên có hiệu lực." },
         { picture: "thread", title: "Công việc đang chạy", body: "Câu trả lời hiện dần khi Claude viết. File nào sửa cũng xem được diff." },
         { picture: "chromeSteps", title: "Thao tác trong trình duyệt", body: "Claude chọn profile nào, mở trang nào, bấm vào đâu, kèm ảnh chụp màn hình." },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "Không phải đăng nhập lại", body: "Tiện ích không có tài khoản riêng. Trang nào đang đăng nhập thì vẫn giữ nguyên." },
         { icon: "laptop", title: "Chỉ trên máy tính này", body: "Tiện ích chỉ nói chuyện với Afar trên cùng máy, không qua dịch vụ đám mây." },
-        { icon: "tabs", title: "Nhóm tab riêng", body: "Claude không di chuyển tab của bạn. Khi bạn gõ vào tab Claude đang dùng, Claude chờ đến khi bạn giao lại." },
+        { icon: "tabs", title: "Nhóm tab riêng", body: "Mỗi phiên có một nhóm tab riêng. Khi bạn gõ vào tab Claude đang dùng, Claude chờ đến khi bạn giao lại." },
         { icon: "password", title: "Mật khẩu do bạn nhập", body: "Claude được dặn để mật khẩu, mã dùng một lần và số thẻ cho bạn tự điền." },
       ],
       more: "Cách cài, giới hạn và điểm khác với tiện ích của Anthropic: [Afar và Claude in Chrome](page:chrome).",

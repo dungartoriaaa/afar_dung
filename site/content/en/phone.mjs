@@ -2,8 +2,8 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs";
 
 export default {
   path: "/control-claude-code-from-phone/",
-  updated: "2026-12-14",
-  title: "Control Claude Code from your phone | Afar",
+  updated: "2026-12-15",
+  title: "Approve commands from iPhone or Android | Afar for Claude Code",
   description: "Watch Claude Code sessions live, approve commands, answer questions and send prompts from your phone. No login on the phone, no VPN, end-to-end encrypted.",
   sections: [
     {
@@ -33,7 +33,7 @@ export default {
       type: "feature",
       title: "Approve prompts without walking back",
       body: [
-        "When Claude Code asks for permission, the phone shows the same request with Claude Code's own choices, including \"don't ask again\" when Claude Code suggests a rule.",
+        "For a Claude Code command, approve or refuse on the phone. Some questions come from Claude Desktop itself. You can refuse those from the phone, but only the computer can approve them.",
         "A choice that writes a lasting rule needs a short hold, so a stray tap cannot make one. A failure, a timeout or a lost connection never approves anything: the prompt stays on the computer.",
       ],
       pictures: ["home", "approve"],

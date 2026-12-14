@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/zh-CN";
 
 export default {
   path: "/zh-cn/claude-in-chrome-alternative/",
-  updated: "2026-12-14",
-  title: "Claude Code 的 Claude in Chrome 替代方案 | Afar",
-  description: "让 Claude Code 使用你自己的 Chrome 个人资料，扩展不用登录账号。Afar 与 Claude in Chrome 对比：登录、设置、浏览器和权限。",
+  updated: "2026-12-15",
+  title: "用自己已登录的 Chrome 配置文件 | Afar for Claude Code",
+  description: "让 Claude Code 使用你已经登录的 Chrome 配置文件。对比 Afar Browser Link 和 Claude in Chrome 的安装方式、标签页权限，以及什么时候需要你接手。",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "看得到它做什么，也能让它停下",
       body: "扩展弹窗按会话列出 Claude 的标签页组，还有一个按钮可以停止 Claude 在这个浏览器中的操作。对于你自己打开的标签页，选好会话，点一下就能交给它。",
       list: [
-        "只有你要求时，Claude 才会关闭你自己的标签页，而且从不移动它们。",
+        "Claude 收到的指示是保留你的标签页位置，只在你要求时才关闭它们。",
         "如果你在它正在用的标签页里输入内容，它会暂停，等你把标签页交还后再继续。",
         "Claude Code 设置中的拒绝规则同样适用于 Afar 的浏览器工具。",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "有没有不用额外登录的 Claude in Chrome 替代方案？" },
         { docs: "怎么让 Claude Code 用我已经登录的 Chrome？" },
         { docs: "怎么指定 Claude 使用哪个 Chrome 个人资料？" },
-        { docs: "多个 Claude 会话同时用 Chrome，标签页会混在一起吗？" },
+        { q: "多个 Claude 会话同时用 Chrome，标签页会混在一起吗？", a: "每个会话都有自己的标签页组。 Claude 收到的指示是保留你的标签页位置，只在你要求时才关闭它们。" },
         { docs: "Afar 支持 Microsoft Edge 或 Brave 吗？" },
         { docs: "怎么阻止 Claude 在浏览器里执行有风险的操作？" },
       ],

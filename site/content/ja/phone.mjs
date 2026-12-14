@@ -2,8 +2,8 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/ja";
 
 export default {
   path: "/ja/control-claude-code-from-phone/",
-  updated: "2026-12-14",
-  title: "Claude Code をスマホから操作する | Afar",
+  updated: "2026-12-15",
+  title: "iPhone・Android からコマンドを承認 | Afar for Claude Code",
   description: "スマホで Claude Code の作業をリアルタイムに確認。コマンドの承認、質問への回答、プロンプトの送信も可能。スマホでのログインも VPN も不要、エンドツーエンド暗号化。",
   sections: [
     {
@@ -33,7 +33,7 @@ export default {
       type: "feature",
       title: "席に戻らなくても承認できます",
       body: [
-        "Claude Code が許可を求めると、スマホにも同じリクエストが、Claude Code と同じ選択肢で表示されます。Claude Code がルールを提案した場合は「don't ask again」も選べます。",
+        "Claude Code のコマンドはスマホで許可または拒否できます。Claude Desktop 自体が出す一部の確認では、スマホでできるのは拒否だけです。許可はパソコンで行います。",
         "継続的なルールを保存する選択肢は、短く長押しして選びます。うっかり触れただけでは保存されません。エラー、タイムアウト、切断によって承認されることはなく、確認はコンピューターに残ります。",
       ],
       pictures: ["home", "approve"],

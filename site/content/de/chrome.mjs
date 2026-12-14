@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/de";
 
 export default {
   path: "/de/alternative-zu-claude-in-chrome/",
-  updated: "2026-12-14",
-  title: "Alternative zu Claude in Chrome für Claude Code | Afar",
-  description: "Claude Code nutzt dein eigenes Chrome-Profil, ohne Konto in der Erweiterung. Afar und Claude in Chrome im Vergleich: Anmeldung, Einrichtung, Browser, Rechte.",
+  updated: "2026-12-15",
+  title: "Dein vorhandenes Chrome-Profil nutzen | Afar for Claude Code",
+  description: "Nutze Claude Code in deinem angemeldeten Chrome-Profil. Vergleiche Afar Browser Link und Claude in Chrome bei Einrichtung, Tab-Zugriff und manueller Übernahme.",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "Du siehst, was Claude tut, und kannst es stoppen",
       body: "Das Popup der Erweiterung zeigt Claudes Tabgruppe für jede Sitzung und hat eine Schaltfläche, die Claude in diesem Browser stoppt. In einem Tab, den du selbst geöffnet hast, wählst du eine Sitzung und übergibst ihn mit einem Klick.",
       list: [
-        "Claude schließt deine eigenen Tabs nur auf deinen Wunsch und verschiebt sie nie.",
+        "Claude hat die Anweisung, deine Tabs an ihrem Platz zu lassen und nur auf Wunsch zu schließen.",
         "Tippst du in einem Tab, den Claude gerade nutzt, wartet Claude, bis du den Tab zurückgibst.",
         "Sperrregeln in den Einstellungen von Claude Code gelten auch für die Browser-Tools von Afar.",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "Gibt es eine Alternative zu Claude in Chrome ohne zusätzlichen Login?" },
         { docs: "Wie kann Claude Code mein Chrome-Profil mit den bestehenden Logins nutzen?" },
         { docs: "Wie lege ich fest, welches Chrome-Profil Claude verwendet?" },
-        { docs: "Können mehrere Claude-Sitzungen gleichzeitig Chrome nutzen, ohne dass ihre Tabs durcheinandergeraten?" },
+        { q: "Können mehrere Claude-Sitzungen gleichzeitig Chrome nutzen, ohne dass ihre Tabs durcheinandergeraten?", a: "Jede Sitzung hat ihre eigene Tabgruppe. Claude hat die Anweisung, deine Tabs an ihrem Platz zu lassen und nur auf Wunsch zu schließen." },
         { docs: "Funktioniert Afar auch in Microsoft Edge oder Brave?" },
         { docs: "Wie verhindere ich riskante Aktionen von Claude in meinem Browser?" },
       ],

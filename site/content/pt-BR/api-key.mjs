@@ -6,14 +6,14 @@ const ISSUES = "https://github.com/nk-batman21/afar/issues";
 
 export default {
   path: "/pt-br/claude-code-remoto-com-chave-de-api/",
-  updated: "2026-12-14",
-  title: "Controle o Claude Code à distância com chave de API | Afar",
-  description: "Claude Code com chave de API ou sua própria ANTHROPIC_BASE_URL, acompanhado pelo celular. O que exige login no claude.ai, o que não exige e o que foi testado.",
+  updated: "2026-12-15",
+  title: "Controle remoto com chave de API | Afar for Claude Code",
+  description: "Controle o Claude Code pelo celular com chave de API ou URL base própria. Veja quais ações foram testadas no Linux com um servidor local e o que falta testar.",
   sections: [
     {
       type: "hero",
       title: "Claude Code pelo celular com chave de API",
-      lead: "O Afar roda dentro do Claude Code e não mexe no login dele, então também funciona com uma chave de API ou com a sua própria URL base.",
+      lead: "O Afar usa sua sessão do Claude Code. O teste com chave de API e URL base personalizada foi feito no Linux com um servidor de teste local.",
       visual: { kind: "shell", command: "export ANTHROPIC_API_KEY=...\nclaude\n/afar", phone: "approve" },
     },
     {
@@ -40,7 +40,7 @@ export default {
       title: "O que foi testado",
       list: [
         "**Uma chave de API ou sua própria URL base:** testadas em 14 de dezembro de 2026 com o Claude Code 2.1.346 no Linux, com `ANTHROPIC_API_KEY` e com `ANTHROPIC_AUTH_TOKEN`. `ANTHROPIC_BASE_URL` apontava para um servidor de teste, não para um provedor real. Em um navegador do tamanho de um celular, tudo funcionou: parear, ver uma sessão, enviar um prompt e aprovar ou recusar um comando.",
-        `**Amazon Bedrock, Agent Platform do Google Cloud e Microsoft Foundry:** ainda não testados. O Afar nunca se comunica com o provedor do modelo, então deveria funcionar do mesmo jeito. Se não funcionar, por favor, [abra uma issue](${ISSUES}).`,
+        `**Amazon Bedrock, Agent Platform do Google Cloud e Microsoft Foundry:** Ainda sem testes. Se algo falhar, [abra uma issue](${ISSUES}).`,
         "**Chrome:** a conexão do Afar com o seu Chrome também não usa conta. Ela precisa do Claude Code 2.1.328 ou mais recente e da extensão Afar Browser Link ([como funciona](page:chrome)).",
       ],
     },
@@ -61,7 +61,7 @@ export default {
       type: "faq",
       items: [
         { docs: "Preciso de um plano específico do Claude para usar o Afar? Funciona com chave de API?" },
-        { docs: "Existe alternativa ao Remote Control do Claude Code?" },
+        { docs: "Quanto custa?" },
         { q: "Meu gateway vê alguma coisa do Afar?", a: "Só as solicitações que o próprio Claude Code faz. O que passa entre o celular e o computador vai pelo relay que você escolher, com criptografia de ponta a ponta, e nunca pelo provedor do modelo." },
         { docs: "Preciso de VPN, portas abertas ou um servidor próprio?" },
         { docs: "Existe alternativa ao Claude in Chrome que não peça outro login?" },

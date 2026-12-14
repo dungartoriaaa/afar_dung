@@ -1,8 +1,8 @@
 export default {
   path: "/zh-cn/",
-  updated: "2026-12-14",
-  title: "Afar：用手机操控 Claude Code，让 Claude 用你自己的 Chrome",
-  description: "免费开源的 Claude Code 插件。你可以用手机查看会话、批准命令、发送提示词，也可以让 Claude 在你已登录的 Chrome 里工作。",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | 手机远程控制与 Chrome 自动化",
+  description: "Afar for Claude Code 是一款开源的 Claude Code 插件。用手机远程控制会话，让 Claude 在你已经登录的 Chrome 中自动操作。",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "手机上能看到什么",
       items: [
         { picture: "home", title: "所有会话", body: "待你处理的排在最前面，接着是最近的会话和项目。" },
-        { picture: "approve", title: "等你批准的命令", body: "选项与电脑上的 Claude Code 相同。手机和电脑都能回答，以先回答的为准。" },
+        { picture: "approve", title: "等你批准的命令", body: "用手机批准或拒绝命令，以先收到的答复为准。" },
         { picture: "thread", title: "正在进行的工作", body: "Claude 边写边显示回复，编辑过的文件会显示差异。" },
         { picture: "chromeSteps", title: "浏览器里的每一步", body: "Claude 选了哪个个人资料，打开了哪些页面，点了哪里，还有截图。" },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "不用重新登录", body: "扩展没有自己的账号，网站的登录状态也保持不变。" },
         { icon: "laptop", title: "只在这台电脑上", body: "扩展只与同一台电脑上的 Afar 通信，不经过云端转接。" },
-        { icon: "tabs", title: "独立的标签页组", body: "Claude 不会移动你的标签页。如果你在它正在用的标签页里输入内容，它会暂停，等你交还后再继续。" },
+        { icon: "tabs", title: "独立的标签页组", body: "每个会话都有自己的标签页组。如果你在它正在用的标签页里输入内容，它会暂停，等你交还后再继续。" },
         { icon: "password", title: "密码由你输入", body: "Afar 要求 Claude 把密码、一次性验证码和卡号留给你自己填写。" },
       ],
       more: "设置方法、限制，以及与 Anthropic 的扩展有什么区别：[Afar 与 Claude in Chrome](page:chrome)。",

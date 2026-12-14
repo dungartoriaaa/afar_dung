@@ -1,8 +1,8 @@
 export default {
   path: "/ko/",
-  updated: "2026-12-14",
-  title: "Afar: 휴대폰과 내 Chrome에서 쓰는 Claude Code",
-  description: "무료 오픈 소스 Claude Code 플러그인. 휴대폰에서 세션을 보고 명령어를 승인하고 프롬프트를 보내세요. Claude는 로그인된 내 Chrome에서 작업합니다.",
+  updated: "2026-12-15",
+  title: "Afar for Claude Code | 휴대폰 원격 제어와 Chrome 자동화",
+  description: "Afar for Claude Code는 휴대폰에서 Claude Code 세션을 원격 제어하고, 이미 로그인한 내 Chrome에서 작업을 자동화하는 오픈 소스 플러그인입니다.",
   sections: [
     {
       type: "hero",
@@ -16,7 +16,7 @@ export default {
       title: "휴대폰에서 볼 수 있는 것",
       items: [
         { picture: "home", title: "모든 세션", body: "응답이 필요한 세션이 맨 위에 있고 그 아래에 최근 세션과 프로젝트가 나옵니다." },
-        { picture: "approve", title: "승인을 기다리는 명령어", body: "컴퓨터에서 Claude Code가 제시하는 선택지 그대로입니다. 먼저 답한 쪽의 결정이 적용됩니다." },
+        { picture: "approve", title: "승인을 기다리는 명령어", body: "휴대폰에서 명령을 승인하거나 거절하세요. 먼저 도착한 답변이 적용됩니다." },
         { picture: "thread", title: "진행 중인 작업", body: "Claude가 쓰는 대로 답변이 표시됩니다. 수정한 부분은 diff로 보여 줍니다." },
         { picture: "chromeSteps", title: "브라우저 작업 과정", body: "Claude가 고른 프로필, 방문한 페이지와 클릭, 스크린샷을 모두 볼 수 있습니다." },
       ],
@@ -30,7 +30,7 @@ export default {
       points: [
         { icon: "sign-in", title: "새로 로그인할 필요 없음", body: "확장 프로그램에는 별도 계정이 없습니다. 사이트의 로그인 상태도 그대로 유지됩니다." },
         { icon: "laptop", title: "이 컴퓨터 안에서만", body: "확장 프로그램은 같은 컴퓨터의 Afar와만 통신합니다. 이 연결은 클라우드를 거치지 않습니다." },
-        { icon: "tabs", title: "전용 탭 그룹", body: "Claude는 내 탭을 옮기지 않습니다. Claude가 사용 중인 탭에 직접 입력하면 다시 맡길 때까지 기다립니다." },
+        { icon: "tabs", title: "전용 탭 그룹", body: "세션마다 별도의 탭 그룹이 있습니다. Claude가 사용 중인 탭에 직접 입력하면 다시 맡길 때까지 기다립니다." },
         { icon: "password", title: "비밀번호는 직접 입력", body: "비밀번호, 일회용 코드, 카드 번호는 사용자에게 맡기도록 Claude에게 지시합니다." },
       ],
       more: "설정 방법과 제한 사항, Anthropic 확장 프로그램과의 차이는 [Afar와 Claude in Chrome](page:chrome)에서 확인하세요.",

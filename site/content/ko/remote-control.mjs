@@ -6,8 +6,8 @@ const RC = `${DOCS}/remote-control`;
 
 export default {
   path: "/ko/claude-code-remote-control-alternative/",
-  updated: "2026-12-14",
-  title: "Claude Code Remote Control 대안 | Afar",
+  updated: "2026-12-15",
+  title: "Claude Code Remote Control과 비교 | Afar for Claude Code",
   description: "Afar와 Claude Code Remote Control 비교. 로그인, 세션을 열 수 있는 기기, 중간 서버가 읽을 수 있는 내용, 권한 모드, 설정 방법을 출처와 함께 정리했습니다.",
   sections: [
     {
@@ -76,9 +76,9 @@ export default {
     {
       type: "faq",
       items: [
-        { docs: "Claude Code Remote Control을 대신할 수 있는 도구가 있나요?" },
+        { docs: "계정이 필요한가요?" },
         { docs: "Afar를 쓰려면 특정 Claude 요금제가 필요한가요? API 키로도 쓸 수 있나요?" },
-        { docs: "휴대폰에서 Claude Code 권한 요청을 승인하려면 어떻게 하나요?" },
+        { docs: "Claude Code가 응답을 기다리거나 작업을 마치면 휴대폰으로 알림을 받을 수 있나요?" },
         { docs: "휴대폰 연결이 끊기면 Claude Code 세션은 어떻게 되나요?" },
         { docs: "휴대폰에 내 코드가 보이나요?" },
         { docs: "무엇을 어디에서 테스트하나요?" },

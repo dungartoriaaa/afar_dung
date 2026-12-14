@@ -3,14 +3,14 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs/ko";
 
 export default {
   path: "/ko/claude-code-on-a-server/",
-  updated: "2026-12-14",
-  title: "서버의 Claude Code를 휴대폰에서 사용하기 | Afar",
-  description: "SSH로 접속한 Linux 서버에서 Claude Code를 실행하고 휴대폰이나 브라우저에서 제어하세요. SSH를 닫아도 세션은 계속됩니다. VPN도 포트 개방도 필요 없습니다.",
+  updated: "2026-12-15",
+  title: "SSH 종료 후 서버 세션 원격 제어 | Afar for Claude Code",
+  description: "SSH로 Linux 서버에 접속해 tmux에서 Claude Code를 실행하세요. SSH 연결을 끊은 뒤에도 VPN 없이 휴대폰이나 브라우저에서 세션을 제어할 수 있습니다.",
   sections: [
     {
       type: "hero",
       title: "서버의 Claude Code를 휴대폰에서 사용하기",
-      lead: "서버에서 Claude Code를 실행하고 SSH를 닫으세요. 세션은 휴대폰에서도, 어떤 브라우저에서도 계속 제어할 수 있습니다.",
+      lead: "서버의 tmux에서 Claude Code를 시작하세요. SSH 연결을 끊은 뒤에도 휴대폰이나 브라우저에서 세션을 제어할 수 있습니다.",
       visual: { kind: "shell", command: "ssh you@build-server\ntmux new -s afar\nclaude", phone: "server" },
     },
     {
@@ -36,12 +36,12 @@ export default {
     {
       type: "prose",
       title: "항상 준비된 서버",
-      body: "브라우저나 휴대폰으로만 쓰는 서버에서 로그아웃하거나 재부팅한 뒤에도 Claude Code를 계속 실행하려면 설정 스크립트를 사용하세요. Ubuntu 22.04, Ubuntu 24.04, Debian 12에서 쓸 수 있습니다. root가 아니라 서버를 사용할 사람의 계정으로 다음 명령어를 실행하세요.",
+      body: "브라우저나 휴대폰으로만 쓰는 서버에서 설정 스크립트를 사용하세요. Ubuntu 22.04, Ubuntu 24.04, Debian 12에서 쓸 수 있습니다. root가 아니라 서버를 사용할 사람의 계정으로 다음 명령어를 실행하세요.",
       docsCommand: ["docs/server.md", "sha256sum -c"],
       list: [
         "`curl`, `tmux`, Claude Code, Afar 플러그인 중 없는 것을 설치합니다.",
         "Claude Code를 백그라운드에서 계속 실행합니다. 부팅할 때 시작되는 systemd 사용자 서비스로 작동합니다.",
-        "10분 안에 한 번만 쓸 수 있는 페어링 링크를 출력합니다.",
+        "최대 10분 동안 유효한 일회용 페어링 링크를 출력합니다.",
       ],
       after: `다시 실행해도 안전합니다. 두 번째부터는 빠진 부분만 보완합니다. 여러 서버 설정, 팀 릴레이, 소스에서 설치하는 방법은 [서버 안내서](${GUIDE}/server.md)에 있습니다.`,
     },
@@ -61,9 +61,9 @@ export default {
       title: "팀에서 사용하기",
       body: "팀의 모든 서버를 팀이 직접 운영하는 릴레이 하나에 연결할 수 있습니다. 릴레이는 도메인이나 사설 네트워크에 둡니다. 서버 계정과 Claude 로그인은 여전히 각자 따로 사용합니다.",
       list: [
-        "어떤 컴퓨터가 릴레이를 쓸 수 있는지는 액세스 키로 정합니다. 휴대폰에는 키가 필요 없습니다.",
-        "릴레이는 암호화된 메시지만 전달합니다. 누구의 세션도 읽을 수 없습니다.",
-        "사설 네트워크에서는 일반 http도 쓸 수 있지만 알림, 홈 화면에 추가, Face ID나 지문 잠금에는 https가 필요합니다.",
+        "릴레이 액세스 키로 새 방을 만들 수 있는 사람을 제한합니다. 휴대폰에는 키가 필요 없습니다.",
+        "세션 메시지는 종단 간 암호화됩니다. 사설 네트워크에서도 HTTP를 쓰면 릴레이 액세스 키가 평문으로 전송됩니다.",
+        "키를 보호하려면 HTTPS를 사용하세요. 알림, 홈 화면에 추가, Face ID나 지문 잠금에도 HTTPS가 필요합니다.",
       ],
       after: `[서버에서 릴레이 직접 운영하기](${GUIDE}/self-hosted-relay.md)부터 시작하세요.`,
     },
@@ -73,7 +73,7 @@ export default {
         { docs: "SSH로 접속하는 헤드리스 서버의 Claude Code를 휴대폰에서 쓸 수 있나요?" },
         { docs: "Afar를 쓰려면 VPN이나 포트 개방, 개인 서버가 필요한가요?" },
         { q: "systemd가 없는 서버에서도 되나요?", a: "네. 이때는 설정 스크립트가 백그라운드 Claude Code를 직접 시작하고 사용자의 crontab에 `@reboot` 항목을 추가합니다. 스크립트는 apt로만 패키지를 설치하므로 다른 Linux 배포판에서는 `curl`과 `tmux`를 먼저 설치하세요." },
-        { q: "다른 사람이 페어링 링크를 열면 어떻게 되나요?", a: "링크를 처음 연 브라우저가 페어링되어 그 서버의 Claude Code를 쓸 수 있게 됩니다. 그러니 링크는 개인 메시지로만 보내세요. 링크는 10분 동안 한 번만 쓸 수 있습니다. 링크로 페어링할 때마다 서버 로그에 기록되고 이미 페어링된 기기에도 표시됩니다. 기기는 언제든 제거할 수 있습니다." },
+        { q: "다른 사람이 페어링 링크를 열면 어떻게 되나요?", a: "링크를 열기만 하면 페어링되지 않습니다. 만료 전에 **이 브라우저 페어링**을 먼저 누른 사람이 서버의 Claude Code를 사용할 수 있습니다. 링크는 개인 메시지로만 보내세요. 모르는 기기는 삭제하세요." },
         { docs: "휴대폰 연결이 끊기면 Claude Code 세션은 어떻게 되나요?" },
       ],
     },

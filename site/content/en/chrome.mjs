@@ -6,9 +6,9 @@ const GUIDE = "https://github.com/nk-batman21/afar/blob/main/docs";
 
 export default {
   path: "/claude-in-chrome-alternative/",
-  updated: "2026-12-14",
-  title: "Claude in Chrome alternative for Claude Code | Afar",
-  description: "Let Claude Code use your own Chrome profile with no account in the extension. Afar next to Claude in Chrome: sign-in, setup, browsers and permissions.",
+  updated: "2026-12-15",
+  title: "Use your existing Chrome profile | Afar for Claude Code",
+  description: "Use the Chrome profile where you’re already signed in. Compare Afar Browser Link and Claude in Chrome, including setup, tab access and when you take over.",
   sections: [
     {
       type: "hero",
@@ -77,7 +77,7 @@ export default {
       title: "You can see it and stop it",
       body: "The extension's popup lists Claude's tab group for each session and has one button that stops Claude in this browser. On a tab you opened yourself, pick a session and click once to hand it over.",
       list: [
-        "Claude closes your own tabs only when you ask, and never moves them.",
+        "Claude is instructed to leave your tabs in place and close them only on request.",
         "Type in a tab it is using and it waits until you hand the tab back.",
         "Deny rules in Claude Code's settings also apply to Afar's browser tools.",
       ],
@@ -90,7 +90,7 @@ export default {
         { docs: "Is there an alternative to Claude in Chrome that needs no extra login?" },
         { docs: "How do I let Claude Code use my real, signed-in Chrome?" },
         { docs: "Can I choose which Chrome profile Claude uses?" },
-        { docs: "Can several sessions use Chrome at the same time without mixing tabs?" },
+        { q: "Can several sessions use Chrome at the same time without mixing tabs?", a: "Each session has its own tab group. Claude is instructed to leave your tabs in place and close them only on request." },
         { docs: "Does it work in Microsoft Edge or Brave?" },
         { docs: "Can I stop Claude from doing something risky in my browser?" },
       ],

@@ -6,14 +6,14 @@ const ISSUES = "https://github.com/nk-batman21/afar/issues";
 
 export default {
   path: "/fr/claude-code-a-distance-avec-une-cle-api/",
-  updated: "2026-12-14",
-  title: "Contrôler Claude Code à distance avec une clé API | Afar",
-  description: "Claude Code avec une clé API ou votre ANTHROPIC_BASE_URL, suivi depuis le téléphone. Ce qui exige ou non une connexion à claude.ai, et ce qui a été testé.",
+  updated: "2026-12-15",
+  title: "Contrôle à distance avec une clé API | Afar for Claude Code",
+  description: "Pilotez Claude Code depuis un téléphone avec une clé API ou une URL de base personnalisée. Découvrez les actions testées sous Linux avec un serveur local.",
   sections: [
     {
       type: "hero",
       title: "Contrôler Claude Code depuis son téléphone avec une clé API",
-      lead: "Afar s’exécute dans Claude Code et ne touche pas à sa connexion. Il fonctionne donc aussi avec une clé API ou votre propre URL de base.",
+      lead: "Afar utilise votre session Claude Code. La clé API et l’URL de base personnalisée ont été testées sous Linux avec un serveur de test local.",
       visual: { kind: "shell", command: "export ANTHROPIC_API_KEY=...\nclaude\n/afar", phone: "approve" },
     },
     {
@@ -40,7 +40,7 @@ export default {
       title: "Ce qui a été testé",
       list: [
         "**Une clé API ou votre propre URL de base :** testées le 14 décembre 2026 avec Claude Code 2.1.346 sous Linux, avec `ANTHROPIC_API_KEY` et avec `ANTHROPIC_AUTH_TOKEN`. `ANTHROPIC_BASE_URL` pointait vers un serveur de test, pas vers un vrai fournisseur. Dans un navigateur de la taille d’un téléphone, tout a fonctionné : l’association, la lecture d’une session, l’envoi d’un message, et l’approbation ou le refus d’une commande.",
-        `**Amazon Bedrock, Agent Platform de Google Cloud et Microsoft Foundry :** pas encore testés. Afar ne communique jamais avec le fournisseur du modèle, il devrait donc fonctionner de la même façon. Si ce n’est pas le cas, merci d’[ouvrir un ticket](${ISSUES}).`,
+        `**Amazon Bedrock, Agent Platform de Google Cloud et Microsoft Foundry :** Pas encore testés. En cas de problème, [ouvrez un ticket](${ISSUES}).`,
         "**Chrome :** la liaison d’Afar avec votre Chrome n’utilise pas de compte non plus. Il faut Claude Code 2.1.328 ou une version ultérieure et l’extension Afar Browser Link ([comment ça marche](page:chrome)).",
       ],
     },
@@ -61,7 +61,7 @@ export default {
       type: "faq",
       items: [
         { docs: "Faut-il un abonnement Claude particulier pour utiliser Afar ? Une clé API suffit-elle ?" },
-        { docs: "Existe-t-il une alternative à Remote Control de Claude Code ?" },
+        { docs: "Combien ça coûte ?" },
         { q: "Ma passerelle voit-elle quelque chose d’Afar ?", a: "Uniquement les requêtes que Claude Code envoie lui-même. Les échanges entre votre téléphone et votre ordinateur passent par le relais de votre choix, chiffrés de bout en bout, et jamais par le fournisseur du modèle." },
         { docs: "Ai-je besoin d’un VPN, d’ouvrir des ports ou de disposer de mon propre serveur ?" },
         { docs: "Existe-t-il une alternative à Claude in Chrome sans connexion supplémentaire ?" },

@@ -1,0 +1,67 @@
+{
+  "title": "Afar for Claude Code",
+  "summary": "Afar for Claude Code: an open-source Claude Code plugin for remote control from your phone and automation in your own signed-in Chrome.",
+  "sections": [
+    {
+      "title": "Getting started",
+      "page": "home",
+      "facts": [
+        "Afar 0.1.5 requires Claude Code 2.1.287 or newer.",
+        "Scan the QR code in /afar, then enter the phone’s six digits on the computer. The paired browser needs no Afar account or Claude login.",
+        "Afar is free and MIT licensed. Usage of Claude Code still follows the account or provider used in the session."
+      ]
+    },
+    {
+      "title": "Phone controls",
+      "page": "phone",
+      "facts": [
+        "The phone displays streaming replies, tool steps, edits as diffs, checklists, background tasks and changed files.",
+        "A paired phone can approve or refuse a pending tool request. A decision already settled at the computer ignores a later phone answer.",
+        "On a running terminal session the phone can switch to Plan mode. Other running-terminal permission modes have no supported mod call in the builds studied.",
+        "Notifications can report a decision or finished turn when enabled. The documented iPhone setup needs HTTPS and a paired Home Screen app on iOS 16.4 or later."
+      ]
+    },
+    {
+      "title": "Signed-in Chrome",
+      "page": "chrome",
+      "facts": [
+        "Chrome control needs Claude Code 2.1.328 or newer and Afar Browser Link loaded in the Chrome profile you want to use.",
+        "The extension connects to the helper on the same computer. It uses the sites already signed in to that Chrome profile, with no extension account or cloud browser bridge.",
+        "Careful mode is optional and off by default. When enabled for a profile it asks about new sites and sensitive actions, and blocks input into recognized password, one-time-code and card fields.",
+        "Google Chrome is the documented tested browser. The helper registers for Edge and Brave, but those browsers have not been tested."
+      ]
+    },
+    {
+      "title": "API key and custom base URL",
+      "page": "api-key",
+      "facts": [
+        "On 14 December 2026 the project reported pairing, reading a session, sending a prompt, and approving or refusing a command from a phone-sized browser on Linux with Claude Code 2.1.346. ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN were tested against a local test server via ANTHROPIC_BASE_URL.",
+        "A live Anthropic API endpoint, production gateways, Amazon Bedrock, Google Vertex AI or Agent Platform, and Microsoft Foundry were outside the documented API-key test."
+      ]
+    },
+    {
+      "title": "A session on a server",
+      "page": "server",
+      "facts": [
+        "Afar can run in a Claude Code terminal on an SSH server. Start the session inside tmux to keep it running after disconnecting SSH; the server must stay awake.",
+        "Relay choices include Tailscale Funnel on your computer, your own Cloudflare relay, and a reachable server you operate. The shared relay is experimental."
+      ]
+    },
+    {
+      "title": "Separate Claude Code accounts",
+      "page": "accounts",
+      "facts": [
+        "Each Claude Code account can have its own profile folder, settings, conversations and sign-in. Add and sign in on the computer, then choose an available account when starting a terminal session from the phone.",
+        "Moving a transcript checks the copy and retains a backup; leaving an organization asks for confirmation. The phone also offers Continue on another account."
+      ]
+    },
+    {
+      "title": "Pairing and privacy",
+      "page": "remote-control",
+      "facts": [
+        "Session content, including prompts, output, file names and titles, is encrypted end to end between paired endpoints. The relay can see IP addresses, timing, sizes and device relationships.",
+        "The encrypted offline mailbox retains most queued messages up to one day and an unanswered decision up to one week. Reads and per-computer caps also constrain retention."
+      ]
+    }
+  ]
+}
