@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | Windows | `winget install --id Tailscale.Tailscale -e`（[Windows 上的 Tailscale](https://tailscale.com/kb/1022/install-windows)） | 点击任务栏上的 Tailscale 图标，选择 **Log in**，在浏览器中登录 |
 | macOS | `brew install tailscale && sudo brew services start tailscale`（[Tailscale 的 Homebrew 安装方式](https://github.com/tailscale/tailscale/wiki/Tailscaled-on-macOS)） | 运行 `sudo tailscale up --operator=$USER`，在打开的浏览器中登录 |
-| Linux | `curl -fsSL https://tailscale.com/install.sh \| sh`（[Linux 上的 Tailscale](https://tailscale.com/kb/1031/install-linux)） | 运行 `sudo tailscale up --operator=$USER`，在打开的浏览器中登录 |
+| Linux | `curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh`（[Linux 上的 Tailscale](https://tailscale.com/kb/1031/install-linux)） | 运行 `sudo tailscale up --operator=$USER`，在打开的浏览器中登录 |
 
 在 Mac 上，根据 Tailscale 的[版本对照表](https://tailscale.com/kb/1065/macos-variants)，支持 Funnel 的是通过 Homebrew 安装的开源 `tailscaled`。App Store 版和独立应用没有列为支持。Tailscale 表示开源版本经过的测试较少。如果你已有 Tailscale 应用且 Funnel 可用，Afar 会直接使用。`--operator=$USER` 让当前用户无需 `sudo` 即可公开端口（[CLI 参考](https://tailscale.com/kb/1080/cli)）。
 

@@ -22,7 +22,7 @@ Tailscale アプリがなくても、Afar 内蔵の Tailscale ノードでリレ
 | --- | --- | --- |
 | Windows | `winget install --id Tailscale.Tailscale -e`（[Windows 版 Tailscale](https://tailscale.com/kb/1022/install-windows)） | タスクバーの Tailscale アイコンで **Log in** を選び、ブラウザーでサインイン |
 | macOS | `brew install tailscale && sudo brew services start tailscale`（[Homebrew を使う手順](https://github.com/tailscale/tailscale/wiki/Tailscaled-on-macOS)） | `sudo tailscale up --operator=$USER` を実行し、開いたブラウザーでサインイン |
-| Linux | `curl -fsSL https://tailscale.com/install.sh \| sh`（[Linux 版 Tailscale](https://tailscale.com/kb/1031/install-linux)） | `sudo tailscale up --operator=$USER` を実行し、開いたブラウザーでサインイン |
+| Linux | `curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh`（[Linux 版 Tailscale](https://tailscale.com/kb/1031/install-linux)） | `sudo tailscale up --operator=$USER` を実行し、開いたブラウザーでサインイン |
 
 Mac では Tailscale の[配布形態の比較表](https://tailscale.com/kb/1065/macos-variants)で、Homebrew がインストールするオープンソース版 `tailscaled` のみが Funnel 対応とされています。App Store 版とスタンドアロン版には記載がなく、Tailscale はオープンソース版のテスト範囲が他より狭いと説明しています。すでにお使いの Tailscale アプリで Funnel が動く場合は、そのまま利用できます。`--operator=$USER` を指定すると、利用者自身が `sudo` なしでポートを公開できます（[CLI リファレンス](https://tailscale.com/kb/1080/cli)）。
 

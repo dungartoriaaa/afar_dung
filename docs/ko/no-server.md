@@ -22,7 +22,7 @@ Tailscale 앱이 없어도 Afar에 내장된 Tailscale 노드로 릴레이를 �
 | --- | --- | --- |
 | Windows | `winget install --id Tailscale.Tailscale -e`([Windows용 Tailscale](https://tailscale.com/kb/1022/install-windows)) | 작업 표시줄의 Tailscale 아이콘에서 **Log in**을 선택하고 브라우저에서 로그인합니다. |
 | macOS | `brew install tailscale && sudo brew services start tailscale`([Homebrew 설치 방법](https://github.com/tailscale/tailscale/wiki/Tailscaled-on-macOS)) | `sudo tailscale up --operator=$USER`를 실행하고 열린 브라우저에서 로그인합니다. |
-| Linux | `curl -fsSL https://tailscale.com/install.sh \| sh`([Linux용 Tailscale](https://tailscale.com/kb/1031/install-linux)) | `sudo tailscale up --operator=$USER`를 실행하고 열린 브라우저에서 로그인합니다. |
+| Linux | `curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh`([Linux용 Tailscale](https://tailscale.com/kb/1031/install-linux)) | `sudo tailscale up --operator=$USER`를 실행하고 열린 브라우저에서 로그인합니다. |
 
 Mac의 경우 Tailscale의 [버전별 기능표](https://tailscale.com/kb/1065/macos-variants)에는 Homebrew로 설치하는 오픈 소스 `tailscaled`만 Funnel을 지원한다고 나옵니다. App Store판이나 독립 실행 앱은 여기에 포함되지 않으며, Tailscale은 오픈 소스판에 대한 테스트가 상대적으로 적다고 안내합니다. 이미 Tailscale 앱에서 Funnel이 작동한다면 Afar는 그대로 사용합니다. `--operator=$USER`는 현재 사용자가 `sudo` 없이 포트를 공개할 수 있게 합니다([CLI 문서](https://tailscale.com/kb/1080/cli)).
 

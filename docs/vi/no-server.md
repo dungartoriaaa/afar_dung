@@ -22,7 +22,7 @@ Nếu chưa có app Tailscale, Afar có thể dùng nút Tailscale tích hợp �
 | --- | --- | --- |
 | Windows | `winget install --id Tailscale.Tailscale -e` ([Tailscale cho Windows](https://tailscale.com/kb/1022/install-windows)) | Bấm biểu tượng Tailscale trên thanh tác vụ, chọn **Log in** rồi đăng nhập trong trình duyệt |
 | macOS | `brew install tailscale && sudo brew services start tailscale` ([cài qua Homebrew](https://github.com/tailscale/tailscale/wiki/Tailscaled-on-macOS)) | Chạy `sudo tailscale up --operator=$USER` rồi đăng nhập trong trình duyệt vừa mở |
-| Linux | `curl -fsSL https://tailscale.com/install.sh \| sh` ([Tailscale cho Linux](https://tailscale.com/kb/1031/install-linux)) | Chạy `sudo tailscale up --operator=$USER` rồi đăng nhập trong trình duyệt vừa mở |
+| Linux | `curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh` ([Tailscale cho Linux](https://tailscale.com/kb/1031/install-linux)) | Chạy `sudo tailscale up --operator=$USER` rồi đăng nhập trong trình duyệt vừa mở |
 
 Trong [bảng so sánh các bản macOS](https://tailscale.com/kb/1065/macos-variants), Tailscale chỉ ghi hỗ trợ Funnel cho `tailscaled` mã nguồn mở cài qua Homebrew. Bản App Store và app độc lập không được liệt kê cho tính năng này. Theo Tailscale, bản mã nguồn mở cũng ít được kiểm thử hơn. Nếu app Tailscale hiện tại trên Mac của bạn đã dùng được Funnel, Afar sẽ dùng ngay bản đó. Tùy chọn `--operator=$USER` cho phép tài khoản của bạn mở cổng qua Tailscale mà không cần `sudo` ([tài liệu CLI](https://tailscale.com/kb/1080/cli)).
 

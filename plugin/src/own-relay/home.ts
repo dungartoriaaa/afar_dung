@@ -41,7 +41,8 @@ export const INSTALL: Record<Os, string> = {
   windows: 'winget install --id Tailscale.Tailscale -e',
   // Tailscale lists Funnel for the open-source tailscaled on macOS, not the App Store or standalone app.
   mac: 'brew install tailscale && sudo brew services start tailscale',
-  linux: 'curl -fsSL https://tailscale.com/install.sh | sh',
+  // Saved, then run: the person can read Tailscale's script first, and nothing is piped into a shell.
+  linux: 'curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh',
 }
 
 /** Then the sign-in, once; the operator lets this user publish a port without sudo. */

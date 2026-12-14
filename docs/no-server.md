@@ -22,7 +22,7 @@ No Tailscale app? Afar can publish the relay with a Tailscale node built into it
 | --- | --- | --- |
 | Windows | `winget install --id Tailscale.Tailscale -e` ([Tailscale on Windows](https://tailscale.com/kb/1022/install-windows)) | Click the Tailscale icon in the taskbar, choose **Log in**, sign in in the browser |
 | macOS | `brew install tailscale && sudo brew services start tailscale` ([Tailscale's Homebrew route](https://github.com/tailscale/tailscale/wiki/Tailscaled-on-macOS)) | `sudo tailscale up --operator=$USER`, sign in in the browser it opens |
-| Linux | `curl -fsSL https://tailscale.com/install.sh \| sh` ([Tailscale on Linux](https://tailscale.com/kb/1031/install-linux)) | `sudo tailscale up --operator=$USER`, sign in in the browser it opens |
+| Linux | `curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh` ([Tailscale on Linux](https://tailscale.com/kb/1031/install-linux)) | `sudo tailscale up --operator=$USER`, sign in in the browser it opens |
 
 On a Mac, Tailscale's [variants table](https://tailscale.com/kb/1065/macos-variants) lists Funnel only for the open-source `tailscaled` that Homebrew installs, not the App Store or standalone app; Tailscale calls that variant less tested. If you already use the Tailscale app and its Funnel works, Afar uses it as it is. `--operator=$USER` lets your user publish a port without `sudo` ([CLI reference](https://tailscale.com/kb/1080/cli)).
 

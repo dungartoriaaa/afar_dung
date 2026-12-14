@@ -22,7 +22,7 @@ Qué necesitas:
 | --- | --- | --- |
 | Windows | `winget install --id Tailscale.Tailscale -e` ([Tailscale en Windows](https://tailscale.com/kb/1022/install-windows)) | Haz clic en el icono de Tailscale de la barra de tareas, elige **Log in** e inicia sesión en el navegador. |
 | macOS | `brew install tailscale && sudo brew services start tailscale` ([Tailscale con Homebrew](https://github.com/tailscale/tailscale/wiki/Tailscaled-on-macOS)) | Ejecuta `sudo tailscale up --operator=$USER` e inicia sesión en el navegador que se abre. |
-| Linux | `curl -fsSL https://tailscale.com/install.sh \| sh` ([Tailscale en Linux](https://tailscale.com/kb/1031/install-linux)) | Ejecuta `sudo tailscale up --operator=$USER` e inicia sesión en el navegador que se abre. |
+| Linux | `curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh` ([Tailscale en Linux](https://tailscale.com/kb/1031/install-linux)) | Ejecuta `sudo tailscale up --operator=$USER` e inicia sesión en el navegador que se abre. |
 
 En Mac, la [tabla de variantes de Tailscale](https://tailscale.com/kb/1065/macos-variants) solo indica que Funnel es compatible con `tailscaled`, la versión de código abierto que instala Homebrew. No incluye la app del App Store ni la independiente. Tailscale advierte que esa variante ha pasado menos pruebas. Si ya usas la app de Tailscale y Funnel funciona, Afar la aprovecha tal cual. Con `--operator=$USER` tu usuario puede publicar un puerto sin `sudo` ([referencia de la CLI](https://tailscale.com/kb/1080/cli)).
 

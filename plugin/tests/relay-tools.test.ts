@@ -119,11 +119,11 @@ test('relay_setup_here: a deny rule refuses it before anything runs; otherwise i
 test('relay_setup_here without Tailscale answers the one install command with its page, asks nothing, and Afar waits for it', async () => {
   const c = await claude({ run: argv => argv[0] === 'uname' ? { exitCode: 0, stdout: 'Linux\n', stderr: '' } : undefined })
   const text = (await c.call('relay_setup_here')).result!
-  expect(text).toContain('Install Tailscale (curl -fsSL https://tailscale.com/install.sh | sh)')
+  expect(text).toContain('Install Tailscale (curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh)')
   expect(text).toContain('Page: https://tailscale.com/download/linux')
   expect(text).toContain('Afar keeps waiting up to 15 minutes')
   expect(c.asked).toEqual([])
-  expect(c.logs[0]).toContain('curl -fsSL https://tailscale.com/install.sh | sh')
+  expect(c.logs[0]).toContain('curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh')
 })
 
 test('where nobody can answer, the tools that change the relay refuse before asking or running anything', async () => {

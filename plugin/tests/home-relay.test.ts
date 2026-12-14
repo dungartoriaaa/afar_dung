@@ -365,7 +365,7 @@ test('without Tailscale each OS gets its one install step with its page, and Afa
     if (key === 'windows') expect(m.runs.some(run => run.argv[0] === 'C:\\Program Files\\Tailscale\\tailscale.exe')).toBe(true)
   }
   expect(INSTALL).toEqual({ windows: 'winget install --id Tailscale.Tailscale -e', mac: 'brew install tailscale && sudo brew services start tailscale',
-    linux: 'curl -fsSL https://tailscale.com/install.sh | sh' })
+    linux: 'curl -fsSL https://tailscale.com/install.sh -o tailscale-install.sh && sh tailscale-install.sh' })
   expect(installStep('windows').text).toBe('Install Tailscale (winget install --id Tailscale.Tailscale -e), then open Tailscale from its ' +
     'taskbar icon or the Start menu, and sign in or connect. Afar goes on by itself once Tailscale is connected.')
 })
