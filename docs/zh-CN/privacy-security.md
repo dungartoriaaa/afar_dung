@@ -53,6 +53,8 @@ Afar 从不读取、发送或代理 OAuth 令牌或 API 密钥，也不会自行
 | afar-net，Afar 内置的 Tailscale 节点 | 只在你为无服务器 relay 选择它时 | 同一发布，有单独固定的 SHA-256 |
 | Wrangler 4.164.0 | 只在你把自己的 relay 部署到 Cloudflare 时 | 就是这个版本，通过 `npx --ignore-scripts` 运行，不会执行任何包的安装脚本 |
 
+Afar 还会每天一次，以及在你打开 `/afar` 时，从 GitHub 上的本仓库读取最新版本号，以便有更新时告诉你。这个请求不包含任何关于你或你的会话的信息。
+
 Afar 不会自行安装 Tailscale、Node 或 Claude Code。缺少时，它只显示厂商官方的安装命令（例如 Linux 上 Tailscale 的脚本），由你决定是否运行。
 
 ## 延伸阅读

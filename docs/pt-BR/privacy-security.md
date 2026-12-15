@@ -53,6 +53,8 @@ Ao instalar o plugin, o Claude Code baixa este repositório do GitHub, como qual
 | afar-net, o nó do Tailscale embutido no Afar | Só quando você o escolhe para um relay sem servidor | O mesmo release, com SHA-256 fixado próprio |
 | Wrangler 4.164.0 | Só quando você publica seu próprio relay na Cloudflare | Exatamente essa versão, via `npx --ignore-scripts`, então nenhum script de instalação de pacote roda |
 
+Uma vez por dia, e quando você abre `/afar`, ele também lê no GitHub o número da versão mais recente neste repositório, para avisar quando houver atualização. O pedido não leva nada sobre você nem sobre suas sessões.
+
 O Afar nunca instala Tailscale, Node ou Claude Code por conta própria. Quando falta algum, ele mostra o comando de instalação oficial do fornecedor, como o script do Tailscale no Linux, para você decidir se roda.
 
 ## Saiba mais

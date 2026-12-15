@@ -4,7 +4,7 @@ Afar has four parts that talk through one encrypted protocol.
 
 | Path | What it is |
 | --- | --- |
-| [`plugin/`](../../plugin/README.md) | The Claude Code mod. Its hooks module runs inside every session: the `/afar` pane, pairing, mirroring sessions, answering decisions |
+| [`plugin/`](plugin.md) | The Claude Code mod. Its hooks module runs inside every session: the `/afar` pane, pairing, mirroring sessions, answering decisions |
 | [`web/`](../../web/README.md) | The phone and browser app (SolidJS, installable web app), with a demo mode at `/?demo` |
 | [`relay/`](../../relay/README.md) | The TypeScript relay for Cloudflare Workers and the Docker image |
 | [`core/`](../../core/) | `afar-core`, the native helper in Rust: the relay you run yourself (`relay serve`), the Chrome native host, the local dashboard |

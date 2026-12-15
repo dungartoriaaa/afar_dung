@@ -1,5 +1,6 @@
 {
   "name": "afar",
+  "displayName": "Afar",
   "version": "0.1.6",
   "description": "Control your Claude Code sessions from your phone and let Claude work in your real, signed-in Chrome. End-to-end encrypted, no new logins on the phone or in Chrome.",
   "author": {
@@ -8,6 +9,10 @@
   "homepage": "https://github.com/nk-batman21/afar",
   "repository": "https://github.com/nk-batman21/afar",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/nk-batman21/afar/blob/main/docs/README.md",
+  "supportUrl": "https://github.com/nk-batman21/afar/issues",
+  "privacyPolicyUrl": "https://github.com/nk-batman21/afar/blob/main/PRIVACY.md",
   "keywords": [
     "remote-control",
     "phone",
@@ -24,6 +29,23 @@
   ],
   "engines": {
     "claude-code": ">=2.1.287"
+  },
+  "network": {
+    "hosts": [
+      "raw.githubusercontent.com",
+      "github.com",
+      "release-assets.githubusercontent.com",
+      "afar-relay.afarhq.workers.dev",
+      "stun.l.google.com",
+      "fcm.googleapis.com",
+      "*.push.apple.com",
+      "*.push.services.mozilla.com",
+      "*.notify.windows.com",
+      "*.tailscale.com",
+      "*.ts.net",
+      "registry.npmjs.org",
+      "*.cloudflare.com"
+    ]
   },
   "types": "./types/index.d.ts"
 }

@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 2026-12-08.
+Last updated: 2026-12-15.
 
 This policy covers Afar: the plugin for Claude Code, Afar's helper program (`afar-core`), the Afar Browser Link extension for Chrome and Edge, the phone app at `https://afar-app.afarhq.workers.dev` and the public relay at `https://afar-relay.afarhq.workers.dev`. Afar is a free, open-source project (MIT license), not a company. It is not made, sponsored or endorsed by Anthropic.
 
@@ -35,7 +35,18 @@ The helper runs on your computer. When you connect a browser profile, the browse
 - writes them, with a random token and a local port number, to a file in Afar's folder inside your user profile (owner-only on macOS and Linux), and deletes the file when it exits;
 - listens only on `127.0.0.1`, answers only requests that carry that token, and refuses requests that come from web pages.
 
-`/afar chrome connect` downloads the helper from this project's GitHub releases over HTTPS and checks its SHA-256 against the value pinned in the plugin before running it. GitHub sees that download as it sees any other.
+The plugin downloads the helper from this project's GitHub releases over HTTPS the first time it needs it, for Chrome, the direct link to your phone, the dashboard or a relay on this computer, and checks its SHA-256 against the value pinned in the plugin before running it. GitHub sees that download as it sees any other.
+
+## The plugin on your computer
+
+The plugin runs inside Claude Code on your computer. It reads:
+
+- the conversation of your Claude Code sessions, the session files Claude Code keeps on the computer and the project files a session shows, so that the devices you paired can show them;
+- the email and organization Claude Code recorded for each of your accounts, to label them. It never reads the sign-in itself.
+
+It keeps its keys, the list of paired devices and its settings in Claude Code's plugin storage on the computer.
+
+Once a day, and when you open `/afar`, it reads Afar's latest version number from this repository on `raw.githubusercontent.com`. The request carries nothing about you or your sessions; GitHub sees your IP address, as with any web request.
 
 ## Claude Code and your model provider
 
@@ -45,7 +56,8 @@ What Claude reads through Afar (page text, screenshots, tab titles and addresses
 
 If you pair a phone, your sessions are mirrored to it end-to-end encrypted: messages are encrypted on one device and decrypted only on the other.
 
-- **The relay** forwards the encrypted messages and keeps the routing details it needs: which computer and phone a message is for, its sequence number and time, sizes, your IP address while a request is in flight, a SHA-256 of the time window and your IP address to limit pairing attempts (deleted when the window ends), and a hash of each device's relay token. Waiting messages are deleted once read or after 24 hours. The full list is in [SECURITY.md](SECURITY.md#what-each-part-sees). Request logging is turned off for the relay and the app (`observability` in their `wrangler.toml`). Cloudflare, which runs them, handles IP addresses and traffic under its own privacy policy. You can run your own relay instead.
+- **The relay** forwards the encrypted messages and keeps the routing details it needs: which computer and phone a message is for, its sequence number and time, sizes, your IP address while a request is in flight, a SHA-256 of the time window and your IP address to limit pairing attempts (deleted when the window ends), and a hash of each device's relay token. Waiting messages are deleted once read or after 24 hours, a waiting decision and its answer after a week. The full list is in [SECURITY.md](SECURITY.md#what-each-part-sees). Request logging is turned off for the relay and the app (`observability` in their `wrangler.toml`). Cloudflare, which runs them, handles IP addresses and traffic under its own privacy policy. You can run your own relay instead.
+- **The direct link.** When the network allows, the phone and the computer connect to each other directly, still end-to-end encrypted. For that, each asks a public STUN server (`stun.cloudflare.com`, or Google's `stun.l.google.com`) for its own public IP address, and the two learn each other's IP addresses. The STUN server sees that address and nothing else. You can turn the direct link off ([how](docs/direct-link.md)).
 - **Notifications** go from your computer straight to your phone's push service (Apple's, Google's or Mozilla's), encrypted. The push service sees the encrypted notification, its size and timing.
 - **The phone app** is static files. Its keys stay in your phone's browser. It contains no analytics and loads no code, fonts or images from other sites; the only other address it talks to is the relay.
 

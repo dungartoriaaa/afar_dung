@@ -53,6 +53,8 @@ Activez le verrouillage de l’app. Après cinq minutes d’absence, Afar vous d
 | afar-net, le nœud Tailscale intégré à Afar | Seulement si vous le choisissez pour un relais sans serveur | La même release, avec son propre SHA-256 fixé |
 | Wrangler 4.164.0 | Seulement si vous déployez votre propre relais sur Cloudflare | Cette version exacte, via `npx --ignore-scripts`, donc aucun script d'installation de paquet ne s'exécute |
 
+Une fois par jour, et quand vous ouvrez `/afar`, Afar lit aussi sur GitHub le numéro de la dernière version dans ce dépôt, pour vous signaler une mise à jour. La requête ne contient rien sur vous ni sur vos sessions.
+
 Afar n'installe jamais Tailscale, Node ou Claude Code lui-même. S'il en manque un, il affiche la commande d'installation officielle de l'éditeur, comme le script de Tailscale sous Linux, et c'est vous qui décidez de la lancer.
 
 ## Pour en savoir plus

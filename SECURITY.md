@@ -10,7 +10,7 @@ Please report a vulnerability privately with **Report a vulnerability** on this 
 
 - Routing fields of each envelope: the room (one per computer, 128 random bits), sender, recipient and sequence number, and when it was sent. A decision (an approval request or its answer) carries a plain `k: "d"` mark so the queue drops it last when full.
 - Message sizes and timing, and your IP address while a request is in flight. To limit pairing attempts, new rooms and TURN credentials per address (an IPv6 address counts by its /64), it keeps a SHA-256 of the time window and your IP address, deleted when the window ends: a minute, or an hour for new rooms.
-- For each paired phone and the computer: an id and a hash of its relay token. Queued envelopes are deleted once read or after 24 hours. Pairing tickets expire after 3 minutes (the relay refuses one set to last over 5, which allows for a computer clock running fast), and the computer's sealed pairing reply stays readable until then.
+- For each paired phone and the computer: an id and a hash of its relay token. Queued envelopes are deleted once read or after 24 hours, decisions after a week. Pairing tickets expire after 3 minutes (the relay refuses one set to last over 5, which allows for a computer clock running fast), and the computer's sealed pairing reply stays readable until then.
 
 A relay that misbehaves can delay or drop messages and learn the metadata above. It cannot read or forge them: each phone has its own key with the computer, and every message is authenticated and checked against replay.
 

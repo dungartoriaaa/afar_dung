@@ -53,6 +53,8 @@ Bei der Installation holt Claude Code dieses Repository von GitHub, wie bei jede
 | afar-net, der in Afar eingebaute Tailscale-Knoten | Nur wenn du ihn für ein Relay ohne Server wählst | Dasselbe Release, mit eigener festgelegter SHA-256 |
 | Wrangler 4.164.0 | Nur wenn du dein eigenes Relay auf Cloudflare veröffentlichst | Genau diese Version über `npx --ignore-scripts`, sodass kein Installationsskript eines Pakets läuft |
 
+Einmal am Tag und wenn du `/afar` öffnest, liest Afar außerdem die neueste Versionsnummer aus diesem Repository auf GitHub, um dich auf ein Update hinzuweisen. Die Anfrage enthält nichts über dich oder deine Sitzungen.
+
 Afar installiert Tailscale, Node oder Claude Code nie selbst. Fehlt etwas, zeigt es den offiziellen Installationsbefehl des Anbieters, etwa das Tailscale-Skript unter Linux, und du entscheidest, ob du ihn ausführst.
 
 ## Weiterführende Informationen

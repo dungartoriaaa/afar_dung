@@ -53,6 +53,8 @@ Afar는 OAuth 토큰이나 API 키를 읽거나 보내거나 중계하지 않으
 | afar-net, Afar 내장 Tailscale 노드 | 서버 없는 relay에 이것을 고를 때만 | 같은 릴리스에서 받고, 고정된 SHA-256으로 따로 확인 |
 | Wrangler 4.164.0 | 직접 relay를 Cloudflare에 배포할 때만 | 정확히 이 버전을 `npx --ignore-scripts`로 실행하므로 패키지 설치 스크립트가 실행되지 않습니다 |
 
+또한 하루에 한 번, 그리고 `/afar`를 열 때 GitHub의 이 저장소에서 Afar의 최신 버전 번호를 읽어 업데이트가 있으면 알려 줍니다. 이 요청에는 사용자나 세션에 관한 정보가 들어가지 않습니다.
+
 Afar는 Tailscale, Node, Claude Code를 직접 설치하지 않습니다. 없을 때는 Linux의 Tailscale 스크립트 같은 제공사 공식 설치 명령을 보여 주고, 실행할지는 사용자가 정합니다.
 
 ## 더 알아보기

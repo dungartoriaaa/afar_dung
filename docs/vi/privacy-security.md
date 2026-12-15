@@ -53,6 +53,8 @@ Khi cài, Claude Code tải repo này từ GitHub như mọi plugin khác, khôn
 | afar-net, node Tailscale có sẵn của Afar | Chỉ khi bạn chọn nó cho relay không cần server | Cùng bản phát hành, có SHA-256 ghim riêng |
 | Wrangler 4.164.0 | Chỉ khi bạn tự triển khai relay lên Cloudflare | Đúng phiên bản đó, chạy qua `npx --ignore-scripts` nên không script cài đặt nào của package được chạy |
 
+Mỗi ngày một lần, và khi bạn mở `/afar`, Afar còn đọc số phiên bản mới nhất từ repo này trên GitHub để báo khi có bản mới. Yêu cầu đó không kèm thông tin gì về bạn hay các phiên của bạn.
+
 Afar không tự cài Tailscale, Node hay Claude Code. Khi thiếu, Afar chỉ hiện lệnh cài chính chủ của nhà cung cấp, ví dụ script của Tailscale trên Linux, để bạn tự chạy hoặc bỏ qua.
 
 ## Xem thêm
