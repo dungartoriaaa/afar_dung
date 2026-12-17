@@ -48,6 +48,8 @@ const runsOn = (s: Session) => ({ surface: s.surface, accountId: s.accountId, ..
 export interface ProjectGroup {
   /** Its path, or its display folder when the computer named no path. */
   key: string;
+  /** Its display folder as compared: the same before and after the computer names the path, so lists key their sections by it. */
+  row: string;
   name: string;
   folder: string;
   path?: string;
@@ -137,15 +139,18 @@ export const needsYou = (entries: readonly HomeEntry[]) => entries.filter(e => e
 
 export const recentEntries = (entries: readonly HomeEntry[]) => entries.slice(0, RECENT_COUNT);
 
+/** A folder only Windows writes: a drive's, a share's, or one under the home folder with a backslash. */
+const isWindowsFolder = (folder: string) => /^[a-z]:[\\/]|^\\\\|^~\\/i.test(folder);
+
 // Live rows may only have a display folder. History already reports the parent project.
 export function projectFolder(folder: string): string {
-  const windows = /^[a-z]:[\\/]|^\\\\|^~\\/i.test(folder);
-  return windows ? folder.replace(/[\\/]\.claude[\\/]worktrees[\\/][^\\/]+.*$/i, "")
+  return isWindowsFolder(folder) ? folder.replace(/[\\/]\.claude[\\/]worktrees[\\/][^\\/]+.*$/i, "")
     : folder.replace(/\/\.claude\/worktrees\/[^/]+.*$/, "");
 }
 
-function groupKey(folder: string): string {
-  return /^[a-z]:[\\/]|^\\\\|^~\\/i.test(folder)
+/** How a folder compares: Windows ignores case and takes either slash. `~/code` reads alike on every system, so `isWindows` says. */
+function groupKey(folder: string, isWindows: boolean): string {
+  return isWindowsFolder(folder) || (isWindows && folder.startsWith("~/"))
     ? folder.replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase() : folder;
 }
 
@@ -160,7 +165,7 @@ export function sidebarGroups(entries: readonly HomeEntry[], projects: readonly 
       continue;
     }
     if (!scratch) {
-      scratch = { key: "desktop:scratch", folder: scratchName, name: scratchName,
+      scratch = { key: "desktop:scratch", row: "desktop:scratch", folder: scratchName, name: scratchName,
         usedAt: g.usedAt, isHome: false, entries: [] };
       result.push(scratch);
     }
@@ -176,22 +181,24 @@ export function sidebarGroups(entries: readonly HomeEntry[], projects: readonly 
  * entry with no path joins the folder of the same display name.
  */
 export function projectGroups(entries: readonly HomeEntry[], projects: readonly Project[] = [], home?: Project): ProjectGroup[] {
+  const isWindows = [...(home ? [home] : []), ...projects, ...entries].some(p => isWindowsFolder(p.path ?? p.folder));
+  const keyOf = (folder: string) => groupKey(folder, isWindows);
   const pathOf = new Map<string, string>();
-  for (const e of entries) if (e.path) pathOf.set(groupKey(projectFolder(e.folder)), projectFolder(e.path));
-  for (const p of projects) pathOf.set(groupKey(projectFolder(p.folder)), projectFolder(p.path));
-  if (home) pathOf.set(groupKey(home.folder), home.path);
+  for (const e of entries) if (e.path) pathOf.set(keyOf(projectFolder(e.folder)), projectFolder(e.path));
+  for (const p of projects) pathOf.set(keyOf(projectFolder(p.folder)), projectFolder(p.path));
+  if (home) pathOf.set(keyOf(home.folder), home.path);
 
   const groups = new Map<string, ProjectGroup>();
   const groupOf = (rawFolder: string, rawPath?: string) => {
     const folder = projectFolder(rawFolder);
-    const path = rawPath ? projectFolder(rawPath) : pathOf.get(groupKey(folder));
-    const key = groupKey(path ?? folder);
+    const path = rawPath ? projectFolder(rawPath) : pathOf.get(keyOf(folder));
+    const key = keyOf(path ?? folder);
     let group = groups.get(key);
     if (!group) {
       // "~" is how the computer shows the home folder, should it not name it.
-      const isHome = folder === "~" || (home !== undefined && (key === groupKey(home.path) || groupKey(folder) === groupKey(home.folder)));
+      const isHome = folder === "~" || (home !== undefined && (key === keyOf(home.path) || keyOf(folder) === keyOf(home.folder)));
       // The home folder goes by its own name ("dev"), as the computer names it.
-      group = { key, name: isHome && home ? home.name : lastName(folder), folder, ...(path && { path }), usedAt: 0, isHome, entries: [] };
+      group = { key, row: keyOf(folder), name: isHome && home ? home.name : lastName(folder), folder, ...(path && { path }), usedAt: 0, isHome, entries: [] };
       groups.set(key, group);
     }
     return group;

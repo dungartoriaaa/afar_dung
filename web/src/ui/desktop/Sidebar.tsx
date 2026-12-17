@@ -265,7 +265,7 @@ export function Sidebar(props: { openId: string | undefined }) {
                 </ByKey>
               </section>
             </Show>
-            <ByKey each={sections()} key={g => g.key}>
+            <ByKey each={sections()} key={g => g.row}>
               {group => (
                 <section class="side-project">
                   <button class="side-project-head" aria-expanded={!isClosed(group().key)} title={group().folder} onClick={() => toggleProject(group().key)}>

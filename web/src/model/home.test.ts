@@ -96,6 +96,26 @@ describe("the home lists", () => {
     expect(projectGroups(homeEntries([session("x", "idle", "/A", 1), session("y", "idle", "/a", 2)], []))).toHaveLength(2);
   });
 
+  it("takes either slash and any case under the home folder of a Windows computer, and neither on others", () => {
+    const rows = homeEntries([session("bash", "idle", "~/Code/Shop", 9), session("desk", "idle", "~\\code\\shop\\.claude\\worktrees\\spare", 8)], []);
+    const shop = { path: "C:\\Users\\me\\Code\\Shop", folder: "~\\Code\\Shop", name: "Shop" };
+    expect(projectGroups(rows, [shop]).map(g => [g.name, g.path, g.entries.map(e => e.id)])).toEqual([["Shop", shop.path, ["bash", "desk"]]]);
+    // Before the project list arrives, the home folder's path says which system it is.
+    expect(projectGroups(rows, [], { path: "C:\\Users\\me", folder: "~", name: "me" })).toHaveLength(1);
+    const posix = homeEntries([session("a", "idle", "~/Code/Shop", 2), session("b", "idle", "~/code/shop", 1)], []);
+    expect(projectGroups(posix, [], home)).toHaveLength(2);
+  });
+
+  it("keeps a section's row key when the project list names its path", () => {
+    const rows = homeEntries([session("live", "idle", "~\\code\\SHOP", 9), session("tmp", "idle", "C:\\x\\scratch-workspaces\\a\\b\\scratch-1", 8)], []);
+    const listed = [{ path: "C:\\Users\\me\\Code\\Shop", folder: "~\\Code\\Shop", name: "Shop" }];
+    const before = sidebarGroups(rows, [], undefined, "Scratch sessions");
+    const after = sidebarGroups(rows, listed, undefined, "Scratch sessions");
+    expect(after.map(g => g.key)).not.toEqual(before.map(g => g.key));
+    expect(after.map(g => g.row)).toEqual(before.map(g => g.row));
+    expect(new Set(after.map(g => g.row)).size).toBe(2);
+  });
+
   it("combines only Desktop scratch workspaces in the sidebar", () => {
     const folder = "C:/Claude-Data/profile/scratch-workspaces/a/b/scratch-";
     const rows = homeEntries([session("a", "idle", folder + "1", 2), session("b", "idle", folder + "2", 3),
