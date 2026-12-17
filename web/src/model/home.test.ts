@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { homeEntries, matches, needsYou, projectGroups, recentEntries, searchGroups, sessionsKey, sharedNames, startTargets } from "./home";
+import { homeEntries, matches, needsYou, projectGroups, recentEntries, searchGroups, sessionsKey, sidebarGroups, sharedNames, startTargets } from "./home";
 import type { Conversation, Project, Session } from "./types";
 
 const conversation = (sessionId: string, title: string, folder: string, usedAt: number, more: Partial<Conversation> = {}): Conversation =>
@@ -84,6 +84,25 @@ describe("the home lists", () => {
   it("put the waiting sessions under Needs you and the five newest under Recent", () => {
     expect(needsYou(entries).map(e => e.id)).toEqual(["w"]);
     expect(recentEntries(entries).map(e => e.id)).toEqual(["w", "r", "s1", "s2", "s3"]);
+  });
+
+  it("groups live Claude worktrees with Windows history without changing launch paths or POSIX case", () => {
+    const root = "D:/Code/Shop";
+    const live = session("live", "idle", "d:\\code\\SHOP\\.claude\\worktrees\\spare-abc", 9);
+    const rows = homeEntries([live], [conversation("saved", "Saved", "d:/code/shop", 4, { path: "d:/code/shop/" })]);
+    const groups = projectGroups(rows, [{ folder: root, path: root, name: "Shop" }]);
+    expect(groups.map(g => [g.name, g.path, g.entries.length])).toEqual([["Shop", root, 2]]);
+    expect(rows.find(e => e.id === "live")?.folder).toBe(live.folder);
+    expect(projectGroups(homeEntries([session("x", "idle", "/A", 1), session("y", "idle", "/a", 2)], []))).toHaveLength(2);
+  });
+
+  it("combines only Desktop scratch workspaces in the sidebar", () => {
+    const folder = "C:/Claude-Data/profile/scratch-workspaces/a/b/scratch-";
+    const rows = homeEntries([session("a", "idle", folder + "1", 2), session("b", "idle", folder + "2", 3),
+      session("c", "idle", "C:/code/scratch-3", 1)], []);
+    const groups = sidebarGroups(rows, [], undefined, "Scratch sessions");
+    expect(groups.map(g => g.entries.map(e => e.id))).toEqual([["b", "a"], ["c"]]);
+    expect(groups[0]?.path).toBeUndefined();
   });
 
   it("group sessions under their folder, most recently used first, the home folder's too, with projects that have none yet", () => {

@@ -6,7 +6,7 @@ import { navigate, route } from "../../app/router";
 import { t } from "../../i18n";
 import { isUnread } from "../../model/desk";
 import type { MessageKey } from "../../i18n/en";
-import { homeEntries, matches, projectGroups, sessionsKey, type EntryState, type HomeEntry } from "../../model/home";
+import { homeEntries, matches, sidebarGroups, sessionsKey, type EntryState, type HomeEntry } from "../../model/home";
 import { cameLive, reachState } from "../../model/reach";
 import { ConnectionLine } from "../ConnectionLine";
 import { Icon } from "../Icon";
@@ -165,8 +165,8 @@ export function Sidebar(props: { openId: string | undefined }) {
   const split = createMemo(() => pinnedFirst(pressedEntries() ?? shown(), query().trim() ? [] : remote.pins()));
   const pinned = () => split().pinned;
   // Project sections, as desktop chat apps list them: closed ones stay closed while the app is open.
-  const sections = createMemo(() => projectGroups(split().rest.filter(e => matches(e, query())), remote.projects().projects, remote.projects().home)
-    .filter(g => g.entries.length > 0));
+  const sections = createMemo(() => sidebarGroups(split().rest.filter(e => matches(e, query())),
+    remote.projects().projects, remote.projects().home, t("desk.scratchSessions")));
   const isClosed = (key: string) => !query().trim() && closedProjects().has(key);
   const toggleProject = (key: string) => setClosedProjects(keys => {
     const next = new Set(keys);
@@ -265,7 +265,7 @@ export function Sidebar(props: { openId: string | undefined }) {
                 </ByKey>
               </section>
             </Show>
-            <ByKey each={sections()} key={g => g.folder}>
+            <ByKey each={sections()} key={g => g.key}>
               {group => (
                 <section class="side-project">
                   <button class="side-project-head" aria-expanded={!isClosed(group().key)} title={group().folder} onClick={() => toggleProject(group().key)}>

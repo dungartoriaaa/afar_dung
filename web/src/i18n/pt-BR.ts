@@ -52,6 +52,7 @@ export const ptBR: Record<MessageKey, string> = {
   "filter.searchIn": "Em {projects}",
   "filter.searchEverywhere": "Em todos os projetos",
   "filter.outside": "Fora dos projetos exibidos",
+  "desk.scratchSessions": "Sessões temporárias",
   "desk.sidebar": "Barra lateral de sessões",
   "desk.hideSidebar": "Ocultar barra lateral",
   "desk.showSidebar": "Mostrar barra lateral",

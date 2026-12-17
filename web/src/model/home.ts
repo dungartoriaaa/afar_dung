@@ -137,6 +137,39 @@ export const needsYou = (entries: readonly HomeEntry[]) => entries.filter(e => e
 
 export const recentEntries = (entries: readonly HomeEntry[]) => entries.slice(0, RECENT_COUNT);
 
+// Live rows may only have a display folder. History already reports the parent project.
+export function projectFolder(folder: string): string {
+  const windows = /^[a-z]:[\\/]|^\\\\|^~\\/i.test(folder);
+  return windows ? folder.replace(/[\\/]\.claude[\\/]worktrees[\\/][^\\/]+.*$/i, "")
+    : folder.replace(/\/\.claude\/worktrees\/[^/]+.*$/, "");
+}
+
+function groupKey(folder: string): string {
+  return /^[a-z]:[\\/]|^\\\\|^~\\/i.test(folder)
+    ? folder.replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase() : folder;
+}
+
+// Desktop scratch folders have no shared launch target. Only combine them in the sidebar.
+export function sidebarGroups(entries: readonly HomeEntry[], projects: readonly Project[], home: Project | undefined, scratchName: string): ProjectGroup[] {
+  const groups = projectGroups(entries, projects, home).filter(g => g.entries.length > 0);
+  const result: ProjectGroup[] = [];
+  let scratch: ProjectGroup | undefined;
+  for (const g of groups) {
+    if (!/[\\/]scratch-workspaces[\\/][^\\/]+[\\/][^\\/]+[\\/]scratch-[^\\/]+$/i.test(g.path ?? g.folder)) {
+      result.push(g);
+      continue;
+    }
+    if (!scratch) {
+      scratch = { key: "desktop:scratch", folder: scratchName, name: scratchName,
+        usedAt: g.usedAt, isHome: false, entries: [] };
+      result.push(scratch);
+    }
+    scratch.entries.push(...g.entries);
+  }
+  scratch?.entries.sort((a, b) => b.usedAt - a.usedAt);
+  return result;
+}
+
 /**
  * One group per project folder, most recently used first: the folders of the
  * entries, and the projects the computer offers even with no session yet. An
@@ -144,17 +177,19 @@ export const recentEntries = (entries: readonly HomeEntry[]) => entries.slice(0,
  */
 export function projectGroups(entries: readonly HomeEntry[], projects: readonly Project[] = [], home?: Project): ProjectGroup[] {
   const pathOf = new Map<string, string>();
-  for (const p of projects) pathOf.set(p.folder, p.path);
-  for (const e of entries) if (e.path) pathOf.set(e.folder, e.path);
-  if (home) pathOf.set(home.folder, home.path);
+  for (const e of entries) if (e.path) pathOf.set(groupKey(projectFolder(e.folder)), projectFolder(e.path));
+  for (const p of projects) pathOf.set(groupKey(projectFolder(p.folder)), projectFolder(p.path));
+  if (home) pathOf.set(groupKey(home.folder), home.path);
 
   const groups = new Map<string, ProjectGroup>();
-  const groupOf = (folder: string, path = pathOf.get(folder)) => {
-    const key = path ?? folder;
+  const groupOf = (rawFolder: string, rawPath?: string) => {
+    const folder = projectFolder(rawFolder);
+    const path = rawPath ? projectFolder(rawPath) : pathOf.get(groupKey(folder));
+    const key = groupKey(path ?? folder);
     let group = groups.get(key);
     if (!group) {
       // "~" is how the computer shows the home folder, should it not name it.
-      const isHome = folder === "~" || (home !== undefined && (path === home.path || folder === home.folder));
+      const isHome = folder === "~" || (home !== undefined && (key === groupKey(home.path) || groupKey(folder) === groupKey(home.folder)));
       // The home folder goes by its own name ("dev"), as the computer names it.
       group = { key, name: isHome && home ? home.name : lastName(folder), folder, ...(path && { path }), usedAt: 0, isHome, entries: [] };
       groups.set(key, group);

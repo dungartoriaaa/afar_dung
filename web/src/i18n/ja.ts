@@ -52,6 +52,7 @@ export const ja: Record<MessageKey, string> = {
   "filter.searchIn": "{projects} 内",
   "filter.searchEverywhere": "すべてのプロジェクト内",
   "filter.outside": "表示中のプロジェクトの外",
+  "desk.scratchSessions": "一時セッション",
   "desk.sidebar": "セッションのサイドバー",
   "desk.hideSidebar": "サイドバーを隠す",
   "desk.showSidebar": "サイドバーを表示",

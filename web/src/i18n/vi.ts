@@ -52,6 +52,7 @@ export const vi: Record<MessageKey, string> = {
   "filter.searchIn": "Trong {projects}",
   "filter.searchEverywhere": "Trong mọi dự án",
   "filter.outside": "Ngoài các dự án đang xem",
+  "desk.scratchSessions": "Phiên tạm",
   "desk.sidebar": "Thanh bên các phiên",
   "desk.hideSidebar": "Ẩn thanh bên",
   "desk.showSidebar": "Hiện thanh bên",

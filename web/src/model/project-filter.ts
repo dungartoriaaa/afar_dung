@@ -1,7 +1,7 @@
 import { PATHS_MOST } from "@afar/protocol";
 
 import { sessionName } from "./folder-name";
-import { projectGroups, startTargets, type HomeEntry, type ProjectGroup, type StartTarget } from "./home";
+import { projectFolder, projectGroups, startTargets, type HomeEntry, type ProjectGroup, type StartTarget } from "./home";
 import type { Project } from "./types";
 
 // The project filter: the person narrows the phone's lists to one or a few project
@@ -14,7 +14,7 @@ export type ProjectFilter = readonly FilterProject[];
 
 /** How a path or display folder compares: case-insensitively, either slash (Windows paths). */
 const placeKey = (place: string) => {
-  const key = place.replace(/\\/g, "/").toLowerCase();
+  const key = projectFolder(place).replace(/\\/g, "/").toLowerCase();
   return key.length > 1 ? key.replace(/\/+$/, "") : key;
 };
 

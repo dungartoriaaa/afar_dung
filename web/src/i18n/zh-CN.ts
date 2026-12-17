@@ -52,6 +52,7 @@ export const zhCN: Record<MessageKey, string> = {
   "filter.searchIn": "范围：{projects}",
   "filter.searchEverywhere": "范围：全部项目",
   "filter.outside": "不在显示的项目中",
+  "desk.scratchSessions": "临时会话",
   "desk.sidebar": "会话侧边栏",
   "desk.hideSidebar": "隐藏侧边栏",
   "desk.showSidebar": "显示侧边栏",

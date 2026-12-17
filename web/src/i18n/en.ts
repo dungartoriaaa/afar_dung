@@ -50,6 +50,7 @@ export const en = {
   "filter.searchIn": "In {projects}",
   "filter.searchEverywhere": "In all projects",
   "filter.outside": "Outside the projects shown",
+  "desk.scratchSessions": "Scratch sessions",
   "desk.sidebar": "Sessions sidebar",
   "desk.hideSidebar": "Hide sidebar",
   "desk.showSidebar": "Show sidebar",

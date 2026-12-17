@@ -52,6 +52,7 @@ export const de: Record<MessageKey, string> = {
   "filter.searchIn": "In {projects}",
   "filter.searchEverywhere": "In allen Projekten",
   "filter.outside": "Außerhalb der angezeigten Projekte",
+  "desk.scratchSessions": "Temporäre Sitzungen",
   "desk.sidebar": "Seitenleiste mit Sitzungen",
   "desk.hideSidebar": "Seitenleiste ausblenden",
   "desk.showSidebar": "Seitenleiste einblenden",

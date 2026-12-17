@@ -52,6 +52,7 @@ export const ko: Record<MessageKey, string> = {
   "filter.searchIn": "{projects}에서",
   "filter.searchEverywhere": "모든 프로젝트에서",
   "filter.outside": "표시 중인 프로젝트 밖",
+  "desk.scratchSessions": "임시 세션",
   "desk.sidebar": "세션 사이드바",
   "desk.hideSidebar": "사이드바 숨기기",
   "desk.showSidebar": "사이드바 보기",
